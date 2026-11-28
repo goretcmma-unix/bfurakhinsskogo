@@ -1,21 +1,21 @@
 [
   {
     "date": "2026-11-27",
-    "time": "13:34",
+    "time": "14:28",
     "type": "income",
     "category": "",
-    "description": "На благотворительность. НДС не облагается",
-    "donor": "ИДЗИЕВ Б. Н.",
+    "description": "А;27/11/2026",
+    "donor": "ГАЗИЕВА А. А.",
     "amount": 100,
     "doc": null
   },
   {
     "date": "2026-11-27",
-    "time": "14:28",
+    "time": "12:25",
     "type": "income",
     "category": "",
-    "description": "А;27/11/2026",
-    "donor": "ЧАСТНОЕ ЛИЦО",
+    "description": "садакьа;27/11/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
     "amount": 100,
     "doc": null
   },
@@ -31,11 +31,11 @@
   },
   {
     "date": "2026-11-27",
-    "time": "12:25",
+    "time": "13:34",
     "type": "income",
     "category": "",
-    "description": "садакьа;27/11/2026",
-    "donor": "ЧАСТНОЕ ЛИЦО",
+    "description": "На благотворительность. НДС не облагается",
+    "donor": "ИДЗИЕВ Б. Н.",
     "amount": 100,
     "doc": null
   },
@@ -61,21 +61,21 @@
   },
   {
     "date": "2026-11-20",
-    "time": "10:38",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;20/11/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-11-20",
     "time": "14:10",
     "type": "income",
     "category": "",
     "description": "На благотворительность. НДС не облагается",
     "donor": "ИДЗИЕВ Б. Н.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-11-20",
+    "time": "10:38",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;20/11/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
     "amount": 100,
     "doc": null
   },
@@ -111,21 +111,21 @@
   },
   {
     "date": "2026-11-13",
-    "time": "13:07",
-    "type": "income",
-    "category": "",
-    "description": "На благотворительность. НДС не облагается",
-    "donor": "ИДЗИЕВ Б. Н.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-11-13",
     "time": "15:25",
     "type": "income",
     "category": "",
     "description": "А;13/11/2026",
     "donor": "ГАЗИЕВА А. А.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-11-13",
+    "time": "13:07",
+    "type": "income",
+    "category": "",
+    "description": "На благотворительность. НДС не облагается",
+    "donor": "ИДЗИЕВ Б. Н.",
     "amount": 100,
     "doc": null
   },
@@ -141,12 +141,12 @@
   },
   {
     "date": "2026-11-06",
-    "time": "09:15",
+    "time": "12:27",
     "type": "income",
     "category": "",
     "description": "садакьа;06/11/2026",
-    "donor": "РАШИДОВ Р. А.",
-    "amount": 300,
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -161,12 +161,12 @@
   },
   {
     "date": "2026-11-06",
-    "time": "12:27",
+    "time": "09:15",
     "type": "income",
     "category": "",
     "description": "садакьа;06/11/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
+    "donor": "РАШИДОВ Р. А.",
+    "amount": 300,
     "doc": null
   },
   {
@@ -177,16 +177,6 @@
     "description": "А;06/11/2026",
     "donor": "ГАЗИЕВА А. А.",
     "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-10-30",
-    "time": "10:23",
-    "type": "income",
-    "category": "",
-    "description": "1;30/10/2026",
-    "donor": "ЗАЛКЕПРИЕВ А. М.",
-    "amount": 200,
     "doc": null
   },
   {
@@ -207,6 +197,16 @@
     "description": "А;30/10/2026",
     "donor": "ГАЗИЕВА А. А.",
     "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-10-30",
+    "time": "10:23",
+    "type": "income",
+    "category": "",
+    "description": "1;30/10/2026",
+    "donor": "ЗАЛКЕПРИЕВ А. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -281,22 +281,22 @@
   },
   {
     "date": "2026-10-16",
-    "time": "15:46",
-    "type": "income",
-    "category": "",
-    "description": "А;16/10/2026",
-    "donor": "ГАЗИЕВА А. А.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-10-16",
     "time": "01:02",
     "type": "income",
     "category": "",
     "description": "благотворительность. НДС не облагается",
     "donor": "РАБАДАНОВ Р. О.",
     "amount": 50,
+    "doc": null
+  },
+  {
+    "date": "2026-10-16",
+    "time": "15:46",
+    "type": "income",
+    "category": "",
+    "description": "А;16/10/2026",
+    "donor": "ГАЗИЕВА А. А.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -351,21 +351,21 @@
   },
   {
     "date": "2026-09-25",
-    "time": "11:49",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;25/09/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-09-25",
     "time": "13:01",
     "type": "income",
     "category": "",
     "description": "На благотворительность. НДС не облагается",
     "donor": "ИДЗИЕВ Б. Н.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-09-25",
+    "time": "11:49",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;25/09/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
     "amount": 100,
     "doc": null
   },
@@ -391,12 +391,12 @@
   },
   {
     "date": "2026-09-18",
-    "time": "10:23",
+    "time": "09:38",
     "type": "income",
     "category": "",
-    "description": "П;18/09/2026",
-    "donor": "ОМАРОВ К. Х.",
-    "amount": 300,
+    "description": "садакьа;18/09/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -421,12 +421,12 @@
   },
   {
     "date": "2026-09-18",
-    "time": "09:38",
+    "time": "10:23",
     "type": "income",
     "category": "",
-    "description": "садакьа;18/09/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
+    "description": "П;18/09/2026",
+    "donor": "ОМАРОВ К. Х.",
+    "amount": 300,
     "doc": null
   },
   {
@@ -437,6 +437,16 @@
     "description": "благодаря;17/09/2026",
     "donor": "ОСМАНОВ М. М.",
     "amount": 200,
+    "doc": null
+  },
+  {
+    "date": "2026-09-11",
+    "time": "16:15",
+    "type": "income",
+    "category": "",
+    "description": "А;11/09/2026",
+    "donor": "ГАЗИЕВА А. А.",
+    "amount": 150,
     "doc": null
   },
   {
@@ -460,26 +470,6 @@
     "doc": null
   },
   {
-    "date": "2026-09-11",
-    "time": "16:15",
-    "type": "income",
-    "category": "",
-    "description": "А;11/09/2026",
-    "donor": "ГАЗИЕВА А. А.",
-    "amount": 150,
-    "doc": null
-  },
-  {
-    "date": "2026-09-04",
-    "time": "10:49",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;04/09/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
     "date": "2026-09-04",
     "time": "10:03",
     "type": "income",
@@ -497,6 +487,16 @@
     "description": "А;04/09/2026",
     "donor": "ГАЗИЕВА А. А.",
     "amount": 150,
+    "doc": null
+  },
+  {
+    "date": "2026-09-04",
+    "time": "10:49",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;04/09/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -581,22 +581,12 @@
   },
   {
     "date": "2026-08-17",
-    "time": "02:33",
-    "type": "income",
-    "category": "",
-    "description": "ПЕРЕВОД СОБСТВЕННЫХ СРЕДСТВ",
-    "donor": "ЮСУФОВА Ф. Г.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-08-17",
     "time": "00:55",
     "type": "income",
     "category": "",
-    "description": "Лечение;15/08/2026",
-    "donor": "ЮСУПОВА А. М.",
-    "amount": 490,
+    "description": "АбдуллаХаджи;15/08/2026",
+    "donor": "КУРБАНОВА А. Г.",
+    "amount": 500,
     "doc": null
   },
   {
@@ -614,19 +604,9 @@
     "time": "01:00",
     "type": "income",
     "category": "",
-    "description": "благотворительность;16/08/2026",
-    "donor": "АМАТАЕВ А. А.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-08-17",
-    "time": "00:53",
-    "type": "income",
-    "category": "",
-    "description": "На лечение Абдулла Хаджи;15/08/2026",
-    "donor": "АЛИЕВА М. С.",
-    "amount": 500,
+    "description": "на лечение;16/08/2026",
+    "donor": "АСАНАЕВА С. М.",
+    "amount": 1000,
     "doc": null
   },
   {
@@ -644,9 +624,29 @@
     "time": "00:55",
     "type": "income",
     "category": "",
-    "description": "АбдуллаХаджи;15/08/2026",
-    "donor": "КУРБАНОВА А. Г.",
+    "description": "Лечение;15/08/2026",
+    "donor": "ЮСУПОВА А. М.",
+    "amount": 490,
+    "doc": null
+  },
+  {
+    "date": "2026-08-17",
+    "time": "00:53",
+    "type": "income",
+    "category": "",
+    "description": "На лечение Абдулла Хаджи;15/08/2026",
+    "donor": "АЛИЕВА М. С.",
     "amount": 500,
+    "doc": null
+  },
+  {
+    "date": "2026-08-17",
+    "time": "02:33",
+    "type": "income",
+    "category": "",
+    "description": "ПЕРЕВОД СОБСТВЕННЫХ СРЕДСТВ",
+    "donor": "ЮСУФОВА Ф. Г.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -664,9 +664,9 @@
     "time": "01:00",
     "type": "income",
     "category": "",
-    "description": "на лечение;16/08/2026",
-    "donor": "АСАНАЕВА С. М.",
-    "amount": 1000,
+    "description": "благотворительность;16/08/2026",
+    "donor": "АМАТАЕВ А. А.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -701,6 +701,16 @@
   },
   {
     "date": "2026-08-14",
+    "time": "01:03",
+    "type": "income",
+    "category": "",
+    "description": "Абдулагаджи Сергокалинский. Ожо. НДС не облагается",
+    "donor": "ГУСЕЙНОВ Г. М.",
+    "amount": 1500,
+    "doc": null
+  },
+  {
+    "date": "2026-08-14",
     "time": "15:44",
     "type": "income",
     "category": "",
@@ -711,22 +721,22 @@
   },
   {
     "date": "2026-08-14",
-    "time": "13:12",
-    "type": "income",
-    "category": "",
-    "description": "садакьа Аллагьасе гьоло;14/08/2026",
-    "donor": "ИДАКОВА П. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-08-14",
     "time": "18:59",
     "type": "income",
     "category": "",
     "description": "На реабилитацию Абдуллахаджи;14/08/2026",
     "donor": "КАЗАЛИЕВА З. М.",
     "amount": 1000,
+    "doc": null
+  },
+  {
+    "date": "2026-08-14",
+    "time": "13:12",
+    "type": "income",
+    "category": "",
+    "description": "садакьа Аллагьасе гьоло;14/08/2026",
+    "donor": "ИДАКОВА П. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -751,22 +761,22 @@
   },
   {
     "date": "2026-08-14",
-    "time": "09:51",
-    "type": "income",
-    "category": "",
-    "description": "Помощь;14/08/2026",
-    "donor": "МАГОМЕДОВА А. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-08-14",
     "time": "10:09",
     "type": "income",
     "category": "",
     "description": "парню с ожогами;14/08/2026",
     "donor": "МУРТАЗАЛИЕВА Р. М.",
     "amount": 500,
+    "doc": null
+  },
+  {
+    "date": "2026-08-14",
+    "time": "09:51",
+    "type": "income",
+    "category": "",
+    "description": "Помощь;14/08/2026",
+    "donor": "МАГОМЕДОВА А. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -1070,43 +1080,23 @@
     "doc": null
   },
   {
-    "date": "2026-08-14",
-    "time": "01:03",
+    "date": "2026-08-13",
+    "time": "19:12",
     "type": "income",
     "category": "",
-    "description": "Абдулагаджи Сергокалинский. Ожо. НДС не облагается",
-    "donor": "ГУСЕЙНОВ Г. М.",
-    "amount": 1500,
+    "description": "На лечение ребенку в, Дагестан. НДС не облагается",
+    "donor": "ТАНОВА Т. В.",
+    "amount": 500,
     "doc": null
   },
   {
     "date": "2026-08-13",
-    "time": "14:44",
+    "time": "20:13",
     "type": "income",
     "category": "",
-    "description": "То что мог. НДС не облагается",
-    "donor": "МИРЗАЕВ М. И.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-08-13",
-    "time": "21:39",
-    "type": "income",
-    "category": "",
-    "description": "Для Абдулла Хаджи биссмиЛлягь;13/08/2026",
-    "donor": "ОМАРОВА Р. О.",
-    "amount": 1000,
-    "doc": null
-  },
-  {
-    "date": "2026-08-13",
-    "time": "14:32",
-    "type": "income",
-    "category": "",
-    "description": "Помощь;13/08/2026",
-    "donor": "ГАДЖИЕВ Д. Х.",
-    "amount": 185,
+    "description": "Добро;13/08/2026",
+    "donor": "ГУЛИЕВА Р. М.",
+    "amount": 150,
     "doc": null
   },
   {
@@ -1131,6 +1121,16 @@
   },
   {
     "date": "2026-08-13",
+    "time": "16:03",
+    "type": "income",
+    "category": "",
+    "description": "благодаря;13/08/2026",
+    "donor": "ОСМАНОВ М. М.",
+    "amount": 200,
+    "doc": null
+  },
+  {
+    "date": "2026-08-13",
     "time": "14:49",
     "type": "income",
     "category": "",
@@ -1151,12 +1151,12 @@
   },
   {
     "date": "2026-08-13",
-    "time": "20:15",
+    "time": "12:08",
     "type": "income",
     "category": "",
-    "description": "Садакъ;13/08/2026",
-    "donor": "МЕДЖИДОВА Х. С.",
-    "amount": 100,
+    "description": "благотворительность;13/08/2026",
+    "donor": "МАГОМЕДОВ С. М.",
+    "amount": 1000,
     "doc": null
   },
   {
@@ -1201,21 +1201,21 @@
   },
   {
     "date": "2026-08-13",
-    "time": "20:13",
+    "time": "14:44",
     "type": "income",
     "category": "",
-    "description": "Добро;13/08/2026",
-    "donor": "ГУЛИЕВА Р. М.",
-    "amount": 150,
+    "description": "То что мог. НДС не облагается",
+    "donor": "МИРЗАЕВ М. И.",
+    "amount": 200,
     "doc": null
   },
   {
     "date": "2026-08-13",
-    "time": "21:11",
+    "time": "20:15",
     "type": "income",
     "category": "",
-    "description": "помош;13/08/2026",
-    "donor": "ТУКАНАЕВА А. М.",
+    "description": "Садакъ;13/08/2026",
+    "donor": "МЕДЖИДОВА Х. С.",
     "amount": 100,
     "doc": null
   },
@@ -1231,12 +1231,12 @@
   },
   {
     "date": "2026-08-13",
-    "time": "20:40",
+    "time": "21:11",
     "type": "income",
     "category": "",
-    "description": "Для Абдулахажи;13/08/2026",
-    "donor": "БАГОМЕДОВА З. З.",
-    "amount": 350,
+    "description": "помош;13/08/2026",
+    "donor": "ТУКАНАЕВА А. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -1261,32 +1261,12 @@
   },
   {
     "date": "2026-08-13",
-    "time": "12:08",
+    "time": "20:40",
     "type": "income",
     "category": "",
-    "description": "благотворительность;13/08/2026",
-    "donor": "МАГОМЕДОВ С. М.",
-    "amount": 1000,
-    "doc": null
-  },
-  {
-    "date": "2026-08-13",
-    "time": "19:12",
-    "type": "income",
-    "category": "",
-    "description": "На лечение ребенку в, Дагестан. НДС не облагается",
-    "donor": "ТАНОВА Т. В.",
-    "amount": 500,
-    "doc": null
-  },
-  {
-    "date": "2026-08-13",
-    "time": "16:03",
-    "type": "income",
-    "category": "",
-    "description": "благодаря;13/08/2026",
-    "donor": "ОСМАНОВ М. М.",
-    "amount": 200,
+    "description": "Для Абдулахажи;13/08/2026",
+    "donor": "БАГОМЕДОВА З. З.",
+    "amount": 350,
     "doc": null
   },
   {
@@ -1297,6 +1277,16 @@
     "description": "садака;13/08/2026",
     "donor": "АДЗИЕВ Ш. М.",
     "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-08-13",
+    "time": "21:39",
+    "type": "income",
+    "category": "",
+    "description": "Для Абдулла Хаджи биссмиЛлягь;13/08/2026",
+    "donor": "ОМАРОВА Р. О.",
+    "amount": 1000,
     "doc": null
   },
   {
@@ -1361,16 +1351,6 @@
   },
   {
     "date": "2026-08-13",
-    "time": "11:30",
-    "type": "income",
-    "category": "",
-    "description": "На лечение;13/08/2026",
-    "donor": "КАДИРОВ Р. М.",
-    "amount": 500,
-    "doc": null
-  },
-  {
-    "date": "2026-08-13",
     "time": "17:40",
     "type": "income",
     "category": "",
@@ -1381,11 +1361,31 @@
   },
   {
     "date": "2026-08-13",
+    "time": "14:32",
+    "type": "income",
+    "category": "",
+    "description": "Помощь;13/08/2026",
+    "donor": "ГАДЖИЕВ Д. Х.",
+    "amount": 185,
+    "doc": null
+  },
+  {
+    "date": "2026-08-13",
     "time": "17:28",
     "type": "income",
     "category": "",
     "description": "Благотворительный;13/08/2026",
     "donor": "ИСАЕВА Д. И.",
+    "amount": 500,
+    "doc": null
+  },
+  {
+    "date": "2026-08-13",
+    "time": "11:30",
+    "type": "income",
+    "category": "",
+    "description": "На лечение;13/08/2026",
+    "donor": "КАДИРОВ Р. М.",
     "amount": 500,
     "doc": null
   },
@@ -1431,6 +1431,16 @@
   },
   {
     "date": "2026-07-31",
+    "time": "12:37",
+    "type": "income",
+    "category": "",
+    "description": "Благотворительность;31/07/2026",
+    "donor": "МОГОМЕДОВ А. М.",
+    "amount": 400,
+    "doc": null
+  },
+  {
+    "date": "2026-07-31",
     "time": "15:11",
     "type": "income",
     "category": "",
@@ -1447,16 +1457,6 @@
     "description": "садакьа;31/07/2026",
     "donor": "МАГОМЕДОВ Э. М.",
     "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-07-31",
-    "time": "12:37",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;31/07/2026",
-    "donor": "МОГОМЕДОВ А. М.",
-    "amount": 400,
     "doc": null
   },
   {
@@ -1481,16 +1481,6 @@
   },
   {
     "date": "2026-07-24",
-    "time": "10:40",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;24/07/2026",
-    "donor": "МОГОМЕДОВ А. М.",
-    "amount": 300,
-    "doc": null
-  },
-  {
-    "date": "2026-07-24",
     "time": "12:44",
     "type": "income",
     "category": "",
@@ -1501,41 +1491,11 @@
   },
   {
     "date": "2026-07-24",
-    "time": "14:20",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;24/07/2026",
-    "donor": "МИРЗАЕВ А. А.",
-    "amount": 101.54,
-    "doc": null
-  },
-  {
-    "date": "2026-07-24",
     "time": "17:36",
     "type": "income",
     "category": "",
     "description": "садакьа;24/07/2026",
     "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-07-24",
-    "time": "10:41",
-    "type": "income",
-    "category": "",
-    "description": "БИСМИЛЛАГЬ",
-    "donor": "ИДРИСОВА И. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-07-24",
-    "time": "17:47",
-    "type": "income",
-    "category": "",
-    "description": "А;24/07/2026",
-    "donor": "ГАЗИЕВА А. А.",
     "amount": 100,
     "doc": null
   },
@@ -1551,12 +1511,62 @@
   },
   {
     "date": "2026-07-24",
+    "time": "14:20",
+    "type": "income",
+    "category": "",
+    "description": "Благотворительность;24/07/2026",
+    "donor": "МИРЗАЕВ А. А.",
+    "amount": 101.54,
+    "doc": null
+  },
+  {
+    "date": "2026-07-24",
+    "time": "10:41",
+    "type": "income",
+    "category": "",
+    "description": "БИСМИЛЛАГЬ",
+    "donor": "ИДРИСОВА И. М.",
+    "amount": 200,
+    "doc": null
+  },
+  {
+    "date": "2026-07-24",
     "time": "20:12",
     "type": "income",
     "category": "",
     "description": "садакьа;24/07/2026",
     "donor": "РАШИДОВ Р. А.",
     "amount": 500,
+    "doc": null
+  },
+  {
+    "date": "2026-07-24",
+    "time": "10:40",
+    "type": "income",
+    "category": "",
+    "description": "Благотворительность;24/07/2026",
+    "donor": "МОГОМЕДОВ А. М.",
+    "amount": 300,
+    "doc": null
+  },
+  {
+    "date": "2026-07-24",
+    "time": "17:47",
+    "type": "income",
+    "category": "",
+    "description": "А;24/07/2026",
+    "donor": "ГАЗИЕВА А. А.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-07-17",
+    "time": "12:37",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;17/07/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -1580,16 +1590,6 @@
     "doc": null
   },
   {
-    "date": "2026-07-17",
-    "time": "12:37",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;17/07/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
     "date": "2026-07-15",
     "time": "14:50",
     "type": "expense",
@@ -1597,16 +1597,6 @@
     "description": "Единый налоговый платеж. НДС не облагается.",
     "donor": "БФ ИМ. АБДУЛЛАХАЖИ УРАХИНСКОГО",
     "amount": 4080,
-    "doc": null
-  },
-  {
-    "date": "2026-07-10",
-    "time": "13:05",
-    "type": "income",
-    "category": "",
-    "description": "пятница сбор благотворительность;10/07/2026",
-    "donor": "ИБРАГИМОВ М. Ш.",
-    "amount": 100,
     "doc": null
   },
   {
@@ -1631,22 +1621,32 @@
   },
   {
     "date": "2026-07-10",
-    "time": "11:12",
-    "type": "income",
-    "category": "",
-    "description": "ПОГАШЕНИЕ ГРЕХОВ",
-    "donor": "ИДРИСОВА И. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-07-10",
     "time": "16:44",
     "type": "income",
     "category": "",
     "description": "Помощь малоимущим;10/07/2026",
     "donor": "УМАЛАТОВ Р. У.",
     "amount": 500,
+    "doc": null
+  },
+  {
+    "date": "2026-07-10",
+    "time": "13:05",
+    "type": "income",
+    "category": "",
+    "description": "пятница сбор благотворительность;10/07/2026",
+    "donor": "ИБРАГИМОВ М. Ш.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-07-10",
+    "time": "11:12",
+    "type": "income",
+    "category": "",
+    "description": "ПОГАШЕНИЕ ГРЕХОВ",
+    "donor": "ИДРИСОВА И. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -1671,22 +1671,12 @@
   },
   {
     "date": "2026-07-03",
-    "time": "15:14",
+    "time": "19:24",
     "type": "income",
     "category": "",
-    "description": "благодаря;03/07/2026",
-    "donor": "ОСМАНОВ М. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-07-03",
-    "time": "12:43",
-    "type": "income",
-    "category": "",
-    "description": "благотворительность;03/07/2026",
-    "donor": "ГАДЖИЕВА У. Г.",
-    "amount": 200,
+    "description": "А;03/07/2026",
+    "donor": "ГАЗИЕВА А. А.",
+    "amount": 500,
     "doc": null
   },
   {
@@ -1711,12 +1701,22 @@
   },
   {
     "date": "2026-07-03",
-    "time": "19:24",
+    "time": "12:43",
     "type": "income",
     "category": "",
-    "description": "А;03/07/2026",
-    "donor": "ГАЗИЕВА А. А.",
-    "amount": 500,
+    "description": "благотворительность;03/07/2026",
+    "donor": "ГАДЖИЕВА У. Г.",
+    "amount": 200,
+    "doc": null
+  },
+  {
+    "date": "2026-07-03",
+    "time": "15:14",
+    "type": "income",
+    "category": "",
+    "description": "благодаря;03/07/2026",
+    "donor": "ОСМАНОВ М. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -1781,32 +1781,12 @@
   },
   {
     "date": "2026-06-19",
-    "time": "10:08",
+    "time": "15:22",
     "type": "income",
     "category": "",
-    "description": "050001001;19/06/2026",
-    "donor": "МИРЗАЕВ М. М.",
-    "amount": 500,
-    "doc": null
-  },
-  {
-    "date": "2026-06-19",
-    "time": "19:07",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;19/06/2026",
-    "donor": "РАШИДОВ Р. А.",
-    "amount": 300,
-    "doc": null
-  },
-  {
-    "date": "2026-06-19",
-    "time": "10:25",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;19/06/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
+    "description": "Садакьа. НДС не облагается",
+    "donor": "АЛИШЕЙХОВА Г. И.",
+    "amount": 253,
     "doc": null
   },
   {
@@ -1821,12 +1801,32 @@
   },
   {
     "date": "2026-06-19",
-    "time": "15:22",
+    "time": "10:25",
     "type": "income",
     "category": "",
-    "description": "Садакьа. НДС не облагается",
-    "donor": "АЛИШЕЙХОВА Г. И.",
-    "amount": 253,
+    "description": "садакьа;19/06/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
+    "doc": null
+  },
+  {
+    "date": "2026-06-19",
+    "time": "19:07",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;19/06/2026",
+    "donor": "РАШИДОВ Р. А.",
+    "amount": 300,
+    "doc": null
+  },
+  {
+    "date": "2026-06-19",
+    "time": "10:08",
+    "type": "income",
+    "category": "",
+    "description": "050001001;19/06/2026",
+    "donor": "МИРЗАЕВ М. М.",
+    "amount": 500,
     "doc": null
   },
   {
@@ -1914,6 +1914,16 @@
     "time": "12:09",
     "type": "income",
     "category": "",
+    "description": "Благотворительность;05/06/2026",
+    "donor": "МОГОМЕДОВ А. М.",
+    "amount": 300,
+    "doc": null
+  },
+  {
+    "date": "2026-06-05",
+    "time": "12:09",
+    "type": "income",
+    "category": "",
     "description": "садакьа;05/06/2026",
     "donor": "МАГОМЕДОВ Э. М.",
     "amount": 100,
@@ -1927,16 +1937,6 @@
     "description": "Садакъа;05/06/2026",
     "donor": "КУБАЕВА М. М.",
     "amount": 100,
-    "doc": null
-  },
-  {
-    "date": "2026-06-05",
-    "time": "12:09",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;05/06/2026",
-    "donor": "МОГОМЕДОВ А. М.",
-    "amount": 300,
     "doc": null
   },
   {
@@ -1981,12 +1981,12 @@
   },
   {
     "date": "2026-05-22",
-    "time": "20:57",
+    "time": "12:45",
     "type": "income",
     "category": "",
-    "description": "садака;22/05/2026",
-    "donor": "ИБРАГИМОВА С. К.",
-    "amount": 1000,
+    "description": "садакьа;22/05/2026",
+    "donor": "БАГОМЕДОВ З. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -2001,16 +2001,6 @@
   },
   {
     "date": "2026-05-22",
-    "time": "12:45",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;22/05/2026",
-    "donor": "БАГОМЕДОВ З. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "date": "2026-05-22",
     "time": "18:37",
     "type": "income",
     "category": "",
@@ -2027,6 +2017,16 @@
     "description": "А;22/05/2026",
     "donor": "ГАЗИЕВА А. А.",
     "amount": 50,
+    "doc": null
+  },
+  {
+    "date": "2026-05-22",
+    "time": "20:57",
+    "type": "income",
+    "category": "",
+    "description": "садака;22/05/2026",
+    "donor": "ИБРАГИМОВА С. К.",
+    "amount": 1000,
     "doc": null
   },
   {
