@@ -3,12 +3,12 @@
  *
  * Один прогон:
  *  1. проверяет/обновляет токен (refresh до истечения срока);
- *  2. определяет окно: от последней успешной даты (курсор) до сегодня,
- *     всегда с перекрытием на вчерашний день — поздно проведённые операции
- *     тоже попадут в выборку;
+ *  2. определяет окно: курсор + перекрытие на вчерашний день, а раз в
+ *     deepScanEveryMs — обязательная глубокая сверка за lookbackDays;
  *  3. забирает выписку по каждому дню периода;
  *  4. нормализует и дедуплицирует;
- *  5. пишет новые операции в Supabase;
+ *  5. сверяет ВЕСЬ локальный стейдж с Supabase и вставляет отсутствующие строки
+ *     (защита от потерь при восстановлении/чистке БД);
  *  6. дописывает историю в CSV;
  *  7. пишет результат в журнал (локально и в sber_sync_runs);
  *  8. двигает курсор только по успешно прочитанным дням.
@@ -34,6 +34,7 @@ import {
   bankToday,
   shiftIsoDate,
   SyncStateStore,
+  type SyncCursor,
   type SyncJournalEntry,
   type SyncTrigger
 } from './syncState'
@@ -54,10 +55,64 @@ export interface RunOptions {
 }
 
 /** Окно, которое запрашиваем в этом прогоне. */
-interface SyncWindow {
+export interface SyncWindow {
   fromDate: string
   toDate: string
   reason: string
+  /** true = глубокая сверка за lookbackDays, а не обычное продолжение с курсора. */
+  deep: boolean
+}
+
+export interface SyncWindowInput {
+  today: string
+  cursor: SyncCursor
+  config: SberConfig['sync']
+  options?: RunOptions
+  nowMs?: number
+}
+
+/**
+ * Чистая функция окна синка — вынесена из класса, чтобы её можно было
+ * покрыть тестами без сети, токенов и Supabase.
+ */
+export function computeSyncWindow(input: SyncWindowInput): SyncWindow {
+  const { today, cursor, config, options = {}, nowMs = Date.now() } = input
+
+  if (options.fromDate && options.toDate) {
+    return { fromDate: options.fromDate, toDate: options.toDate, reason: 'явно заданный период', deep: false }
+  }
+
+  const yesterday = shiftIsoDate(today, -1)
+  const lookbackEdge = shiftIsoDate(today, -config.lookbackDays)
+  const hardEdge = shiftIsoDate(today, -config.maxBackfillDays)
+  const deepDue =
+    config.deepScanEveryMs === 0 ||
+    !cursor.lastDeepScanAt ||
+    nowMs - Date.parse(cursor.lastDeepScanAt) >= config.deepScanEveryMs
+
+  if (deepDue) {
+    const fromDate = lookbackEdge < hardEdge ? hardEdge : lookbackEdge
+    return {
+      fromDate,
+      toDate: today,
+      reason: `глубокая сверка: последние ${config.lookbackDays} дн.`,
+      deep: true
+    }
+  }
+
+  // Обычный прогон: курсор + один день перекрытия (поздно проведённые операции).
+  const cursorStart = cursor.lastSyncedDate ? shiftIsoDate(cursor.lastSyncedDate, -1) : lookbackEdge
+  let fromDate = cursorStart > yesterday ? yesterday : cursorStart
+  let reason = cursor.lastSyncedDate
+    ? `продолжение с ${cursor.lastSyncedDate} (с перекрытием 1 день)`
+    : `первый запуск: последние ${config.lookbackDays} дн.`
+
+  if (fromDate < hardEdge) {
+    fromDate = hardEdge
+    reason = `ограничено предохранителем ${config.maxBackfillDays} дн.`
+  }
+
+  return { fromDate, toDate: today, reason, deep: false }
 }
 
 const AUTH_ERROR_CODES = new Set([
@@ -84,36 +139,14 @@ export class SberSyncRunner {
     return this.running
   }
 
-  /** Окно синхронизации: курсор + перекрытие на вчерашний день. */
+  /** Окно синхронизации: курсор + перекрытие либо глубокая сверка. */
   private async resolveWindow(options: RunOptions): Promise<SyncWindow> {
-    const offset = this.deps.config.sync.timezoneOffsetMinutes
-    const today = bankToday(offset)
-
-    if (options.fromDate && options.toDate) {
-      return { fromDate: options.fromDate, toDate: options.toDate, reason: 'явно заданный период' }
-    }
-
-    const cursor = await this.state.loadCursor()
-    const yesterday = shiftIsoDate(today, -1)
-    const lookbackEdge = shiftIsoDate(today, -this.deps.config.sync.lookbackDays)
-    const hardEdge = shiftIsoDate(today, -this.deps.config.sync.maxBackfillDays)
-
-    // Перекрытие: всегда захватываем вчера — операции могут «доехать» позже.
-    const cursorStart = cursor.lastSyncedDate
-      ? shiftIsoDate(cursor.lastSyncedDate, -1)
-      : lookbackEdge
-
-    let fromDate = cursorStart > yesterday ? yesterday : cursorStart
-    let reason = cursor.lastSyncedDate
-      ? `продолжение с ${cursor.lastSyncedDate} (с перекрытием 1 день)`
-      : `первый запуск: последние ${this.deps.config.sync.lookbackDays} дн.`
-
-    if (fromDate < hardEdge) {
-      fromDate = hardEdge
-      reason = `ограничено предохранителем ${this.deps.config.sync.maxBackfillDays} дн.`
-    }
-
-    return { fromDate, toDate: today, reason }
+    return computeSyncWindow({
+      today: bankToday(this.deps.config.sync.timezoneOffsetMinutes),
+      cursor: await this.state.loadCursor(),
+      config: this.deps.config.sync,
+      options
+    })
   }
 
   /**
@@ -221,12 +254,21 @@ export class SberSyncRunner {
       entry.daysOk = result.requestedDays - result.failedDates.length
       entry.failedDates = result.failedDates
 
-      const rows = this.deps.sync.buildTransactionRows(result.privateTransactions)
-      sberLog.info('Подготовка записи в БД', {
+      // Сверяем с БД ВЕСЬ локальный стейдж, а не только строки, новые для стейджа.
+      // Если операция была потеряна при восстановлении/чистке Supabase, следующий
+      // же прогон найдёт её в стейдже и вставит заново — без ручного backfill.
+      const stageRefreshed = await this.deps.sync.refreshStageFromRaw()
+      if (stageRefreshed) {
+        sberLog.info('Стейдж обновлён текущим парсером перед сверкой', { rows: stageRefreshed })
+      }
+      const staged = await this.deps.sync.toTransactionRows()
+      const stagedPrivate = await this.deps.sync.getPrivateTransactions()
+      const stagedById = new Map(stagedPrivate.map((t) => [t.externalId, t]))
+      sberLog.info('Подготовка сверки с БД', {
         newPrivate: result.privateTransactions.length,
-        rowsToUpsert: rows.length,
+        rowsToReconcile: staged.rows.length,
         hasTarget: Boolean(target),
-        sampleRows: rows.slice(0, 5).map((r) => ({
+        sampleRows: staged.rows.slice(0, 5).map((r) => ({
           date: r.transaction_date,
           type: r.type,
           amount: r.amount,
@@ -234,28 +276,37 @@ export class SberSyncRunner {
         }))
       })
 
-      if (target && rows.length) {
-        const stats = await upsertTransactions(target, rows)
-        sberLog.info('Результат upsert в Supabase', {
+      if (target && staged.rows.length) {
+        const stats = await upsertTransactions(target, staged.rows)
+        sberLog.info('Результат сверки с Supabase', {
           inserted: stats.inserted,
-          duplicates: stats.duplicates,
+          alreadyInDb: stats.duplicates,
           updated: stats.updated,
           insertedIdsSample: stats.insertedIds.slice(0, 10)
         })
         entry.inserted = stats.inserted
-        entry.duplicates += stats.duplicates
         const insertedIds = new Set(stats.insertedIds)
-        const csv = await appendSyncHistory(this.deps.userDataDir, {
-          syncAt: new Date().toISOString(),
-          fromDate: window.fromDate,
-          toDate: window.toDate,
-          transactions: result.privateTransactions,
-          insertedIds
-        })
-        entry.csvRows = csv?.rows ?? 0
-      } else if (rows.length) {
+        const newStageIds = new Set(result.privateTransactions.map((t) => t.externalId))
+        entry.reconciled = stats.insertedIds.filter((id) => !newStageIds.has(id)).length
+
+        // В CSV пишем только реально вставленные строки — иначе история
+        // раздулась бы повторными записями при каждом прогоне.
+        const recovered = stats.insertedIds
+          .map((id) => stagedById.get(id))
+          .filter(Boolean) as typeof stagedPrivate
+        if (recovered.length) {
+          const csv = await appendSyncHistory(this.deps.userDataDir, {
+            syncAt: new Date().toISOString(),
+            fromDate: window.fromDate,
+            toDate: window.toDate,
+            transactions: recovered,
+            insertedIds
+          })
+          entry.csvRows = csv?.rows ?? 0
+        }
+      } else if (staged.rows.length) {
         sberLog.warn('Supabase не настроен — операции остались только в стейдже и CSV', {
-          rowsToUpsert: rows.length
+          rowsToReconcile: staged.rows.length
         })
         const csv = await appendSyncHistory(this.deps.userDataDir, {
           syncAt: new Date().toISOString(),
@@ -288,10 +339,12 @@ export class SberSyncRunner {
       const cursor = await this.state.loadCursor()
       const nextCursorDate =
         cursor.lastSyncedDate && cursor.lastSyncedDate > latestOk ? cursor.lastSyncedDate : latestOk
+      const successAt = new Date().toISOString()
       await this.state.saveCursor({
         lastSyncedDate: nextCursorDate,
         lastAttemptAt: entry.startedAt,
-        lastSuccessAt: new Date().toISOString()
+        lastSuccessAt: successAt,
+        lastDeepScanAt: window.deep ? successAt : cursor.lastDeepScanAt ?? null
       })
 
       entry.status = result.failedDates.length ? 'partial' : 'success'
@@ -302,6 +355,8 @@ export class SberSyncRunner {
         cursorLastSyncedDate: nextCursorDate,
         fetched: entry.fetched,
         inserted: entry.inserted,
+        reconciled: entry.reconciled,
+        deep: window.deep,
         duplicates: entry.duplicates,
         failedDates: entry.failedDates.length
       })
@@ -403,6 +458,7 @@ export class SberSyncRunner {
       incoming: 0,
       outgoing: 0,
       inserted: 0,
+      reconciled: 0,
       duplicates: 0,
       rejected: 0,
       errorCode: null,

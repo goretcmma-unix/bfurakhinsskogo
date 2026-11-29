@@ -17,6 +17,8 @@ export interface SyncCursor {
   lastSyncedDate: string | null
   lastAttemptAt: string | null
   lastSuccessAt: string | null
+  /** Последняя глубокая сверка за lookbackDays (всегда обновляется только после успеха). */
+  lastDeepScanAt: string | null
 }
 
 export interface SyncJournalEntry {
@@ -37,6 +39,8 @@ export interface SyncJournalEntry {
   incoming: number
   outgoing: number
   inserted: number
+  /** Старые строки, отсутствовавшие в БД и восстановленные из локального стейджа. */
+  reconciled: number
   duplicates: number
   rejected: number
   errorCode: string | null
@@ -50,7 +54,8 @@ const JOURNAL_LIMIT = 200
 const EMPTY_CURSOR: SyncCursor = {
   lastSyncedDate: null,
   lastAttemptAt: null,
-  lastSuccessAt: null
+  lastSuccessAt: null,
+  lastDeepScanAt: null
 }
 
 export class SyncStateStore {

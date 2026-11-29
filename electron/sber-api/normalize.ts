@@ -232,6 +232,24 @@ function hasOrgMarker(value: string | null | undefined): boolean {
   return ORG_MARKERS.some((m) => upper.includes(m))
 }
 
+/**
+ * Снимает префикс организации в начале строки: «ПАО Сбербанк…»,
+ * «СБЕРБАНКГАЗИЕВ …». Маркер в середине (например, «…//ПАО//») не трогаем —
+ * такие куски разбираются отдельно по сегментам.
+ */
+function stripOrgPrefix(value: string): string {
+  let s = String(value ?? '').trim()
+  while (s) {
+    const upper = s.toUpperCase()
+    const marker = ORG_MARKERS.find((m) => upper.startsWith(m))
+    if (!marker) break
+    const rest = s.slice(marker.length).replace(/^[\s./\\-]+/, '').trim()
+    if (!rest || rest === s) break
+    s = rest
+  }
+  return s
+}
+
 function cutDonorNoise(value: string): string {
   let s = String(value ?? '')
   // отрезаем всё после служебных маркеров/разделителей
@@ -271,7 +289,9 @@ function extractFioFromPurpose(purpose: string | null | undefined): string | nul
   }
 
   for (const c of candidates) {
-    const cleaned = sanitizeFioCandidate(c)
+    // В назначении тоже может быть «СБЕРБАНКГАЗИЕВ …» — снимаем префикс,
+    // иначе sanitizeFioCandidate выбросит слово целиком из-за org-маркера.
+    const cleaned = sanitizeFioCandidate(stripOrgPrefix(c))
     if (cleaned) return cleaned
   }
   return null
@@ -316,18 +336,52 @@ function sanitizeFioCandidate(value: string | null | undefined): string | null {
   return `${surname} ${formattedInitials.join(' ')}`.trim()
 }
 
+/**
+ * Достаём ФИО из поля плательщика, даже если Сбер склеил его с банком.
+ * Реальные формы из выписки:
+ *   - `ПАО Сбербанк//ГАЗИЕВА АМИНАТ АСАДУЛАЕВНА//3600...//`
+ *   - `СБЕРБАНКГАЗИЕВ Г. П. Д. КВ. 5`
+ *   - `ГАЗИЕВА АМИНАТ АСАДУЛАЕВНА`
+ *
+ * Раньше любой org-маркер (ПАО/СБЕРБАНК) запрещал разбор всей строки, поэтому
+ * ФИО из первых двух форм терялось и вместо него писалось «Частное лицо».
+ */
+function extractFioFromCounterparty(rawName: string | null | undefined): string | null {
+  const name = String(rawName ?? '').trim()
+  if (!name) return null
+
+  // Сегменты между // — приоритетный источник: банк складывает в одно поле
+  // и название банка, и плательщика, и его счёт.
+  if (name.includes('//')) {
+    for (const segment of name.split('//')) {
+      const candidate = segment.trim()
+      if (!candidate) continue
+      const fromSegment = sanitizeFioCandidate(stripOrgPrefix(candidate))
+      if (fromSegment) return fromSegment
+    }
+  }
+
+  // Обычное имя без банковского префикса.
+  if (!hasOrgMarker(name)) return sanitizeFioCandidate(name)
+
+  // Склеенная форма без // : «СБЕРБАНКГАЗИЕВ …».
+  const stripped = stripOrgPrefix(name)
+  if (stripped === name) return null
+  return sanitizeFioCandidate(stripped)
+}
+
 function resolveDonorName(rawName: string | null, purpose: string | null, direction: 'incoming' | 'outgoing' | 'unknown'): string | null {
   if (direction !== 'incoming') return null
   const name = String(rawName ?? '').trim()
   const purposeText = String(purpose ?? '').trim()
   const registryPayment = isRegistryPayment(name, purposeText)
 
-  if (name && !hasOrgMarker(name)) {
-    const fromName = sanitizeFioCandidate(name)
-    // Банк отдаёт "ПРИНЯТЫМ П. С." — это не фамилия, а начало назначения.
-    // Стоп-слова выше не дают ему превратиться в ФИО.
-    if (fromName) return fromName
-  }
+  // Разбираем имя ДО проверки hasOrgMarker(name): иначе «ПАО Сбербанк//ФИО//»
+  // целиком считается организацией, и фамилия теряется.
+  // Банк отдаёт "ПРИНЯТЫМ П. С." — это не фамилия, а начало назначения.
+  // Стоп-слова не дают ему превратиться в ФИО.
+  const fromName = extractFioFromCounterparty(name)
+  if (fromName) return fromName
 
   const fromPurpose = extractFioFromPurpose(purposeText)
   if (fromPurpose) return fromPurpose

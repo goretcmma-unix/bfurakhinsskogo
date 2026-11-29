@@ -37,8 +37,10 @@ export interface SberEndpointSet {
 export interface SberSyncConfig {
   /** Расчётный счёт, по которому запрашивается выписка (для выбранного окружения). */
   accountNumber: string
-  /** Сколько дней назад смотреть, если курсор синхронизации ещё не создан. */
+  /** Глубина сверки: за столько дней перепроверяем выписку, даже если курсор ушёл дальше. */
   lookbackDays: number
+  /** Как часто делать глубокую сверку (0 — каждый прогон). */
+  deepScanEveryMs: number
   /** Предохранитель: максимум дней за один прогон. */
   maxBackfillDays: number
   /** Интервал фоновой синхронизации в миллисекундах. 0 — выключить. */
@@ -91,7 +93,11 @@ function envBool(name: string): boolean {
 }
 
 function envInt(name: string, fallback: number): number {
-  const parsed = Number(env(name))
+  // Пустая переменная — это «не задано», а не ноль. Иначе дефолты
+  // lookbackDays/maxBackfillDays/timezoneOffset никогда не применялись.
+  const raw = env(name)
+  if (!raw) return fallback
+  const parsed = Number(raw)
   return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback
 }
 
@@ -133,9 +139,12 @@ function resolveSyncConfig(environment: SberEnvironment): SberSyncConfig {
   }
   if (!Number.isFinite(intervalMs) || intervalMs < 0) intervalMs = 5_000
 
+  const deepScanHours = envNumber('SBER_SYNC_DEEP_SCAN_HOURS', 6)
+
   return {
     accountNumber: resolveAccountNumber(environment),
     lookbackDays: Math.max(1, envInt('SBER_SYNC_LOOKBACK_DAYS', 30)),
+    deepScanEveryMs: Math.max(0, deepScanHours * 3_600_000),
     maxBackfillDays: Math.max(1, envInt('SBER_SYNC_MAX_BACKFILL_DAYS', 120)),
     intervalMs,
     intervalMinutes: intervalMs > 0 ? Math.max(1, Math.round(intervalMs / 60_000)) : 0,

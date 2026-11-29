@@ -17,7 +17,9 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
 
 const endpoint = new URL('/rest/v1/public_transactions', SUPABASE_URL);
 endpoint.searchParams.set('select', 'date,time,type,category,description,donor,amount,doc');
-endpoint.searchParams.set('order', 'date.desc');
+// Вторичная сортировка по времени: без неё строки с одинаковой датой
+// возвращаются в случайном порядке и data.json шумит в каждом коммите.
+endpoint.searchParams.set('order', 'date.desc,time.desc');
 endpoint.searchParams.set('limit', '5000');
 
 const resp = await fetch(endpoint, {

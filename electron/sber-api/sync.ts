@@ -293,6 +293,54 @@ export class SberSync {
       })
   }
 
+  /**
+   * Пересчитать контрагентов в стейдже текущим парсером.
+   * Без этого после исправления парсера старые строки останутся с «Частное лицо»
+   * и могут вернуть это значение в БД при восстановлении пропущенных операций.
+   */
+  async refreshStageFromRaw(): Promise<number> {
+    const stage = await this.loadStage()
+    if (!stage?.privateTransactions.length) return 0
+
+    const inputs = stage.privateTransactions.map((t) => ({
+      ...(t.raw || {}),
+      id: t.bankId || t.externalId,
+      date: t.operationAtFull || t.operationDate,
+      amount: (t.amountMinor / 100).toFixed(2),
+      currency: t.currency,
+      direction: t.direction,
+      purpose: t.purpose
+    }))
+    const { private: normalized } = normalizeTransactions(inputs, null)
+    const byId = new Map(normalized.map((t) => [t.externalId, t]))
+
+    let changed = 0
+    const privateTransactions = stage.privateTransactions.map((old) => {
+      const next = byId.get(old.externalId)
+      if (!next) return old
+      if (
+        next.counterpartyName === old.counterpartyName &&
+        next.counterpartyBank === old.counterpartyBank &&
+        next.counterpartyAccount === old.counterpartyAccount
+      ) {
+        return old
+      }
+      changed++
+      return {
+        ...old,
+        counterpartyName: next.counterpartyName,
+        counterpartyBank: next.counterpartyBank,
+        counterpartyAccount: next.counterpartyAccount
+      }
+    })
+
+    if (changed) {
+      await this.saveStage({ ...stage, privateTransactions })
+      sberLog.info('Стейдж пересчитан текущим парсером', { changed })
+    }
+    return changed
+  }
+
   /** Строки из последнего стейджа (совместимость с ручной кнопкой синка). */
   async toTransactionRows(): Promise<{
     rows: Array<Record<string, unknown>>

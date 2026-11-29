@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { normalizeTransactions, sumIncomingByCurrency } = require(join(root, 'out', 'main', 'sber-api', 'index.js'))
+const { normalizeTransactions, sumIncomingByCurrency, computeSyncWindow } = require(join(root, 'out', 'main', 'sber-api', 'index.js'))
 
 const ops = [
   {
@@ -81,6 +81,124 @@ check('Сумма поступлений RUB', totals.RUB === 7500.5, `полу�
 // Дедупликация по externalId
 const ids = pub.map((p) => p.externalId)
 check('Нет дублей в публичном наборе', new Set(ids).size === ids.length, `${ids.length} записей, ${new Set(ids).size} уникальных`)
+
+// --- Регрессия: ФИО внутри составного имени плательщика ---
+// Сбер кладёт ФИО в одно поле вместе с названием банка и номером счёта.
+// Раньше hasOrgMarker() отбрасывал всю строку («ПАО Сбербанк//...») и в БД
+// уходило «Частное лицо», хотя фамилия была в сырых данных.
+const donorCases = [
+  {
+    label: 'ФИО в сегменте // (реальная операция 27.11)',
+    op: {
+      id: 'NAME-1', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
+      rurTransfer: { payerName: 'ПАО Сбербанк//ГАЗИЕВА АМИНАТ АСАДУЛАЕВНА//3600718303621//' },
+      purpose: 'А;27/11/2026'
+    },
+    expected: 'ГАЗИЕВА А. А.'
+  },
+  {
+    label: 'ФИО в сегменте // (операция 11.09)',
+    op: {
+      id: 'NAME-2', date: '2026-09-11', amount: 150, currency: 'RUB', direction: 'credit',
+      payerName: 'ПАО Сбербанк//ГАЗИЕВА АМИНАТ АСАДУЛАЕВНА//3600499104337//',
+      purpose: 'А;11/09/2026'
+    },
+    expected: 'ГАЗИЕВА А. А.'
+  },
+  {
+    label: 'ФИО склеено с названием банка',
+    op: {
+      id: 'NAME-3', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
+      payerName: 'СБЕРБАНКГАЗИЕВ Г. П. Д. КВ. 5',
+      purpose: 'На благотворительность'
+    },
+    expected: 'ГАЗИЕВ Г. П.'
+  },
+  {
+    label: 'Реестровый платёж остаётся «Сбербанк»',
+    op: {
+      id: 'NAME-4', date: '2026-11-27', amount: 49.65, currency: 'RUB', direction: 'credit',
+      payerName: 'ПРИНЯТЫМ П. С.',
+      purpose: 'ПО ПРИНЯТЫМ ПЛАТЕЖАМ С 26/11/2026 ПО 26/11/2026 НА ОБЩУЮ СУММУ 50.00,В Т.Ч.УСЛ.БАНКА:0.35,В КОЛ-ВЕ 1,СОГЛАСНО ЭЛ.РЕЕСТРУ'
+    },
+    expected: 'Сбербанк'
+  },
+  {
+    label: 'Организация без ФИО не превращается в имя',
+    op: {
+      id: 'NAME-5', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
+      payerName: 'ООО Ромашка', purpose: 'Оплата услуг'
+    },
+    expected: 'Частное лицо'
+  },
+  {
+    label: 'Служебный текст в // не превращается в ФИО',
+    op: {
+      id: 'NAME-6', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
+      payerName: 'ПАО Сбербанк//БЕЗНАЛИЧНЫЙ ПЛАТЕЖ//123456//', purpose: 'А;27/11/2026'
+    },
+    expected: 'Частное лицо'
+  }
+]
+
+for (const { label, op, expected } of donorCases) {
+  const out = normalizeTransactions([op], null)
+  const actual = out.private[0]?.counterpartyName ?? null
+  check(label, actual === expected, `ожидалось ${JSON.stringify(expected)}, получено ${JSON.stringify(actual)}`)
+}
+
+// --- Регрессия: окно синка должно уметь возвращаться назад ---
+// Раньше после сдвига курсора прогон смотрел только «вчера–сегодня», поэтому
+// операции, потерянные при восстановлении БД, больше никогда не перечитывались.
+const syncCfg = {
+  lookbackDays: 30,
+  maxBackfillDays: 120,
+  deepScanEveryMs: 6 * 60 * 60 * 1000,
+  timezoneOffsetMinutes: 180
+}
+const nowMs = Date.parse('2026-11-29T12:00:00Z')
+const windowBase = { today: '2026-11-29', config: syncCfg, nowMs }
+const normal = computeSyncWindow({
+  ...windowBase,
+  cursor: {
+    lastSyncedDate: '2026-11-28',
+    lastAttemptAt: '2026-11-29T11:00:00Z',
+    lastSuccessAt: '2026-11-29T11:00:00Z',
+    lastDeepScanAt: '2026-11-29T10:00:00Z'
+  }
+})
+check('Обычное окно: курсор − 1 день', normal.fromDate === '2026-11-27' && !normal.deep, JSON.stringify(normal))
+
+const deep = computeSyncWindow({
+  ...windowBase,
+  cursor: {
+    lastSyncedDate: '2026-11-28',
+    lastAttemptAt: '2026-11-29T11:00:00Z',
+    lastSuccessAt: '2026-11-29T11:00:00Z',
+    lastDeepScanAt: '2026-11-29T04:00:00Z'
+  }
+})
+check('Глубокая сверка: 30 дней назад', deep.fromDate === '2026-10-30' && deep.deep, JSON.stringify(deep))
+
+const firstRun = computeSyncWindow({
+  ...windowBase,
+  cursor: { lastSyncedDate: null, lastAttemptAt: null, lastSuccessAt: null, lastDeepScanAt: null }
+})
+check('Первый запуск тоже deep', firstRun.deep && firstRun.fromDate === '2026-10-30', JSON.stringify(firstRun))
+
+const explicit = computeSyncWindow({
+  ...windowBase,
+  options: { fromDate: '2026-11-19', toDate: '2026-11-20' },
+  cursor: { lastSyncedDate: '2026-11-28', lastAttemptAt: null, lastSuccessAt: null, lastDeepScanAt: null }
+})
+check('Явный период не перезаписывается', explicit.fromDate === '2026-11-19' && explicit.toDate === '2026-11-20' && !explicit.deep, JSON.stringify(explicit))
+
+const clamped = computeSyncWindow({
+  ...windowBase,
+  config: { ...syncCfg, lookbackDays: 200 },
+  cursor: { lastSyncedDate: null, lastAttemptAt: null, lastSuccessAt: null, lastDeepScanAt: null }
+})
+check('Предохранитель maxBackfillDays', clamped.fromDate === '2026-08-01', JSON.stringify(clamped))
 
 console.log('')
 console.log(`Публичная запись (пример): ${JSON.stringify(pub[0])}`)

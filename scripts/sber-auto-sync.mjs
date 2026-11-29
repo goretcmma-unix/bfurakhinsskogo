@@ -84,6 +84,25 @@ function releaseLocalLock() {
 }
 process.on('exit', releaseLocalLock)
 
+// Supabase — источник данных, data.json — его публичный снимок. GitHub Actions
+// обновляет снимок отдельным шагом; локальный демон делает это здесь, иначе
+// приложение может показывать вчерашние данные после успешного синка.
+function refreshPublicData() {
+  if (process.env.GITHUB_ACTIONS === 'true') return
+  const script = path.join(root, 'scripts', 'sync-public-data.mjs')
+  try {
+    execFileSync(process.execPath, [script], { stdio: 'inherit', env: process.env })
+    console.log(JSON.stringify({ ts: new Date().toISOString(), event: 'public_data_refreshed' }))
+  } catch (e) {
+    console.error(JSON.stringify({
+      ts: new Date().toISOString(),
+      event: 'public_data_refresh_failed',
+      error: e instanceof Error ? e.message : String(e)
+    }))
+    process.exitCode = 1
+  }
+}
+
 async function savedAtOfTokenFile(buf) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sber-repo-tokens-'))
   try {
@@ -198,8 +217,10 @@ async function runTick(trigger) {
       error: entry.error || null,
       ms: Date.now() - t0
     }
-    if (ok) console.log(JSON.stringify(line))
-    else {
+    if (ok) {
+      console.log(JSON.stringify(line))
+      refreshPublicData()
+    } else {
       console.error(JSON.stringify(line))
       // GitHub must not report a green run when the sync actually failed.
       process.exitCode = 1
