@@ -23,3 +23,22 @@ resources/*.key
 supabase/
 sber-github-secret.base64.txt
 .local/
+
+# supabase/ is ignored wholesale by default. Re-include only the files that
+# are part of the YooKassa SBP implementation; keep the CLI cache ignored.
+!supabase/
+supabase/*
+!supabase/config.toml
+!supabase/schema.sql
+!supabase/functions/
+supabase/functions/*
+!supabase/functions/create-yookassa-payment/
+supabase/functions/create-yookassa-payment/*
+!supabase/functions/create-yookassa-payment/index.ts
+!supabase/functions/yookassa-webhook/
+supabase/functions/yookassa-webhook/*
+!supabase/functions/yookassa-webhook/index.ts
+!supabase/migrations/
+supabase/migrations/*
+!supabase/migrations/20261129120000_yookassa_sbp.sql
+supabase/.temp/

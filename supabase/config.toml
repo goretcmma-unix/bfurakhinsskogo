@@ -1,0 +1,9 @@
+project_id = "ybgxfewbhjvtgdklzihr"
+
+[functions.create-yookassa-payment]
+verify_jwt = true
+
+[functions.yookassa-webhook]
+# ЮKassa присылает уведомление без JWT — проверку пропускаем и доверяем только
+# повторному GET к API ЮKassa внутри функции.
+verify_jwt = false

@@ -24,7 +24,7 @@
     <link rel="preload" as="image" type="image/svg+xml" href="fondlogotip.svg" fetchpriority="high">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ybgxfewbhjvtgdklzihr.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
     <meta name="description" content="Благотворительный фонд имени Абдуллахаджи Урахинского — прозрачная статистика пожертвований и расходов" />
@@ -1463,27 +1463,6 @@
       .donate-sbp { width: 100%; margin: 0; padding: 12px 16px; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; background: #0f1312; color: var(--text); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
       .donate-sbp:hover { background: #151a19; border-color: rgba(255,255,255,0.16); }
       .sbp-mark { width: 30px; height: 30px; flex-shrink: 0; }
-      .donate-qr-toggle { background: transparent; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-soft); padding: 11px 14px; font-size: 14px; width: 100%; cursor: pointer; margin-top: 0; transition: border-color 0.15s, background 0.15s; }
-      .donate-qr-toggle:hover { border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); }
-      .donate-qr-view { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 0 4px; }
-      .donate-qr-view .donate-qr-img { max-width: 200px; width: 100%; height: auto; border-radius: 12px; padding: 12px; background: #fff; }
-      .donate-qr-view .donate-qr-hint { display: block; margin: 14px 0 0; font-size: 13px; color: var(--muted-strong); }
-      .donate-qr-back { width: 100%; margin-top: 20px; padding: 12px 16px; font-size: 14px; font-weight: 500; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: #0f1312; color: var(--text); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-      .donate-qr-back:hover { background: #151a19; border-color: rgba(255,255,255,0.16); }
-      .donate-bank-view { display: none; flex-direction: column; align-items: stretch; text-align: left; padding: 4px 0 0; }
-      .donate-bank-grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 6px; width: 100%; }
-      .donate-bank-item { appearance: none; -webkit-appearance: none; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; width: 88px; padding: 10px 4px; border: none; border-radius: 14px; background: transparent; color: var(--text); cursor: pointer; transition: background 0.18s ease, transform 0.18s ease; }
-      .donate-bank-item:hover { background: rgba(255,255,255,0.05); }
-      .donate-bank-item:active { transform: scale(0.97); }
-      .donate-bank-item:focus-visible { outline: 2px solid rgba(74,222,128,0.55); outline-offset: 2px; }
-      .donate-bank-icon { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-      .donate-bank-icon svg, .donate-bank-icon img { width: 52px; height: 52px; display: block; }
-      .donate-bank-name { font-size: 13px; font-weight: 500; line-height: 1.2; color: rgba(232,237,237,0.92); letter-spacing: -0.01em; }
-      .donate-bank-hint { margin: 18px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted-strong); }
-      .donate-bank-view .donate-qr-back { margin-top: 24px; }
-      .donate-modal.qr-mode .donate-form-body { display: none; }
-      .donate-modal.qr-mode .donate-qr-view { display: flex; }
-      .donate-modal.qr-mode .donate-header { margin-bottom: 8px; }
       .donate-consent { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 320px) 1fr; align-items: start; margin-top: 16px; font-size: 12px; color: var(--muted-strong); line-height: 1.5; text-align: center; cursor: pointer; }
       .donate-consent-control { position: absolute; left: max(0px, calc(50% - 160px)); top: 2px; width: 18px; height: 18px; }
       .donate-consent input { position: absolute; inset: 0; z-index: 1; width: 18px; height: 18px; margin: 0; opacity: 0; cursor: pointer; }
@@ -1901,7 +1880,7 @@
         <button type="button" class="donate-close" id="donateClose" aria-label="Закрыть">×</button>
         <div class="donate-header">
           <h2 class="donate-title" id="donateTitle">Пожертвование</h2>
-          <p class="donate-sub" id="donateSub">Укажите сумму и способ оплаты</p>
+          <p class="donate-sub" id="donateSub">Укажите сумму пожертвования</p>
         </div>
 
         <div class="donate-form-body" id="donateFormBody">
@@ -1918,19 +1897,16 @@
               <input class="donate-field has-suffix" id="donateAmount" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1000" placeholder="Другая сумма">
               <span class="donate-input-suffix" aria-hidden="true">₽</span>
             </div>
-            <label class="visually-hidden" for="donateName">Имя (необязательно)</label>
-            <input class="donate-field" id="donateName" type="text" autocomplete="name" placeholder="Имя для отчёта (необязательно)">
+            <label class="visually-hidden" for="donateName">Имя для отчёта (необязательно)</label>
+            <input class="donate-field" id="donateName" type="text" autocomplete="name" placeholder="Имя для отчёта (необязательно)" maxlength="200">
+            <label class="visually-hidden" for="donateComment">Комментарий (необязательно)</label>
+            <input class="donate-field" id="donateComment" type="text" placeholder="Комментарий (необязательно)" maxlength="1000">
           </div>
 
-          <p class="donate-payment-label">Способ оплаты</p>
-          <div class="donate-payment-methods">
-            <button type="button" class="btn-primary donate-pay" id="donatePay" disabled><span class="donate-btn-label">Оплатить картой</span></button>
-            <button type="button" class="donate-sbp" id="donateSbp" disabled>
-              <img class="sbp-mark" src="sbp.svg" alt="" aria-hidden="true">
-              <span class="donate-btn-label">Оплатить через СБП</span>
-            </button>
-            <button type="button" class="donate-qr-toggle" id="donateQrToggle" disabled><span class="donate-btn-label">QR-код для оплаты</span></button>
-          </div>
+          <button type="button" class="donate-sbp" id="donateSbp" disabled>
+            <img class="sbp-mark" src="sbp.svg" alt="" aria-hidden="true">
+            <span class="donate-btn-label">Оплатить через СБП</span>
+          </button>
 
           <label class="donate-consent" id="donateConsentLabel" for="donateConsent">
             <span class="donate-consent-control">
@@ -1942,11 +1918,6 @@
           <p class="donate-error" id="donateError" role="status" aria-live="polite"></p>
         </div>
 
-        <div class="donate-qr-view" id="donateQrView">
-          <img class="donate-qr-img" src="qr.png" alt="QR-код для оплаты" />
-          <p class="donate-qr-hint">Отсканируйте камерой телефона</p>
-          <button type="button" class="donate-qr-back" id="donateQrBack">Назад</button>
-        </div>
       </div>
     </div>
 
@@ -3079,11 +3050,11 @@ requestAnimationFrame(() => {
 
       function initDonate() {
         const overlay = document.getElementById('donateOverlay');
-        const modal = overlay ? overlay.querySelector('.donate-modal') : null;
         const closeBtn = document.getElementById('donateClose');
-        const payBtn = document.getElementById('donatePay');
+        const sbpBtn = document.getElementById('donateSbp');
         const amountInput = document.getElementById('donateAmount');
         const nameInput = document.getElementById('donateName');
+        const commentInput = document.getElementById('donateComment');
         const amtBtns = Array.from(document.querySelectorAll('.donate-amt'));
         const quickAmounts = amountInput && amountInput.parentElement && amountInput.parentElement.parentElement
           ? amountInput.parentElement.parentElement.previousElementSibling : null;
@@ -3092,89 +3063,15 @@ requestAnimationFrame(() => {
         };
         syncQuickAmounts();
         window.addEventListener('resize', syncQuickAmounts);
-        const qrToggle = document.getElementById('donateQrToggle');
-        const qrBack = document.getElementById('donateQrBack');
-        const sbpBtn = document.getElementById('donateSbp');
         const consent = document.getElementById('donateConsent');
         const consentLabel = document.getElementById('donateConsentLabel');
         const errorEl = document.getElementById('donateError');
         const sub = document.getElementById('donateSub');
         const formBody = document.getElementById('donateFormBody');
-        const DONATE_PAYMENT_URL = 'https://v.sber.ru/sms/payment?cs=7536763688337&sid=lkpu';
-        const DONATE_PAYMENT_PASSTHROUGH = true; // ссылка СберБизнеса уже содержит сумму и получателя
+        const YOOKASSA_FUNCTION_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co/functions/v1/create-yookassa-payment';
+        const YOOKASSA_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliZ3hmZXdiaGp2dGdka2x6aWhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzQxNDMsImV4cCI6MjEwOTgxMDE0M30.TNtI-728-qIjKxBGhVi0Ckrfug1ogL-t0hHtODTtfAA';
         if (!overlay) return;
 
-        const qrView = document.getElementById('donateQrView');
-        const bankView = document.createElement('div');
-        bankView.className = 'donate-bank-view';
-        bankView.style.display = 'none';
-        const bankGrid = document.createElement('div');
-        bankGrid.className = 'donate-bank-grid';
-        const bankLogos = [
-          {
-            id: 'sberbank', name: 'Сбербанк', hint: 'Оплата откроется в СберБанк Онлайн',
-            svg: '<svg viewBox="8 8 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sb26e" x1="2.8609" x2="1.9219" y1="10.437" y2="5.9444" gradientTransform="matrix(2.8737,0,0,4.7565,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".1444" stop-color="#F2E913"/><stop offset=".3037" stop-color="#E7E518"/><stop offset=".5823" stop-color="#CADB26"/><stop offset=".891" stop-color="#A3CD39"/></linearGradient><linearGradient id="sb26b" x1="2.2789" x2="6.2815" y1="2.8981" y2="1.9766" gradientTransform="matrix(4.7565,0,0,2.8737,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".0592" stop-color="#0FA8E0"/><stop offset=".5385" stop-color="#0099F9"/><stop offset=".9234" stop-color="#0291EB"/></linearGradient><linearGradient id="sb26c" x1="5.8248" x2="10.351" y1="18.547" y2="17.929" gradientTransform="matrix(4.7565,0,0,2.8737,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".1226" stop-color="#A3CD39"/><stop offset=".2846" stop-color="#86C339"/><stop offset=".8693" stop-color="#21A038"/></linearGradient><linearGradient id="sb26d" x1="5.8242" x2="9.626" y1="1.6952" y2="2.3792" gradientTransform="matrix(4.8418,0,0,2.8231,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".0566" stop-color="#0291EB"/><stop offset=".79" stop-color="#0C8ACB"/></linearGradient><linearGradient id="sb26a" x1="2.0994" x2="6.483" y1="16.889" y2="17.961" gradientTransform="matrix(4.5708,0,0,2.9905,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".1324" stop-color="#F2E913"/><stop offset=".2977" stop-color="#EBE716"/><stop offset=".5306" stop-color="#D9E01F"/><stop offset=".8023" stop-color="#BBD62D"/><stop offset=".9829" stop-color="#A3CD39"/></linearGradient><linearGradient id="sb26f" x1="1.8315" x2="2.9828" y1="6.695" y2="2.1176" gradientTransform="matrix(2.9905,0,0,4.5708,9.654,10.25)" gradientUnits="userSpaceOnUse"><stop offset=".0698" stop-color="#A3CD39"/><stop offset=".2599" stop-color="#81C55F"/><stop offset=".9216" stop-color="#0FA8E0"/></linearGradient></defs><path d="m62.448 22.14c1.3848 1.7886 2.5387 3.7504 3.5196 5.8275l-26.657 19.675-11.193-7.0392v-8.4239l11.136 6.9815z" fill="#21a038"/><path d="m16.751 40.02c0-0.40391 0-0.75008 0.05771-1.154l-6.7507-0.34606c0 0.46159-0.05771 0.98086-0.05771 1.4424 0 8.0778 3.2888 15.405 8.597 20.714l4.7889-4.789c-4.0966-4.0389-6.6353-9.6356-6.6353-15.867z" fill="url(#sb26e)"/><path d="m39.253 17.52c0.40388 0 0.75008 0 1.154 0.0577l0.3462-6.7507c-0.46158 0-0.98087-0.0577-1.4425-0.0577-8.0777 0-15.405 3.2888-20.714 8.597l4.7889 4.7889c4.0389-4.0966 9.6933-6.6353 15.867-6.6353z" fill="url(#sb26b)"/><path d="m39.253 62.53c-0.40389 0-0.75008 0-1.154-0.0577l-0.3462 6.7507c0.46158 0 0.98087 0.0577 1.4425 0.0577 8.0777 0 15.405-3.2888 20.714-8.597l-4.7889-4.789c-4.0389 4.1543-9.6356 6.6353-15.867 6.6353z" fill="url(#sb26c)"/><path d="m51.947 21.45 5.7121-4.212c-5.0197-4.0388-11.424-6.5199-18.406-6.5199v6.7507c4.7312 0.0577 9.1163 1.5002 12.694 3.9812z" fill="url(#sb26d)"/><path d="m68.563 40.02c0-1.7886-0.1731-3.5196-0.46159-5.2505l-6.2891 4.6736v0.57697c0 6.6353-2.8849 12.578-7.4431 16.675l4.5582 5.0198c5.8852-5.3082 9.6356-13.097 9.6356-21.695z" fill="#21a038"/><path d="m39.253 62.53c-6.6353 0-12.578-2.8849-16.675-7.4431l-5.0197 4.5582c5.3659 5.9429 13.097 9.6356 21.695 9.6356z" fill="url(#sb26a)"/><path d="m24.194 23.35-4.5582-5.0198c-5.9429 5.3659-9.6356 13.097-9.6356 21.694h6.7507c0-6.5776 2.8849-12.578 7.4431-16.675z" fill="url(#sb26f)"/></svg>'
-          },
-          {
-            id: 'tbank', name: 'Т-Банк',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#FFDD2D"/><path d="M12 14h24v5.2H27.2V34H20.8V19.2H12V14z" fill="#333"/></svg>'
-          },
-          {
-            id: 'alfabank', name: 'Альфа-Банк',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#EF3124"/><path d="M16.2 32.8h3.9l1.4-4h5.1l1.4 4h4L26.1 15h-4.2l-5.7 17.8zm6.4-7.1 1.5-4.8 1.5 4.8h-3zM14 35.2h20v2.8H14v-2.8z" fill="#fff"/></svg>'
-          },
-          {
-            id: 'vtb', name: 'ВТБ',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0A2896"/><path d="M11 16.5h4.6l2.4 9.2 2.4-9.2h4.1l2.4 9.2 2.4-9.2H34l-4.8 15h-4.2l-2.5-8.8-2.5 8.8h-4.2L11 16.5zm24.5 0h6.5v3.4h-6.5v-3.4zm0 5.8h5.5v3.4h-5.5v-3.4zm0 5.8h4.5v3.4h-4.5v-3.4z" fill="#fff"/></svg>'
-          },
-          {
-            id: 'gazprombank', name: 'Газпромбанк',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0D1F3C"/><path d="M13 13h22v5.5H18.5v11H29v-3.5h-4.5v-5H35v14H13V13z" fill="#4DA6FF"/></svg>'
-          },
-          {
-            id: 'ozon', name: 'Ozon Банк',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#005BFF"/><path d="M24 13c-6.1 0-11 4.9-11 11s4.9 11 11 11 11-4.9 11-11-4.9-11-11-11zm0 4.2c3.8 0 6.8 3 6.8 6.8s-3 6.8-6.8 6.8-6.8-3-6.8-6.8 3-6.8 6.8-6.8z" fill="#fff"/></svg>'
-          },
-          {
-            id: 'sovcombank', name: 'Совкомбанк',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#003791"/><path d="M14 24c0-5.5 4.5-10 10-10 2.8 0 5.3 1.1 7.1 3l-3.4 3.1c-.9-1-2.2-1.6-3.7-1.6-2.8 0-5 2.2-5 5s2.2 5 5 5c1.5 0 2.8-.6 3.7-1.6l3.4 3.1c-1.8 1.9-4.3 3-7.1 3-5.5 0-10-4.5-10-10z" fill="#fff"/><path d="M31.5 19.5h4.5v9h-4.5z" fill="#F5C400"/></svg>'
-          },
-          {
-            id: 'mkb', name: 'МКБ',
-            svg: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#B20000"/><path d="M12 15h4.2v7.2L21.5 15h5l-6 7.9 6.4 10.1h-5l-4.1-6.6-1.6 2V33H12V15zm15 0h4.2v7.2h.8l4.2-7.2h4.8l-5.3 8.3 5.7 9.7h-5l-4.4-7.5h-.8V33H27V15z" fill="#fff"/></svg>'
-          }
-        ];
-
-        const setBankHint = (text) => { if (bankHint) bankHint.textContent = text; };
-        bankLogos.forEach((bank) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'donate-bank-item';
-          btn.setAttribute('aria-label', 'Оплатить через ' + bank.name);
-          const icon = document.createElement('span');
-          icon.className = 'donate-bank-icon';
-          icon.setAttribute('aria-hidden', 'true');
-          icon.innerHTML = bank.svg;
-          const label = document.createElement('span');
-          label.className = 'donate-bank-name';
-          label.textContent = bank.name;
-          btn.append(icon, label);
-          btn.addEventListener('click', () => {
-            const state = syncDonateState();
-            if (!state.ok || !requireConsent()) return;
-            beginPayment(bank.id);
-          });
-          bankGrid.appendChild(btn);
-        });
-        const bankHint = document.createElement('p');
-        bankHint.className = 'donate-bank-hint';
-        bankHint.textContent = 'Выберите банк для оплаты';
-        const bankBack = document.createElement('button');
-        bankBack.type = 'button';
-        bankBack.className = 'donate-qr-back';
-        bankBack.textContent = 'Назад';
-        bankView.append(bankGrid, bankHint, bankBack);
-        if (modal) modal.appendChild(bankView);
         let donateBusy = false;
         const getAmount = () => Number(String(amountInput && amountInput.value || '').replace(/\D/g, '')) || 0;
         const setError = (msg, consentError = false) => {
@@ -3184,23 +3081,22 @@ requestAnimationFrame(() => {
         const syncDonateState = () => {
           const amount = getAmount();
           const ok = amount >= 50 && !donateBusy;
-          [payBtn, sbpBtn, qrToggle].forEach(btn => { if (btn) btn.disabled = !ok; });
+          if (sbpBtn) sbpBtn.disabled = !ok;
           if (amount > 0 && amount < 50) setError('Минимальная сумма пожертвования — 50 ₽');
           else if (consent && consent.checked) setError('');
           return { amount, ok: amount >= 50 && !donateBusy };
         };
         const setBusy = (busy, labelText) => {
           donateBusy = busy;
-          [payBtn, sbpBtn, qrToggle].forEach(btn => {
-            const labelEl = btn && btn.querySelector('.donate-btn-label');
-            if (!labelEl) return;
+          const labelEl = sbpBtn && sbpBtn.querySelector('.donate-btn-label');
+          if (labelEl) {
             if (!labelEl.dataset.defaultLabel) labelEl.dataset.defaultLabel = labelEl.textContent;
             labelEl.textContent = busy && labelText ? labelText : labelEl.dataset.defaultLabel;
-          });
+          }
           syncDonateState();
         };
-        const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; syncDonateState(); };
-        const close = () => { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if (modal) modal.classList.remove('qr-mode'); bankView.style.display='none'; if (sub) sub.style.display=''; if (formBody) formBody.style.display=''; if (qrView) qrView.style.display=''; setBusy(false); setError(''); };
+        const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; syncDonateState(); };
+        const close = () => { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (sub) sub.style.display = ''; if (formBody) formBody.style.display = ''; setBusy(false); setError(''); };
         document.querySelectorAll('[data-donate]').forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); open(); }));
         if (closeBtn) closeBtn.addEventListener('click', close);
         overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
@@ -3236,60 +3132,45 @@ requestAnimationFrame(() => {
           }
           return true;
         };
-        const beginPayment = (method) => {
+        const payWithSbp = async () => {
           const state = syncDonateState();
           if (!state.ok || !requireConsent()) return;
-          if (!DONATE_PAYMENT_URL) {
-            setError('Платёжный сервис ещё не подключён. Для оплаты используйте реквизиты фонда или обратитесь: fondabdullakhadzhi@mail.ru');
-            return;
-          }
-          setBusy(true, 'Открываем оплату…');
+          setError('');
+          setBusy(true, 'Переходим к оплате...');
           try {
-            const url = new URL(DONATE_PAYMENT_URL, window.location.href);
-            if (!DONATE_PAYMENT_PASSTHROUGH) {
-              url.searchParams.set('amount', String(state.amount));
-              url.searchParams.set('method', method);
-              const name = (nameInput && nameInput.value || '').trim();
-              if (name) url.searchParams.set('name', name);
+            const response = await fetch(YOOKASSA_FUNCTION_URL, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: YOOKASSA_ANON_KEY,
+                Authorization: 'Bearer ' + YOOKASSA_ANON_KEY
+              },
+              body: JSON.stringify({
+                amount: state.amount,
+                donor_name: (nameInput && nameInput.value || '').trim(),
+                comment: (commentInput && commentInput.value || '').trim()
+              })
+            });
+            if (!response.ok) {
+              let detail = '';
+              try {
+                const err = await response.json();
+                if (err && err.error) detail = ' (' + err.error + ')';
+              } catch (e) {}
+              throw new Error('HTTP ' + response.status + detail);
             }
-            window.location.assign(url.toString());
+            const result = await response.json();
+            if (!result || !result.confirmation_url) throw new Error('no confirmation_url');
+            window.location.assign(result.confirmation_url);
           } catch (e) {
-            console.error('[donate] payment redirect failed', e);
-            setError('Не удалось открыть платёжную страницу. Попробуйте позже или свяжитесь с фондом.');
+            console.error('[donate] yookassa payment failed', e);
+            setError('Не удалось начать оплату. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');
             setBusy(false);
           }
         };
-        if (payBtn) payBtn.addEventListener('click', () => {
-          const state = syncDonateState();
-          if (!state.ok || !requireConsent()) return;
-          if (qrView) qrView.style.display = 'none';
-          if (formBody) formBody.style.display = 'none';
-          if (sub) sub.style.display = 'none';
-          bankView.style.display = 'flex';
-          if (modal) modal.classList.add('qr-mode');
-        });
-        if (bankBack) bankBack.addEventListener('click', () => {
-          bankView.style.display = 'none';
-          if (sub) sub.style.display = '';
-          if (formBody) formBody.style.display = '';
-          if (modal) modal.classList.remove('qr-mode');
-        });
-        if (sbpBtn) sbpBtn.addEventListener('click', () => {
-          const state = syncDonateState();
-          if (!state.ok || !requireConsent()) return;
-          setError('СБП для фонда пока не подключён. Воспользуйтесь QR-кодом для оплаты или кнопкой «Оплатить картой».');
-        });
-        if (qrToggle && modal) qrToggle.addEventListener('click', () => {
-          const state = syncDonateState();
-          if (!state.ok || !requireConsent()) return;
-          bankView.style.display = 'none';
-          if (qrView) qrView.style.display = '';
-          modal.classList.add('qr-mode');
-        });
-        if (qrBack && modal) qrBack.addEventListener('click', () => modal.classList.remove('qr-mode'));
+        if (sbpBtn) sbpBtn.addEventListener('click', payWithSbp);
         syncDonateState();
       }
-
       function initLegalModals() {
         const overlay = document.getElementById('legalOverlay');
         const title = document.getElementById('legalTitle');
