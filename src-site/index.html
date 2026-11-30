@@ -1460,9 +1460,11 @@
       .donate-pay { width: 100%; justify-content: center; margin: 0; padding: 13px 16px; font-size: 15px; font-weight: 600; border-radius: 10px; background: var(--text); color: #0b0d0d; border: none; box-shadow: none; }
       .donate-pay:hover { background: #e8eded; box-shadow: none; }
       .donate-pay::before { display: none; }
-      .donate-sbp { width: 100%; margin: 0; padding: 12px 16px; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; background: #0f1312; color: var(--text); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-      .donate-sbp:hover { background: #151a19; border-color: rgba(255,255,255,0.16); }
-      .sbp-mark { width: 30px; height: 30px; flex-shrink: 0; }
+      .donate-sbp { width: 100%; margin: 0; padding: 12px 16px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--text); color: #0b0d0d; border: none; border-radius: 10px; cursor: pointer; transition: background 0.15s, box-shadow 0.15s; }
+      .donate-sbp:hover { background: #e8eded; box-shadow: 0 0 24px var(--accent-glow); }
+      .donate-sbp:disabled { background: #0f1312; color: var(--text); box-shadow: none; }
+      .sbp-mark { height: 24px; width: auto; flex-shrink: 0; }
+      .donate-btn-label { font-size: 15px; font-weight: 700; }
       .donate-consent { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 320px) 1fr; align-items: start; margin-top: 16px; font-size: 12px; color: var(--muted-strong); line-height: 1.5; text-align: center; cursor: pointer; }
       .donate-consent-control { position: absolute; left: max(0px, calc(50% - 160px)); top: 2px; width: 18px; height: 18px; }
       .donate-consent input { position: absolute; inset: 0; z-index: 1; width: 18px; height: 18px; margin: 0; opacity: 0; cursor: pointer; }
@@ -1903,9 +1905,9 @@
             <input class="donate-field" id="donateComment" type="text" placeholder="Комментарий (необязательно)" maxlength="1000">
           </div>
 
-          <button type="button" class="donate-sbp" id="donateSbp" disabled>
-            <img class="sbp-mark" src="sbp.svg" alt="" aria-hidden="true">
-            <span class="donate-btn-label">Оплатить через СБП</span>
+          <button type="button" class="donate-sbp" id="donateSbp" aria-label="Оплатить через СБП" disabled>
+            <span class="donate-btn-label">Оплатить через</span>
+            <img class="sbp-mark" src="sbp_logo_rgb-01.png" alt="" aria-hidden="true">
           </button>
 
           <label class="donate-consent" id="donateConsentLabel" for="donateConsent">
@@ -3073,6 +3075,8 @@ requestAnimationFrame(() => {
         if (!overlay) return;
 
         let donateBusy = false;
+        const MIN_DONATION = 10;
+        const MAX_DONATION = 1000000;
         const getAmount = () => Number(String(amountInput && amountInput.value || '').replace(/\D/g, '')) || 0;
         const setError = (msg, consentError = false) => {
           if (errorEl) errorEl.textContent = msg || '';
@@ -3080,11 +3084,13 @@ requestAnimationFrame(() => {
         };
         const syncDonateState = () => {
           const amount = getAmount();
-          const ok = amount >= 50 && !donateBusy;
+          const validAmount = amount >= MIN_DONATION && amount <= MAX_DONATION;
+          const ok = validAmount && !donateBusy;
           if (sbpBtn) sbpBtn.disabled = !ok;
-          if (amount > 0 && amount < 50) setError('Минимальная сумма пожертвования — 50 ₽');
-          else if (consent && consent.checked) setError('');
-          return { amount, ok: amount >= 50 && !donateBusy };
+          if (amount > 0 && amount < MIN_DONATION) setError('Минимальная сумма пожертвования — 10 ₽');
+          else if (amount > MAX_DONATION) setError('Максимальная сумма пожертвования — 1 000 000 ₽');
+          else if (!(consentLabel && consentLabel.classList.contains('invalid'))) setError('');
+          return { amount, ok };
         };
         const setBusy = (busy, labelText) => {
           donateBusy = busy;
@@ -3127,7 +3133,7 @@ requestAnimationFrame(() => {
         });
         const requireConsent = () => {
           if (consent && !consent.checked) {
-            setError('Поставьте галочку, чтобы продолжить', true);
+            setError('Поставьте галочку согласия с Договором пожертвования и Политикой обработки персональных данных', true);
             return false;
           }
           return true;
@@ -3136,7 +3142,7 @@ requestAnimationFrame(() => {
           const state = syncDonateState();
           if (!state.ok || !requireConsent()) return;
           setError('');
-          setBusy(true, 'Переходим к оплате...');
+          setBusy(true, 'Переход к оплате...');
           try {
             const response = await fetch(YOOKASSA_FUNCTION_URL, {
               method: 'POST',
@@ -3161,7 +3167,7 @@ requestAnimationFrame(() => {
             }
             const result = await response.json();
             if (!result || !result.confirmation_url) throw new Error('no confirmation_url');
-            window.location.assign(result.confirmation_url);
+            window.location.href = result.confirmation_url;
           } catch (e) {
             console.error('[donate] yookassa payment failed', e);
             setError('Не удалось начать оплату. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');

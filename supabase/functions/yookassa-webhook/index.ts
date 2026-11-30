@@ -4,8 +4,10 @@
  * Уведомление не доверяем: всегда перепроверяем платёж через GET /v3/payments/{id}
  * и только при status === 'succeeded' && paid === true записываем его в БД.
  * Повторные webhook-и безопасны: уникальный bank_transaction_id = yookassa:<id>.
+ * Платежи тестового магазина (test: true) по умолчанию НЕ попадают в отчёт.
  *
  * Секреты: YOOKASSA_SHOP_ID, YOOKASSA_SECRET_KEY.
+ * ALLOW_TEST_PAYMENTS=true — временно разрешить тестовые платежи в отчёте.
  * Для этой функции в Supabase нужно выключить JWT verification (verify_jwt = false).
  */
 
@@ -81,6 +83,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const payment = await verification.json() as Record<string, any>
+    if (String(payment?.id ?? '') !== paymentId) {
+      return json({ ok: true, ignored: 'payment_id_mismatch' })
+    }
+    if (payment?.test === true && Deno.env.get('ALLOW_TEST_PAYMENTS') !== 'true') {
+      return json({ ok: true, ignored: 'test_payment', payment_id: paymentId })
+    }
     if (payment?.status !== 'succeeded' || payment?.paid !== true) {
       return json({ ok: true, ignored: 'status', status: payment?.status ?? null, paid: payment?.paid ?? null })
     }

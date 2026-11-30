@@ -4,6 +4,9 @@
  * Секреты (Supabase → Project Settings → Edge Functions → Secrets):
  *   YOOKASSA_SHOP_ID
  *   YOOKASSA_SECRET_KEY
+ *   SITE_URL            — домен сайта, куда ЮKassa возвращает плательщика
+ *   YOOKASSA_PAYMENT_METHOD — 'sbp' (по умолчанию) или 'bank_card' для тестового
+ *                            магазина, где СБП недоступна
  *
  * Чеки 54-ФЗ НЕ создаём: блок `receipt` намеренно отсутствует.
  */
@@ -11,7 +14,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 const YOOKASSA_PAYMENTS_URL = 'https://api.yookassa.ru/v3/payments'
-const RETURN_URL = 'https://fond-urakhinskogo.ru'
+const DEFAULT_SITE_URL = 'https://fond-urakhinskogo.ru'
 const DESCRIPTION = 'Благотворительное пожертвование на уставную деятельность'
 const FUND_ID = Deno.env.get('CHARITY_FUND_ID') ?? '00000000-0000-0000-0000-000000000001'
 
@@ -44,6 +47,12 @@ function cleanString(value: unknown, maxLength: number): string {
     .slice(0, maxLength)
 }
 
+/** В тестовом магазине ЮKassa доступны только карты и ЮMoney, не СБП. */
+function paymentMethod(): 'sbp' | 'bank_card' {
+  const configured = (Deno.env.get('YOOKASSA_PAYMENT_METHOD') || 'sbp').trim().toLowerCase()
+  return configured === 'bank_card' ? 'bank_card' : 'sbp'
+}
+
 Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
@@ -60,13 +69,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const amount = Number(body?.amount)
-    if (!Number.isFinite(amount) || amount < 50 || amount > 1_000_000) {
+    if (!Number.isFinite(amount) || amount < 10 || amount > 1_000_000) {
       return json({ error: 'invalid_amount' }, 400)
     }
 
     const value = amount.toFixed(2)
-    const donorName = cleanString(body?.donor_name, 200)
+    const donorName = cleanString(body?.donor_name, 200) || 'Частное лицо'
     const comment = cleanString(body?.comment, 1000)
+    const siteUrl = (Deno.env.get('SITE_URL') || DEFAULT_SITE_URL).trim().replace(/\/+$/, '')
     const auth = basicAuth()
     // Idempotence-Key одновременно служит локальным id черновика.
     const idempotenceKey = crypto.randomUUID()
@@ -81,8 +91,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         amount: { value, currency: 'RUB' },
         capture: true,
-        payment_method_data: { type: 'sbp' },
-        confirmation: { type: 'redirect', return_url: RETURN_URL },
+        payment_method_data: { type: paymentMethod() },
+        confirmation: { type: 'redirect', return_url: siteUrl },
         description: DESCRIPTION,
         metadata: { donor_name: donorName, comment }
       })
