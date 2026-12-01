@@ -3281,11 +3281,11 @@ requestAnimationFrame(() => {
               '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
               '<button type="button" class="donate-sbp-pick" id="donateSbpPick">Выбрать банк (СБП)</button>' +
               '<div class="donate-sbp-banks" id="donateSbpBanks">' +
+                (isAndroid ? '<a class="donate-sbp-bank" href="intent://' + cleanHostAndPath + '#Intent;scheme=bank100000000000;end"><span class="donate-sbp-bank-icon" style="background:#40DED8;color:#06100f">СБП</span>Выбрать из установленных банков на телефоне</a>' : '') +
                 '<a class="donate-sbp-bank" href="bank100000000111://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#21A038">С</span>Сбербанк Онлайн</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000004://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#FFDD2D">Т</span>Т-Банк</a>' +
+                '<a class="donate-sbp-bank" href="bank100000000004://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#FFDD2D;color:#222">Т</span>Т-Банк</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000008://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#EF3124">А</span>Альфа-Банк</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000005://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#009FDF">В</span>ВТБ</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000001://' + cleanHostAndPath + '"><span class="donate-sbp-bank-icon" style="background:#0D69F2">Г</span>Газпромбанк</a>' +
               '</div>' +
               '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
               '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
