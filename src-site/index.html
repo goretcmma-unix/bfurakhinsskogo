@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+<!DOCTYPE
+              '<div class="donate-sbp-trust"><b>Сбер</b> · <b>Т-Банк</b> · <b>Альфа</b> · <b>ВТБ</b><br>Оплата через СБП — поддерживаются все банки РФ</div>' +\n              '<div class="donate-sbp-trust"><b>Сбер</b> · <b>Т-Банк</b> · <b>Альфа</b> · <b>ВТБ</b><br>Оплата через СБП — поддерживаются все банки РФ</div>' + html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
@@ -1500,7 +1501,15 @@
       }
       /* Если QR не загрузился — на десктопе показываем кнопку как запасной путь. */
       .donate-sbp-screen.qr-failed .donate-sbp-btn { display: inline-flex; }
-      .donate-sbp-hint { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
+      .donate-sbp-trust{display:none;margin:10px auto 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.72);font-size:12px;line-height:1.4;text-align:center;max-width:420px}
+.donate-sbp-trust b{color:#fff;font-weight:600}
+.donate-sbp-pick{display:none;width:100%;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:14px 18px;margin:0 0 14px;border-radius:12px;background:var(--accent);color:#06100f;font-size:15px;font-weight:700;border:none;cursor:pointer}
+.donate-sbp-banks{display:none;flex-direction:column;gap:10px;width:100%;margin:0 0 14px}
+.donate-sbp-banks.is-open{display:flex}
+.donate-sbp-bank{display:flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+@media (min-width:768px){.donate-sbp-trust{display:block}}
+@media (max-width:767px){.donate-sbp-pick{display:inline-flex}}
+.donate-sbp-hint { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
       .donate-sbp-btn { display: none; width: 100%; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; padding: 15px 18px; border-radius: 12px; background: var(--accent); color: #06100f; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(64,222,216,0.28); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
       .donate-sbp-btn:hover { background: #55e6e0; box-shadow: 0 8px 26px rgba(64,222,216,0.4); transform: translateY(-1px); }
       .donate-sbp-btn:active { transform: translateY(0); }
@@ -3239,7 +3248,6 @@ requestAnimationFrame(() => {
         }
 
         console.log('UI version: sbp-banks-v2');
-        console.log('UI version: sbp-banks-v2');
         function showSbpScreen(amountRub, confirmationUrl, paymentId) {
           stopSbpPoll();
           // НСПК может вернуть http:// — принудительно переводим в https://,
@@ -3271,14 +3279,14 @@ requestAnimationFrame(() => {
             screen.innerHTML =
               '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
               '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-              '' +
-              (isIOS ? ('<div class="donate-sbp-banks">' +
+              '<button type="button" class="donate-sbp-pick" id="donateSbpPick">Выбрать банк (СБП)</button>' +
+              '<div class="donate-sbp-banks" id="donateSbpBanks">' +
                 '<a class="donate-sbp-bank" href="bank100000000111://' + cleanHostAndPath + '">Сбербанк Онлайн</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000004://' + cleanHostAndPath + '">Т-Банк</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000008://' + cleanHostAndPath + '">Альфа-Банк</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000005://' + cleanHostAndPath + '">ВТБ</a>' +
                 '<a class="donate-sbp-bank" href="bank100000000001://' + cleanHostAndPath + '">Газпромбанк</a>' +
-                '</div>') : '') +
+              '</div>' +
               '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
               '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
               '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
@@ -3305,9 +3313,9 @@ requestAnimationFrame(() => {
             }
             const cancelBtn = document.getElementById('donateSbpCancel');
             if (cancelBtn) cancelBtn.addEventListener('click', cancelSbp);
-            if (isAndroid) {
-              setTimeout(() => { window.location.href = 'intent://' + cleanHostAndPath + '#Intent;scheme=https;end'; }, 150);
-            }
+            const pickBtn = document.getElementById('donateSbpPick');
+            const bankList = document.getElementById('donateSbpBanks');
+            if (pickBtn && bankList) pickBtn.addEventListener('click', () => { bankList.classList.toggle('is-open'); });
           });
           sbpPollTimer = setInterval(async () => {
             try {
