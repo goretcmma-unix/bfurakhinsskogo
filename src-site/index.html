@@ -1486,8 +1486,20 @@
       .donate-sbp-screen { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; padding: 2px 0 0; }
       .donate-sbp-sum { margin: 0 0 16px; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
       .donate-sbp-sum small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-      .donate-sbp-qr-card { display: block; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 14px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); line-height: 0; }
-      .donate-sbp-qr-card img { display: block; margin: 0 auto; width: 236px; max-width: 100%; height: auto; border-radius: 6px; }
+      /* Место под QR зарезервировано квадратом: картинка грузится асинхронно,
+         но высота экрана от этого не меняется. Размер зависит от ширины и
+         высоты экрана, поэтому телефон, планшет и ноутбук попадают сами. */
+      .donate-sbp-qr-card { --sbp-qr-size: clamp(112px, min(40vw, 30vh), 236px); position: relative; display: block; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 14px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); line-height: 0; }
+      .donate-sbp-qr-card img { position: relative; z-index: 1; display: block; margin: 0 auto; width: var(--sbp-qr-size); height: var(--sbp-qr-size); max-width: 100%; border-radius: 6px; opacity: 0; transition: opacity 0.25s ease; }
+      .donate-sbp-qr-card.is-ready img { opacity: 1; }
+      .donate-sbp-qr-card::after { content: ''; position: absolute; z-index: 0; inset: 14px; border-radius: 6px; background: linear-gradient(100deg, #e7ecea 0%, #f6f8f7 45%, #e7ecea 90%); background-size: 220% 100%; animation: sbpQrShimmer 1.2s linear infinite; }
+      .donate-sbp-qr-card.is-ready::after { content: none; }
+      @keyframes sbpQrShimmer {
+        0% { background-position: 0% 0; }
+        100% { background-position: -220% 0; }
+      }
+      /* Если QR не загрузился — на десктопе показываем кнопку как запасной путь. */
+      .donate-sbp-screen.qr-failed .donate-sbp-btn { display: inline-flex; }
       .donate-sbp-hint { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
       .donate-sbp-btn { display: none; width: 100%; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; padding: 15px 18px; border-radius: 12px; background: var(--accent); color: #06100f; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(64,222,216,0.28); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
       .donate-sbp-btn:hover { background: #55e6e0; box-shadow: 0 8px 26px rgba(64,222,216,0.4); transform: translateY(-1px); }
@@ -1510,17 +1522,34 @@
       .donate-sbp-screen.is-paid .donate-sbp-cancel { display: none; }
       .donate-sbp-screen.is-paid .donate-sbp-dot { animation: none; background: var(--accent); }
       .donate-sbp-screen.is-paid .donate-sbp-status { color: var(--accent); }
+      /* Планшеты: карточка по центру, крупная сумма и свободные отступы */
+      @media (min-width: 768px) and (max-width: 1024px) {
+        .donate-sbp-sum { font-size: 28px; }
+        .donate-sbp-hint { max-width: 340px; }
+      }
+      /* Телефоны: акцентная кнопка + компактный QR (размер задаёт clamp выше) */
       @media (max-width: 767px) {
         .donate-sbp-btn { display: inline-flex; margin: 0 0 18px; }
         .donate-sbp-qr-card { padding: 10px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.32); }
-        .donate-sbp-qr-card img { width: 148px; }
+        .donate-sbp-qr-card::after { inset: 10px; }
         .donate-sbp-hint { margin-bottom: 14px; }
         .donate-sbp-sum { font-size: 26px; margin-bottom: 14px; }
       }
-      @media (max-height: 620px) {
-        .donate-sbp-qr-card img { width: 180px; }
+      @media (max-width: 400px) {
+        .donate-sbp-sum { font-size: 23px; margin-bottom: 10px; }
+        .donate-sbp-hint { font-size: 12px; line-height: 1.45; }
+        .donate-sbp-status { font-size: 12px; }
+      }
+      /* Низкие экраны: небольшие ноутбуки и телефон в альбомной ориентации */
+      @media (max-height: 640px) {
         .donate-sbp-sum { font-size: 24px; margin-bottom: 10px; }
         .donate-sbp-hint { margin-bottom: 10px; }
+      }
+      @media (max-height: 560px) {
+        .donate-sbp-sum { font-size: 20px; margin-bottom: 8px; }
+        .donate-sbp-hint { display: none; }
+        .donate-sbp-status { margin-bottom: 8px; }
+        .donate-sbp-btn { padding: 12px 16px; }
       }
       @media (max-width: 640px) {
         .donate-overlay { align-items: flex-end; justify-content: center; padding: max(44px, calc(env(safe-area-inset-top) + 12px)) 12px max(12px, env(safe-area-inset-bottom)); }
@@ -3151,44 +3180,118 @@ requestAnimationFrame(() => {
           syncDonateState();
         };
 
+        // Высота модалки меняется при переходе «форма → экран СБП». Без анимации
+        // окно прыгает и уводит вверх кнопку закрытия, поэтому плавно
+        // перетекаем из старой высоты в новую.
+        const getModal = () => overlay.querySelector('.donate-modal') || overlay.firstElementChild;
+        let modalHeightAnim = null;
+        function animateModalHeight(mutate) {
+          const modal = getModal();
+          if (!modal || typeof mutate !== 'function') { if (mutate) mutate(); return; }
+          const from = modal.getBoundingClientRect().height;
+          if (modalHeightAnim) { try { modalHeightAnim.cancel(); } catch (e) {} modalHeightAnim = null; }
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          modal.style.height = '';
+          modal.style.overflow = '';
+          if (reduceMotion || typeof modal.animate !== 'function') { mutate(); return; }
+          modal.style.height = from + 'px';
+          modal.style.overflow = 'hidden';
+          mutate();
+          modal.style.height = 'auto';
+          const to = modal.getBoundingClientRect().height;
+          modal.style.height = from + 'px';
+          void modal.offsetHeight;
+          if (Math.abs(to - from) < 1.5) {
+            modal.style.height = '';
+            modal.style.overflow = '';
+            return;
+          }
+          const anim = modal.animate(
+            [{ height: from + 'px' }, { height: to + 'px' }],
+            { duration: 360, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'forwards' }
+          );
+          modalHeightAnim = anim;
+          const finish = () => {
+            if (modalHeightAnim !== anim) return;
+            modalHeightAnim = null;
+            modal.style.height = '';
+            modal.style.overflow = '';
+            try { anim.cancel(); } catch (e) {}
+          };
+          anim.onfinish = finish;
+          anim.oncancel = finish;
+        }
+
+        function restoreFormScreen() {
+          const screen = document.getElementById('donateSbpScreen');
+          if (screen) {
+            screen.style.display = 'none';
+            screen.classList.remove('is-paid', 'qr-failed');
+          }
+          if (formBody) formBody.style.display = '';
+          if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
+        }
+
+        function cancelSbp() {
+          stopSbpPoll();
+          animateModalHeight(restoreFormScreen);
+          setBusy(false);
+        }
+
         function showSbpScreen(amountRub, confirmationUrl, paymentId) {
           stopSbpPoll();
-          if (formBody) formBody.style.display = 'none';
-          if (sub) sub.textContent = 'Оплата через СБП';
-          let screen = document.getElementById('donateSbpScreen');
-          if (!screen) {
-            screen = document.createElement('div');
-            screen.id = 'donateSbpScreen';
-            screen.className = 'donate-sbp-screen';
-            const header = overlay.querySelector('.donate-header');
-            if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
-            else overlay.querySelector('.donate-modal').appendChild(screen);
-          }
           // НСПК может вернуть http:// — принудительно переводим в https://,
           // иначе телефоны показывают предупреждение «Небезопасный сайт».
           const safeConfirmUrl = String(confirmationUrl).replace(/^http:\/\//i, 'https://');
-          // Кнопка на телефоне открывает системный выбор банковских приложений
-          // через deep link, не заходя на веб-страницу qr.nspk.ru.
-          const bankUrl = safeConfirmUrl.replace(/^https?:\/\//i, 'bank100000000000://');
+          // Ссылка qr.nspk.ru — официальный universal link СБП: iOS/Android
+          // сами открывают установленное банковское приложение (или chooser).
+          // Кастомная схема bank100000000000:// не зарегистрирована и в Safari
+          // даёт ошибку «address is invalid», поэтому используем https.
           const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(safeConfirmUrl);
-          const safeUrl = bankUrl.replace(/"/g, '&quot;');
-          screen.classList.remove('is-paid');
-          screen.innerHTML =
-            '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
-            '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-            '<a class="donate-sbp-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выбрать банк (СБП)</a>' +
-            '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
-            '<p class="donate-sbp-hint">Откройте приложение банка → «Оплатить по QR» или наведите камеру телефона</p>' +
-            '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
-            '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
-          screen.style.display = 'flex';
-          const cancelBtn = document.getElementById('donateSbpCancel');
-          if (cancelBtn) cancelBtn.addEventListener('click', () => {
-            stopSbpPoll();
-            screen.style.display = 'none';
-            if (formBody) formBody.style.display = '';
-            if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
-            setBusy(false);
+          const safeUrl = safeConfirmUrl.replace(/"/g, '&quot;');
+          animateModalHeight(() => {
+            if (formBody) formBody.style.display = 'none';
+            if (sub) sub.textContent = 'Оплата через СБП';
+            let screen = document.getElementById('donateSbpScreen');
+            if (!screen) {
+              screen = document.createElement('div');
+              screen.id = 'donateSbpScreen';
+              screen.className = 'donate-sbp-screen';
+              const header = overlay.querySelector('.donate-header');
+              if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
+              else getModal().appendChild(screen);
+            }
+            screen.classList.remove('is-paid', 'qr-failed');
+            screen.innerHTML =
+              '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
+              '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+              '<a class="donate-sbp-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выбрать банк (СБП)</a>' +
+              '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
+              '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
+              '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
+              '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
+            screen.style.display = 'flex';
+            const modal = getModal();
+            if (modal) modal.scrollTop = 0;
+            // QR приходит с внешнего сервиса. Квадрат под него уже зарезервирован,
+            // поэтому появление картинки не меняет высоту окна.
+            const qrCard = screen.querySelector('.donate-sbp-qr-card');
+            const qrImg = qrCard ? qrCard.querySelector('img') : null;
+            if (qrCard && qrImg) {
+              const markReady = () => qrCard.classList.add('is-ready');
+              if (qrImg.complete && qrImg.naturalWidth) markReady();
+              else {
+                qrImg.addEventListener('load', markReady, { once: true });
+                qrImg.addEventListener('error', () => {
+                  animateModalHeight(() => {
+                    qrCard.classList.add('is-ready');
+                    screen.classList.add('qr-failed');
+                  });
+                }, { once: true });
+              }
+            }
+            const cancelBtn = document.getElementById('donateSbpCancel');
+            if (cancelBtn) cancelBtn.addEventListener('click', cancelSbp);
           });
           sbpPollTimer = setInterval(async () => {
             try {
@@ -3199,10 +3302,12 @@ requestAnimationFrame(() => {
               const rows = await res.json();
               if (Array.isArray(rows) && rows.length > 0 && rows[0].paid === true) {
                 stopSbpPoll();
-                screen.classList.add('is-paid');
-                const stText = document.querySelector('#donateSbpStatus .donate-sbp-status-text');
-                if (stText) stText.textContent = 'Спасибо! Пожертвование получено.';
-                if (sub) sub.textContent = 'Спасибо за поддержку';
+                animateModalHeight(() => {
+                  screen.classList.add('is-paid');
+                  const stText = document.querySelector('#donateSbpStatus .donate-sbp-status-text');
+                  if (stText) stText.textContent = 'Спасибо! Пожертвование получено.';
+                  if (sub) sub.textContent = 'Спасибо за поддержку';
+                });
                 if (typeof refreshPublicData === 'function') { try { await refreshPublicData(true); } catch(e) {} }
                 setTimeout(() => { close(); }, 4000);
               }
@@ -3216,23 +3321,25 @@ requestAnimationFrame(() => {
           overlay.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
           if (sub) sub.style.display = '';
-          if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
-          if (formBody) formBody.style.display = '';
           const screen = document.getElementById('donateSbpScreen');
-          if (screen) screen.style.display = 'none';
+          if (screen && screen.style.display !== 'none') animateModalHeight(restoreFormScreen);
+          else restoreFormScreen();
           setBusy(false);
           setError('');
         }
 
         const open = () => {
           stopSbpPoll();
+          if (modalHeightAnim) { try { modalHeightAnim.cancel(); } catch (e) {} modalHeightAnim = null; }
+          const modal = getModal();
+          if (modal) { modal.style.height = ''; modal.style.overflow = ''; modal.scrollTop = 0; }
           overlay.classList.add('open');
           overlay.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
           if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
           if (formBody) formBody.style.display = '';
           const screen = document.getElementById('donateSbpScreen');
-          if (screen) screen.style.display = 'none';
+          if (screen) { screen.style.display = 'none'; screen.classList.remove('is-paid', 'qr-failed'); }
           syncDonateState();
         };
 
