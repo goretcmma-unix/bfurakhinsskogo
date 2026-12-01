@@ -3314,7 +3314,16 @@ requestAnimationFrame(() => {
             if (cancelBtn) cancelBtn.addEventListener('click', cancelSbp);
             const pickBtn = document.getElementById('donateSbpPick');
             const bankList = document.getElementById('donateSbpBanks');
-            if (pickBtn && bankList) pickBtn.addEventListener('click', () => { bankList.classList.toggle('is-open'); });
+            const qrCard = screen.querySelector('.donate-sbp-qr-card');
+            const qrHint = screen.querySelector('.donate-sbp-hint');
+            const qrTrust = screen.querySelector('.donate-sbp-trust');
+            if (pickBtn && bankList) pickBtn.addEventListener('click', () => {
+              const open = bankList.classList.toggle('is-open');
+              if (qrCard) qrCard.style.display = open ? 'none' : '';
+              if (qrHint) qrHint.style.display = open ? 'none' : '';
+              if (qrTrust) qrTrust.style.display = open ? 'none' : '';
+              pickBtn.textContent = open ? 'Показать QR-код' : 'Выбрать банк (СБП)';
+            });
           });
           sbpPollTimer = setInterval(async () => {
             try {
