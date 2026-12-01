@@ -1503,7 +1503,7 @@
       .donate-sbp-trust{display:none;margin:10px auto 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.72);font-size:12px;line-height:1.4;text-align:center;max-width:420px}
 .donate-sbp-trust b{color:#fff;font-weight:600}
 .donate-sbp-pick{display:none;width:100%;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:14px 18px;margin:0 0 14px;border-radius:12px;background:var(--accent);color:#06100f;font-size:15px;font-weight:700;border:none;cursor:pointer}
-.donate-sbp-banks{display:none;flex-direction:column;gap:10px;width:100%;margin:0 0 14px}
+.donate-sbp-banks{display:none;flex-direction:column;gap:10px;width:100%;margin:0 0 14px;max-height:min(52vh,420px);overflow:auto;padding-right:2px}.donate-sbp-search{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font-size:14px;margin-bottom:10px;outline:none}.donate-sbp-search::placeholder{color:rgba(255,255,255,.45)}.donate-sbp-nspk{display:flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.18);color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;font-size:13px}
 .donate-sbp-banks.is-open{display:flex}
 .donate-sbp-bank{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .donate-sbp-bank-icon{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex:0 0 26px}
@@ -3247,6 +3247,42 @@ requestAnimationFrame(() => {
           setBusy(false);
         }
 
+
+        const SBP_FALLBACK_BANKS = [{"schema": "bank100000000111", "bankName": "Сбербанк"}, {"schema": "bank100000000004", "bankName": "Т-Банк"}, {"schema": "bank100000000008", "bankName": "Альфа-Банк"}, {"schema": "bank100000000005", "bankName": "ВТБ"}, {"schema": "bank100000000001", "bankName": "Газпромбанк"}, {"schema": "bank100000000007", "bankName": "Райффайзен Банк"}, {"schema": "bank100000000273", "bankName": "Озон Банк"}, {"schema": "bank100000000150", "bankName": "Яндекс Пэй"}, {"schema": "bank100000000013", "bankName": "Совкомбанк"}, {"schema": "bank100000000020", "bankName": "Россельхозбанк"}, {"schema": "bank100000000010", "bankName": "ПСБ"}, {"schema": "bank100000000017", "bankName": "МТС Банк"}, {"schema": "bank100000000016", "bankName": "ОТП Банк"}, {"schema": "bank100000000026", "bankName": "Почта Банк"}, {"schema": "bank100000000006", "bankName": "Росбанк"}, {"schema": "bank100000000029", "bankName": "Уралсиб"}, {"schema": "bank100000000012", "bankName": "МКБ"}, {"schema": "bank100000000018", "bankName": "ЮниКредит Банк"}, {"schema": "bank100000000024", "bankName": "Банк Уралсиб"}, {"schema": "bank100000000032", "bankName": "Ренессанс Банк"}, {"schema": "bank100000000011", "bankName": "Ак Барс Банк"}, {"schema": "bank100000000025", "bankName": "Цифра банк"}, {"schema": "bank100000000014", "bankName": "Банк Санкт-Петербург"}, {"schema": "bank100000000047", "bankName": "Экспобанк"}, {"schema": "bank100000000003", "bankName": "РНКБ"}, {"schema": "bank100000000022", "bankName": "Хоум Банк"}, {"schema": "bank100000000030", "bankName": "Точка"}, {"schema": "bank100000000015", "bankName": "Ситибанк"}, {"schema": "bank100000000045", "bankName": "Авангард"}, {"schema": "bank100000000049", "bankName": "Банк Дом.РФ"}];
+        const SBP_TOP = ['bank100000000111','bank100000000004','bank100000000008','bank100000000005','bank100000000001'];
+        let sbpAllBanksCache = null;
+        async function loadSbpBanks() {
+          if (sbpAllBanksCache) return sbpAllBanksCache;
+          try {
+            const r = await fetch('https://qr.nspk.ru/proxyapp/c2bmembers.json', { cache: 'no-store' });
+            if (r.ok) {
+              const j = await r.json();
+              const dict = Array.isArray(j) ? j : (Array.isArray(j.dictionary) ? j.dictionary : []);
+              const banks = dict.map(b => ({ schema: b.schema || b.bankId || '', bankName: b.bankName || b.name || '', logoURL: b.logoURL || '' }))
+                .filter(b => /^bank\d+$/i.test(b.schema) && b.bankName);
+              if (banks.length) { sbpAllBanksCache = banks; return banks; }
+            }
+          } catch (e) {}
+          sbpAllBanksCache = SBP_FALLBACK_BANKS;
+          return SBP_FALLBACK_BANKS;
+        }
+        function renderSbpBanks(listEl, banks, cleanHostAndPath, q) {
+          const query = (q || '').toLowerCase().trim();
+          const topSet = new Set(SBP_TOP);
+          const filtered = banks.filter(b => !query || (b.bankName || '').toLowerCase().includes(query));
+          filtered.sort((a,b) => {
+            const ai = SBP_TOP.indexOf(a.schema), bi = SBP_TOP.indexOf(b.schema);
+            if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+            return (a.bankName||'').localeCompare(b.bankName||'', 'ru');
+          });
+          listEl.innerHTML = filtered.map(b => {
+            const logo = b.logoURL || ('https://qr.nspk.ru/proxyapp/logo/bank' + b.schema.replace(/^bank/i,'') + '.png');
+            const name = String(b.bankName||'').replace(/</g,'&lt;');
+            return '<a class="donate-sbp-bank" href="' + b.schema + '://' + cleanHostAndPath + '">' +
+              '<img src="' + logo + '" alt="' + name + '" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0;background:#fff" onerror="this.style.display=\'none\'">' +
+              name + '</a>';
+          }).join('');
+        }
         console.log('UI version: sbp-banks-v2');
         function showSbpScreen(amountRub, confirmationUrl, paymentId) {
           stopSbpPoll();
@@ -3281,22 +3317,9 @@ requestAnimationFrame(() => {
               '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
               '<button type="button" class="donate-sbp-pick" id="donateSbpPick">Выбрать банк (СБП)</button>' +
               '<div class="donate-sbp-banks" id="donateSbpBanks">' +
-                (isAndroid ? '<a class="donate-sbp-bank" href="intent://' + cleanHostAndPath + '#Intent;scheme=bank100000000000;end"><span class="donate-sbp-bank-icon" style="background:#40DED8;color:#06100f;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex:0 0 28px">СБП</span>Выбрать из установленных банков на телефоне</a>' : '') +
-                '<a class="donate-sbp-bank" href="bank100000000111://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000111.png" alt="Сбербанк Онлайн" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Сбербанк Онлайн</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000004://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000004.png" alt="Т-Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Т-Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000008://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000008.png" alt="Альфа-Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Альфа-Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000005://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000005.png" alt="ВТБ" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">ВТБ</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000001://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000001.png" alt="Газпромбанк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Газпромбанк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000007://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000007.png" alt="Райффайзен Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Райффайзен Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000273://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000273.png" alt="Озон Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Озон Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000150://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000150.png" alt="Яндекс Пэй" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Яндекс Пэй</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000013://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000013.png" alt="Совкомбанк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Совкомбанк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000020://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000020.png" alt="Россельхозбанк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Россельхозбанк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000010://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000010.png" alt="ПСБ" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">ПСБ</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000017://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000017.png" alt="МТС Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">МТС Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000016://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000016.png" alt="ОТП Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">ОТП Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000026://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000026.png" alt="Почта Банк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Почта Банк</a>' +
-                '<a class="donate-sbp-bank" href="bank100000000006://' + cleanHostAndPath + '"><img src="https://nspk.ru/bank100000000006.png" alt="Росбанк" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0" onerror="this.style.display=\'none\'">Росбанк</a>' +
+                '<input class="donate-sbp-search" id="donateSbpSearch" type="search" placeholder="Поиск банка (из всех банков СБП)...">' +
+                '<div id="donateSbpBanksList"></div>' +
+                '<a class="donate-sbp-nspk" id="donateSbpNspk" href="https://' + cleanHostAndPath + '" target="_blank" rel="noopener noreferrer">Открыть на странице НСПК СБП</a>' +
               '</div>' +
               '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
               '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
@@ -3329,12 +3352,23 @@ requestAnimationFrame(() => {
             const qrCardEl = screen.querySelector('.donate-sbp-qr-card');
             const qrHint = screen.querySelector('.donate-sbp-hint');
             const qrTrust = screen.querySelector('.donate-sbp-trust');
-            if (pickBtn && bankList) pickBtn.addEventListener('click', () => {
+            const bankListEl = document.getElementById('donateSbpBanksList');
+            const bankSearch = document.getElementById('donateSbpSearch');
+            let sbpBanksLoaded = false;
+            const ensureBanks = async () => {
+              if (sbpBanksLoaded || !bankListEl) return;
+              sbpBanksLoaded = true;
+              const banks = await loadSbpBanks();
+              renderSbpBanks(bankListEl, banks, cleanHostAndPath, bankSearch ? bankSearch.value : '');
+              if (bankSearch) bankSearch.addEventListener('input', () => renderSbpBanks(bankListEl, banks, cleanHostAndPath, bankSearch.value));
+            };
+            if (pickBtn && bankList) pickBtn.addEventListener('click', async () => {
               const open = bankList.classList.toggle('is-open');
               if (qrCardEl) qrCardEl.style.display = open ? 'none' : '';
               if (qrHint) qrHint.style.display = open ? 'none' : '';
               if (qrTrust) qrTrust.style.display = open ? 'none' : '';
               pickBtn.textContent = open ? 'Показать QR-код' : 'Выбрать банк (СБП)';
+              if (open) await ensureBanks();
             });
           });
           sbpPollTimer = setInterval(async () => {
