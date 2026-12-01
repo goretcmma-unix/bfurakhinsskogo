@@ -3238,6 +3238,7 @@ requestAnimationFrame(() => {
           setBusy(false);
         }
 
+        console.log('UI version: sbp-banks-v2');
         function showSbpScreen(amountRub, confirmationUrl, paymentId) {
           stopSbpPoll();
           // НСПК может вернуть http:// — принудительно переводим в https://,
