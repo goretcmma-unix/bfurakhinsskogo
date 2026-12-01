@@ -1,21 +1,19 @@
 {
-  "name": "Благотворительный фонд",
-  "short_name": "Благотворительный фонд",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#080b0a",
-  "theme_color": "#080b0a",
-  "description": "Благотворительный фонд — прозрачная статистика пожертвований и расходов",
+  "name": "Фонд имени Абдуллахаджи Урахинского",
+  "short_name": "Фонд Урахинского",
   "icons": [
     {
-      "src": "android-chrome-192x192.png",
+      "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "android-chrome-512x512.png",
-      "sizes": "512x512",
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
       "type": "image/png"
     }
-  ]
+  ],
+  "theme_color": "#0A0D0D",
+  "background_color": "#0A0D0D",
+  "display": "standalone"
 }
