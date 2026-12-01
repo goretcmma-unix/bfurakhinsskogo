@@ -6692,8 +6692,15 @@ requestAnimationFrame(() => {
               throw new Error('HTTP ' + response.status + detail);
             }
             const result = await response.json();
-            if (!result || !result.confirmation_url || !result.payment_id) throw new Error('no confirmation');
-            showSbpScreen(state.amount, result.confirmation_url, result.payment_id);
+            const confirmationUrl = result && (result.confirmation_url || result.confirmationUrl);
+            const paymentId = result && (result.payment_id || result.paymentId);
+            if (!result || !confirmationUrl || !paymentId) throw new Error('no confirmation');
+            try {
+              showSbpScreen(state.amount, confirmationUrl, paymentId);
+            } catch (e2) {
+              console.error('[donate] showSbpScreen failed', e2);
+              throw e2;
+            }
           } catch (e) {
             console.error('[donate] yookassa payment failed', e);
             setError('Не удалось создать платёж. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');
