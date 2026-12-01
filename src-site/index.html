@@ -3072,11 +3072,18 @@ requestAnimationFrame(() => {
         const formBody = document.getElementById('donateFormBody');
         const YOOKASSA_FUNCTION_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co/functions/v1/create-yookassa-payment';
         const YOOKASSA_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliZ3hmZXdiaGp2dGdka2x6aWhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzQxNDMsImV4cCI6MjEwOTgxMDE0M30.TNtI-728-qIjKxBGhVi0Ckrfug1ogL-t0hHtODTtfAA';
+        const SUPABASE_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co';
         if (!overlay) return;
 
         let donateBusy = false;
+        let sbpPollTimer = null;
         const MIN_DONATION = 10;
         const MAX_DONATION = 1000000;
+
+        function stopSbpPoll() {
+          if (sbpPollTimer) { clearInterval(sbpPollTimer); sbpPollTimer = null; }
+        }
+
         const getAmount = () => Number(String(amountInput && amountInput.value || '').replace(/\D/g, '')) || 0;
         const setError = (msg, consentError = false) => {
           if (errorEl) errorEl.textContent = msg || '';
@@ -3087,8 +3094,8 @@ requestAnimationFrame(() => {
           const validAmount = amount >= MIN_DONATION && amount <= MAX_DONATION;
           const ok = validAmount && !donateBusy;
           if (sbpBtn) sbpBtn.disabled = !ok;
-          if (amount > 0 && amount < MIN_DONATION) setError('Минимальная сумма пожертвования — 10 ₽');
-          else if (amount > MAX_DONATION) setError('Максимальная сумма пожертвования — 1 000 000 ₽');
+          if (amount > 0 && amount < MIN_DONATION) setError('Минимальная сумма пожертвования — от 10 ₽');
+          else if (amount > MAX_DONATION) setError('Максимальная сумма пожертвования — до 1 000 000 ₽');
           else if (!(consentLabel && consentLabel.classList.contains('invalid'))) setError('');
           return { amount, ok };
         };
@@ -3101,8 +3108,82 @@ requestAnimationFrame(() => {
           }
           syncDonateState();
         };
-        const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; syncDonateState(); };
-        const close = () => { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (sub) sub.style.display = ''; if (formBody) formBody.style.display = ''; setBusy(false); setError(''); };
+
+        function showSbpScreen(amountRub, confirmationUrl, paymentId) {
+          stopSbpPoll();
+          if (formBody) formBody.style.display = 'none';
+          if (sub) sub.textContent = 'Оплата через СБП';
+          let screen = document.getElementById('donateSbpScreen');
+          if (!screen) {
+            screen = document.createElement('div');
+            screen.id = 'donateSbpScreen';
+            screen.className = 'donate-sbp-screen';
+            const header = overlay.querySelector('.donate-header');
+            if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
+            else overlay.querySelector('.donate-modal').appendChild(screen);
+          }
+          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(confirmationUrl);
+          screen.innerHTML = '<div style="padding:0 0 8px;">' +
+            '<p style="color:#c8d0cd;font-size:14px;margin:0 0 12px;">Сумма: <strong style="color:#f2f5f4;">' + amountRub.toLocaleString('ru-RU') + ' ₽</strong></p>' +
+            '<a class="donate-sbp" href="' + confirmationUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:16px;width:100%;box-sizing:border-box;">Выбрать банк (СБП)</a>' +
+            '<div style="text-align:center;margin-bottom:12px;"><img src="' + qrUrl + '" alt="QR-код для оплаты СБП" style="max-width:220px;width:100%;height:auto;border-radius:12px;background:#fff;padding:8px;" /></div>' +
+            '<p style="color:#7a8582;font-size:12px;line-height:1.5;text-align:center;margin:0 0 16px;">Отсканируйте камерой телефона или в приложении банка</p>' +
+            '<p id="donateSbpStatus" style="color:#7a8582;font-size:12px;text-align:center;min-height:1.2em;margin:0 0 12px;">Ожидание оплаты…</p>' +
+            '<button type="button" id="donateSbpCancel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #2a3431;background:transparent;color:#c8d0cd;font-size:14px;cursor:pointer;">Отменить</button>' +
+          '</div>';
+          screen.style.display = 'block';
+          const cancelBtn = document.getElementById('donateSbpCancel');
+          if (cancelBtn) cancelBtn.addEventListener('click', () => {
+            stopSbpPoll();
+            screen.style.display = 'none';
+            if (formBody) formBody.style.display = '';
+            if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
+            setBusy(false);
+          });
+          sbpPollTimer = setInterval(async () => {
+            try {
+              const res = await fetch(SUPABASE_URL + '/rest/v1/yookassa_payments?payment_id=eq.' + encodeURIComponent(paymentId) + '&select=paid', {
+                headers: { apikey: YOOKASSA_ANON_KEY, Authorization: 'Bearer ' + YOOKASSA_ANON_KEY }
+              });
+              if (!res.ok) return;
+              const rows = await res.json();
+              if (Array.isArray(rows) && rows.length > 0 && rows[0].paid === true) {
+                stopSbpPoll();
+                const st = document.getElementById('donateSbpStatus');
+                if (st) { st.style.color = '#40DED8'; st.textContent = 'Спасибо! Пожертвование получено.'; }
+                if (typeof refreshPublicData === 'function') { try { await refreshPublicData(true); } catch(e) {} }
+                setTimeout(() => { close(); }, 3500);
+              }
+            } catch (e) { console.warn('[donate] poll error', e); }
+          }, 3000);
+        }
+
+        function close() {
+          stopSbpPoll();
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (sub) sub.style.display = '';
+          if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
+          if (formBody) formBody.style.display = '';
+          const screen = document.getElementById('donateSbpScreen');
+          if (screen) screen.style.display = 'none';
+          setBusy(false);
+          setError('');
+        }
+
+        const open = () => {
+          stopSbpPoll();
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
+          if (formBody) formBody.style.display = '';
+          const screen = document.getElementById('donateSbpScreen');
+          if (screen) screen.style.display = 'none';
+          syncDonateState();
+        };
+
         document.querySelectorAll('[data-donate]').forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); open(); }));
         if (closeBtn) closeBtn.addEventListener('click', close);
         overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
@@ -3133,7 +3214,7 @@ requestAnimationFrame(() => {
         });
         const requireConsent = () => {
           if (consent && !consent.checked) {
-            setError('Поставьте галочку согласия с Договором пожертвования и Политикой обработки персональных данных', true);
+            setError('Поставьте галочку согласия с офертой и политикой обработки персональных данных.', true);
             return false;
           }
           return true;
@@ -3142,7 +3223,7 @@ requestAnimationFrame(() => {
           const state = syncDonateState();
           if (!state.ok || !requireConsent()) return;
           setError('');
-          setBusy(true, 'Переход к оплате...');
+          setBusy(true, 'Создаём платёж…');
           try {
             const response = await fetch(YOOKASSA_FUNCTION_URL, {
               method: 'POST',
@@ -3166,17 +3247,18 @@ requestAnimationFrame(() => {
               throw new Error('HTTP ' + response.status + detail);
             }
             const result = await response.json();
-            if (!result || !result.confirmation_url) throw new Error('no confirmation_url');
+            if (!result || !result.confirmation_url || !result.payment_id) throw new Error('no confirmation');
             window.location.href = result.confirmation_url;
           } catch (e) {
             console.error('[donate] yookassa payment failed', e);
-            setError('Не удалось начать оплату. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');
+            setError('Не удалось создать платёж. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');
             setBusy(false);
           }
         };
         if (sbpBtn) sbpBtn.addEventListener('click', payWithSbp);
         syncDonateState();
       }
+
       function initLegalModals() {
         const overlay = document.getElementById('legalOverlay');
         const title = document.getElementById('legalTitle');
