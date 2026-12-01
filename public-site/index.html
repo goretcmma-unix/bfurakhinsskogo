@@ -2153,13 +2153,17 @@
         return (Array.isArray(txns) ? txns : []).map(t => {
           const description = t?.description || '';
           const sourceCategory = String(t?.category || '').trim();
-          const categoryAuto = !sourceCategory || sourceCategory === '—';
+          const categoryAuto = !sourceCategory || sourceCategory === '—' || sourceCategory === '-';
+          const isExpense = t?.type === 'expense';
+          let category = categoryAuto ? categoryFromDescription(description) : sourceCategory;
+          category = canonicalDonationCategory(category);
+          if (!isExpense) category = 'Благотворительные пожертвования';
           return {
             date: t?.date || '',
             time: t?.time || '',
-            type: t?.type === 'expense' ? 'expense' : 'income',
-            category: categoryAuto ? categoryFromDescription(description) : sourceCategory,
-            categoryAuto,
+            type: isExpense ? 'expense' : 'income',
+            category,
+            categoryAuto: isExpense ? categoryAuto : false,
             description,
             donor: t?.donor || '—',
             amount: Number(t?.amount) || 0,
