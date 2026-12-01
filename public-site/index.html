@@ -3804,7 +3804,7 @@ requestAnimationFrame(() => {
                   if (trig) trig.textContent = '2025';
                   periodSel.querySelectorAll('.custom-select-option').forEach(o => o.classList.toggle('selected', o.dataset.value === '2025'));
                 }
-                try { filterAndRender('2025'); } catch (e) { console.warn('[footer] filterAndRender 2025 error:', e); }
+                try { renderTable(); } catch (e) { console.warn('[footer] renderTable 2025 error:', e); }
               }
             });
           });
