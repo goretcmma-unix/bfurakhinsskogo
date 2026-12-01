@@ -3360,7 +3360,16 @@ requestAnimationFrame(() => {
               sbpBanksLoaded = true;
               const banks = await loadSbpBanks();
               renderSbpBanks(bankListEl, banks, cleanHostAndPath, bankSearch ? bankSearch.value : '');
-              if (bankSearch) bankSearch.addEventListener('input', () => renderSbpBanks(bankListEl, banks, cleanHostAndPath, bankSearch.value));
+              if (bankSearch) {
+                bankSearch.addEventListener('input', () => {
+                  renderSbpBanks(bankListEl, banks, cleanHostAndPath, bankSearch.value);
+                  bankList.scrollTop = 0;
+                  if (bankListEl) bankListEl.scrollIntoView({ block: 'nearest' });
+                });
+                bankSearch.addEventListener('focus', () => {
+                  setTimeout(() => { try { bankSearch.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch(e) {} }, 250);
+                });
+              }
             };
             if (pickBtn && bankList) pickBtn.addEventListener('click', async () => {
               const open = bankList.classList.toggle('is-open');
