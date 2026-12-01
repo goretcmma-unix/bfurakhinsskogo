@@ -3402,6 +3402,13 @@ requestAnimationFrame(() => {
           }, 3000);
         }
 
+        function resetDonateForm() {
+          if (amountInput) amountInput.value = '';
+          amtBtns.forEach(b => b.classList.remove('active'));
+          if (nameInput) nameInput.value = '';
+          if (commentInput) commentInput.value = '';
+          if (consent) consent.checked = false;
+        }
         function close() {
           stopSbpPoll();
           overlay.classList.remove('open');
@@ -3411,8 +3418,10 @@ requestAnimationFrame(() => {
           const screen = document.getElementById('donateSbpScreen');
           if (screen && screen.style.display !== 'none') animateModalHeight(restoreFormScreen);
           else restoreFormScreen();
+          resetDonateForm();
           setBusy(false);
           setError('');
+          syncDonateState();
         }
 
         const open = () => {
