@@ -1432,10 +1432,11 @@
 /* ===== DONATE MODAL ===== */
       .donate-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(5,7,7,0.84); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.28s; }
       .donate-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.28s cubic-bezier(0, 0, 0.2, 1), visibility 0s linear 0s; }
-      .donate-modal { width: 100%; max-width: 420px; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: #121716; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; box-shadow: 0 20px 48px rgba(0,0,0,0.55); position: relative; transform: translateY(10px); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1); will-change: transform; }
+      .donate-modal { width: 100%; max-width: 420px; max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none; background: #121716; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px 22px 20px; box-shadow: 0 20px 48px rgba(0,0,0,0.55); position: relative; transform: translateY(10px); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1); will-change: transform; }
+      .donate-modal::-webkit-scrollbar { width: 0; height: 0; display: none; }
       .donate-overlay.open .donate-modal { transform: translateY(0); transition: transform 0.28s cubic-bezier(0, 0, 0.2, 1); }
       .donate-modal-handle { display: none; width: 36px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 999px; margin: 4px auto 16px; flex-shrink: 0; }
-      .donate-header { padding-right: 36px; margin-bottom: 20px; }
+      .donate-header { padding-right: 36px; margin-bottom: 18px; }
       .donate-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: none; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s; }
       .donate-close:hover { background: rgba(255,255,255,0.06); color: var(--text); }
       .donate-title { font-size: 18px; font-weight: 600; color: var(--text); margin: 0 0 4px; letter-spacing: -0.015em; line-height: 1.35; }
@@ -1445,7 +1446,7 @@
       .donate-amt { border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 6px; background: transparent; color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s; font-variant-numeric: tabular-nums; }
       .donate-amt:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.03); }
       .donate-amt.active { border-color: var(--accent); background: rgba(64,222,216,0.06); color: var(--text); }
-      .donate-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+      .donate-fields { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
       .donate-input-wrap { position: relative; }
       .donate-input-suffix { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
       .donate-field { width: 100%; background: #0f1312; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text); font-size: 15px; padding: 12px 14px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
@@ -1480,15 +1481,56 @@
       .donate-error { margin: 6px 0 0; font-size: 12px; line-height: 1.4; text-align: center; color: #e2a05a; }
       .donate-error:empty { display: none; }
       .donate-pay:disabled, .donate-sbp:disabled, .donate-qr-toggle:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.15); }
+
+      /* ===== SBP QR PAYMENT SCREEN ===== */
+      .donate-sbp-screen { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; padding: 2px 0 0; }
+      .donate-sbp-sum { margin: 0 0 16px; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+      .donate-sbp-sum small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+      .donate-sbp-qr-card { display: block; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 14px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); line-height: 0; }
+      .donate-sbp-qr-card img { display: block; margin: 0 auto; width: 236px; max-width: 100%; height: auto; border-radius: 6px; }
+      .donate-sbp-hint { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
+      .donate-sbp-btn { display: none; width: 100%; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; padding: 15px 18px; border-radius: 12px; background: var(--accent); color: #06100f; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(64,222,216,0.28); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+      .donate-sbp-btn:hover { background: #55e6e0; box-shadow: 0 8px 26px rgba(64,222,216,0.4); transform: translateY(-1px); }
+      .donate-sbp-btn:active { transform: translateY(0); }
+      .donate-sbp-btn svg { flex-shrink: 0; }
+      .donate-sbp-status { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 12px; min-height: 18px; font-size: 13px; line-height: 1.4; color: var(--text-soft); }
+      .donate-sbp-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #3ddc84; animation: sbpPulse 1.7s ease-out infinite; }
+      @keyframes sbpPulse {
+        0% { box-shadow: 0 0 0 0 rgba(61,220,132,0.5); }
+        70% { box-shadow: 0 0 0 9px rgba(61,220,132,0); }
+        100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); }
+      }
+      .donate-sbp-cancel { display: inline-block; margin: 0 auto; padding: 6px 10px; border: none; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color 0.15s; }
+      .donate-sbp-cancel:hover { color: var(--text); }
+      .donate-sbp-done { display: none; width: 54px; height: 54px; margin: 2px auto 14px; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid rgba(64,222,216,0.45); background: rgba(64,222,216,0.08); color: var(--accent); }
+      .donate-sbp-screen.is-paid .donate-sbp-done { display: flex; }
+      .donate-sbp-screen.is-paid .donate-sbp-qr-card,
+      .donate-sbp-screen.is-paid .donate-sbp-hint,
+      .donate-sbp-screen.is-paid .donate-sbp-btn,
+      .donate-sbp-screen.is-paid .donate-sbp-cancel { display: none; }
+      .donate-sbp-screen.is-paid .donate-sbp-dot { animation: none; background: var(--accent); }
+      .donate-sbp-screen.is-paid .donate-sbp-status { color: var(--accent); }
+      @media (max-width: 767px) {
+        .donate-sbp-btn { display: inline-flex; margin: 0 0 18px; }
+        .donate-sbp-qr-card { padding: 10px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.32); }
+        .donate-sbp-qr-card img { width: 148px; }
+        .donate-sbp-hint { margin-bottom: 14px; }
+        .donate-sbp-sum { font-size: 26px; margin-bottom: 14px; }
+      }
+      @media (max-height: 620px) {
+        .donate-sbp-qr-card img { width: 180px; }
+        .donate-sbp-sum { font-size: 24px; margin-bottom: 10px; }
+        .donate-sbp-hint { margin-bottom: 10px; }
+      }
       @media (max-width: 640px) {
-        .donate-overlay { align-items: flex-end; justify-content: center; padding: max(64px, calc(env(safe-area-inset-top) + 16px)) 12px max(12px, env(safe-area-inset-bottom)); }
-        .donate-modal { width: 100%; max-width: 480px; max-height: calc(100dvh - max(64px, calc(env(safe-area-inset-top) + 16px)) - max(12px, env(safe-area-inset-bottom))); border-radius: 20px; padding: 8px 20px calc(20px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1); }
+        .donate-overlay { align-items: flex-end; justify-content: center; padding: max(44px, calc(env(safe-area-inset-top) + 12px)) 12px max(12px, env(safe-area-inset-bottom)); }
+        .donate-modal { width: 100%; max-width: 480px; max-height: calc(100dvh - max(44px, calc(env(safe-area-inset-top) + 12px)) - max(12px, env(safe-area-inset-bottom))); border-radius: 20px; padding: 6px 18px calc(14px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1); }
         /* 16px — минимум, чтобы iOS Safari не увеличивал страницу при фокусе поля */
         .donate-field { font-size: 16px; }
         .donate-field.has-suffix { padding-right: 38px; }
         .donate-overlay.open .donate-modal { transform: translateY(0); transition: transform 0.28s cubic-bezier(0, 0, 0.2, 1); }
         .donate-modal-handle { display: block; }
-        .donate-header { margin-bottom: 16px; padding-right: 36px; }
+        .donate-header { margin-bottom: 14px; padding-right: 36px; }
         .donate-close { top: 10px; right: 10px; }
         .donate-title { font-size: 18px; }
         .donate-sub { font-size: 13px; }
@@ -3122,16 +3164,18 @@ requestAnimationFrame(() => {
             if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
             else overlay.querySelector('.donate-modal').appendChild(screen);
           }
-          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(confirmationUrl);
-          screen.innerHTML = '<div style="padding:0 0 8px;">' +
-            '<p style="color:#c8d0cd;font-size:14px;margin:0 0 12px;">Сумма: <strong style="color:#f2f5f4;">' + amountRub.toLocaleString('ru-RU') + ' ₽</strong></p>' +
-            '<a class="donate-sbp" href="' + confirmationUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:16px;width:100%;box-sizing:border-box;">Выбрать банк (СБП)</a>' +
-            '<div style="text-align:center;margin-bottom:12px;"><img src="' + qrUrl + '" alt="QR-код для оплаты СБП" style="max-width:220px;width:100%;height:auto;border-radius:12px;background:#fff;padding:8px;" /></div>' +
-            '<p style="color:#7a8582;font-size:12px;line-height:1.5;text-align:center;margin:0 0 16px;">Наведите камеру телефона или откройте приложение банка</p>' +
-            '<p id="donateSbpStatus" style="color:#7a8582;font-size:12px;text-align:center;min-height:1.2em;margin:0 0 12px;">Ожидание оплаты…</p>' +
-            '<button type="button" id="donateSbpCancel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #2a3431;background:transparent;color:#c8d0cd;font-size:14px;cursor:pointer;">Отменить</button>' +
-          '</div>';
-                    screen.style.display = 'block';
+          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(confirmationUrl);
+          const safeUrl = String(confirmationUrl).replace(/"/g, '&quot;');
+          screen.classList.remove('is-paid');
+          screen.innerHTML =
+            '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
+            '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+            '<a class="donate-sbp-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выбрать банк (СБП)</a>' +
+            '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
+            '<p class="donate-sbp-hint">Наведите камеру телефона или откройте приложение банка</p>' +
+            '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
+            '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
+          screen.style.display = 'flex';
           const cancelBtn = document.getElementById('donateSbpCancel');
           if (cancelBtn) cancelBtn.addEventListener('click', () => {
             stopSbpPoll();
@@ -3149,10 +3193,12 @@ requestAnimationFrame(() => {
               const rows = await res.json();
               if (Array.isArray(rows) && rows.length > 0 && rows[0].paid === true) {
                 stopSbpPoll();
-                const st = document.getElementById('donateSbpStatus');
-                if (st) { st.style.color = '#40DED8'; st.textContent = 'Спасибо! Пожертвование получено.'; }
+                screen.classList.add('is-paid');
+                const stText = document.querySelector('#donateSbpStatus .donate-sbp-status-text');
+                if (stText) stText.textContent = 'Спасибо! Пожертвование получено.';
+                if (sub) sub.textContent = 'Спасибо за поддержку';
                 if (typeof refreshPublicData === 'function') { try { await refreshPublicData(true); } catch(e) {} }
-                setTimeout(() => { close(); }, 3500);
+                setTimeout(() => { close(); }, 4000);
               }
             } catch (e) { console.warn('[donate] poll error', e); }
           }, 3000);
