@@ -1929,7 +1929,7 @@
             <h3 class="footer-title">Документы</h3>
             <div class="footer-links">
               <a href="Устав АУрахинского.PDF" target="_blank" rel="noopener noreferrer">Устав фонда</a>
-              <a href="#reports">Годовой отчёт 2025</a>
+              <a href="#reports" id="footerAnnual2025">Годовой отчёт 2025</a>
               <a href="#reports">Финансовый аудит</a>
               <button type="button" data-legal-open="offer">Публичная оферта</button>
               <button type="button" data-legal-open="privacy">Конфиденциальность</button>
@@ -3820,6 +3820,22 @@ requestAnimationFrame(() => {
 
           // Нативный скролл вверх при загрузке (без анимации)
           window.scrollTo(0, 0);
+
+          const annual2025 = document.getElementById('footerAnnual2025');
+          if (annual2025) annual2025.addEventListener('click', () => {
+            const apply = () => {
+              repPeriod = '2025'; currentPage = 1;
+              const periodSel = document.getElementById('repPeriod-trigger')?.closest('.custom-select');
+              if (periodSel) {
+                periodSel.dataset.value = '2025';
+                const trig = periodSel.querySelector('.custom-select-trigger');
+                if (trig) trig.textContent = '2025';
+                periodSel.querySelectorAll('.custom-select-option').forEach(o => { const sel=o.dataset.value==='2025'; o.classList.toggle('selected',sel); o.setAttribute('aria-selected', sel?'true':'false'); });
+              }
+              try { renderTable(); } catch(e) {}
+            };
+            setTimeout(apply,60); setTimeout(apply,500);
+          });
 
           initPageData();
         </script>
