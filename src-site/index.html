@@ -3583,7 +3583,7 @@ requestAnimationFrame(() => {
           window.scrollTo(0, targetY);
           return;
         }
-        const duration = 240;
+        const duration = 450;
         const startedAt = performance.now();
         function step(now) {
           const p = Math.min(1, (now - startedAt) / duration);
@@ -3795,20 +3795,25 @@ requestAnimationFrame(() => {
                 animateScrollTo(id === '#about' ? 0 : target.getBoundingClientRect().top + window.scrollY);
               }
               // «Годовой отчёт 2025» — переключить период отчёта на 2025
-              if (link.textContent && link.textContent.includes('2025')) {
+              if ((link.textContent || '').includes('2025') && (link.getAttribute('href')||'').includes('reports')) {
                 const apply2025 = () => {
                   repPeriod = '2025';
+                  currentPage = 1;
                   const periodSel = document.getElementById('repPeriod-trigger')?.closest('.custom-select');
                   if (periodSel) {
                     periodSel.dataset.value = '2025';
                     const trig = periodSel.querySelector('.custom-select-trigger');
                     if (trig) trig.textContent = '2025';
-                    periodSel.querySelectorAll('.custom-select-option').forEach(o => o.classList.toggle('selected', o.dataset.value === '2025'));
+                    periodSel.querySelectorAll('.custom-select-option').forEach(o => {
+                      const sel = o.dataset.value === '2025';
+                      o.classList.toggle('selected', sel);
+                      o.setAttribute('aria-selected', sel ? 'true' : 'false');
+                    });
                   }
                   try { renderTable(); } catch (e) { console.warn('[footer] renderTable 2025 error:', e); }
                 };
-                apply2025();
-                setTimeout(apply2025, 350);
+                setTimeout(apply2025, 50);
+                setTimeout(apply2025, 500);
               }
             });
           });
