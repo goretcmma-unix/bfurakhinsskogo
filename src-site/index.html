@@ -3167,8 +3167,11 @@ requestAnimationFrame(() => {
           // НСПК может вернуть http:// — принудительно переводим в https://,
           // иначе телефоны показывают предупреждение «Небезопасный сайт».
           const safeConfirmUrl = String(confirmationUrl).replace(/^http:\/\//i, 'https://');
+          // Кнопка на телефоне открывает системный выбор банковских приложений
+          // через deep link, не заходя на веб-страницу qr.nspk.ru.
+          const bankUrl = safeConfirmUrl.replace(/^https?:\/\//i, 'bank100000000000://');
           const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(safeConfirmUrl);
-          const safeUrl = safeConfirmUrl.replace(/"/g, '&quot;');
+          const safeUrl = bankUrl.replace(/"/g, '&quot;');
           screen.classList.remove('is-paid');
           screen.innerHTML =
             '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
