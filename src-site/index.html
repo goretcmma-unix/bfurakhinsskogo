@@ -3164,15 +3164,18 @@ requestAnimationFrame(() => {
             if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
             else overlay.querySelector('.donate-modal').appendChild(screen);
           }
-          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(confirmationUrl);
-          const safeUrl = String(confirmationUrl).replace(/"/g, '&quot;');
+          // НСПК может вернуть http:// — принудительно переводим в https://,
+          // иначе телефоны показывают предупреждение «Небезопасный сайт».
+          const safeConfirmUrl = String(confirmationUrl).replace(/^http:\/\//i, 'https://');
+          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(safeConfirmUrl);
+          const safeUrl = safeConfirmUrl.replace(/"/g, '&quot;');
           screen.classList.remove('is-paid');
           screen.innerHTML =
             '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
             '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
             '<a class="donate-sbp-btn" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Выбрать банк (СБП)</a>' +
             '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
-            '<p class="donate-sbp-hint">Наведите камеру телефона или откройте приложение банка</p>' +
+            '<p class="donate-sbp-hint">Откройте приложение банка → «Оплатить по QR» или наведите камеру телефона</p>' +
             '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
             '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
           screen.style.display = 'flex';

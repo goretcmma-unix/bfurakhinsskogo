@@ -105,7 +105,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const payment = await providerResponse.json() as Record<string, any>;
-    const confirmationData = payment?.confirmation?.confirmation_data;
+    // НСПК может вернуть http:// — принудительно переводим в https://,
+    // иначе телефоны показывают предупреждение «Небезопасный сайт».
+    const confirmationData = String(payment?.confirmation?.confirmation_data || "").replace(/^http:\/\//i, "https://");
     if (!payment?.id || !confirmationData) {
       console.error("[yookassa] unexpected payment payload", JSON.stringify(payment).slice(0, 500));
       return json(req, { error: "invalid_payment_response" }, 502);
@@ -131,7 +133,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       donor_name: donorName,
       comment,
       description: DESCRIPTION,
-      confirmation_url: String(confirmationData),
+      confirmation_url: confirmationData,
       metadata: { donor_name: donorName, comment },
       raw: payment,
     });
@@ -143,7 +145,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     return json(req, {
       payment_id: String(payment.id),
-      confirmation_url: String(confirmationData),
+      confirmation_url: confirmationData,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
