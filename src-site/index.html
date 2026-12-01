@@ -3127,11 +3127,11 @@ requestAnimationFrame(() => {
             '<p style="color:#c8d0cd;font-size:14px;margin:0 0 12px;">Сумма: <strong style="color:#f2f5f4;">' + amountRub.toLocaleString('ru-RU') + ' ₽</strong></p>' +
             '<a class="donate-sbp" href="' + confirmationUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:16px;width:100%;box-sizing:border-box;">Выбрать банк (СБП)</a>' +
             '<div style="text-align:center;margin-bottom:12px;"><img src="' + qrUrl + '" alt="QR-код для оплаты СБП" style="max-width:220px;width:100%;height:auto;border-radius:12px;background:#fff;padding:8px;" /></div>' +
-            '<p style="color:#7a8582;font-size:12px;line-height:1.5;text-align:center;margin:0 0 16px;">Отсканируйте камерой телефона или в приложении банка</p>' +
+            '<p style="color:#7a8582;font-size:12px;line-height:1.5;text-align:center;margin:0 0 16px;">Наведите камеру телефона или откройте приложение банка</p>' +
             '<p id="donateSbpStatus" style="color:#7a8582;font-size:12px;text-align:center;min-height:1.2em;margin:0 0 12px;">Ожидание оплаты…</p>' +
             '<button type="button" id="donateSbpCancel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #2a3431;background:transparent;color:#c8d0cd;font-size:14px;cursor:pointer;">Отменить</button>' +
           '</div>';
-          screen.style.display = 'block';
+                    screen.style.display = 'block';
           const cancelBtn = document.getElementById('donateSbpCancel');
           if (cancelBtn) cancelBtn.addEventListener('click', () => {
             stopSbpPoll();
@@ -3248,7 +3248,7 @@ requestAnimationFrame(() => {
             }
             const result = await response.json();
             if (!result || !result.confirmation_url || !result.payment_id) throw new Error('no confirmation');
-            window.location.href = result.confirmation_url;
+            showSbpScreen(state.amount, result.confirmation_url, result.payment_id);
           } catch (e) {
             console.error('[donate] yookassa payment failed', e);
             setError('Не удалось создать платёж. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');

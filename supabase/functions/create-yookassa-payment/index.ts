@@ -1,14 +1,13 @@
 /**
- * Supabase Edge Function: создание платежа ЮKassa v3 через СБП.
+ * Supabase Edge Function: создание платежа ЮKassa v3 через СБП (QR в модалке, без редиректа).
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const YOOKASSA_PAYMENTS_URL = "https://api.yookassa.ru/v3/payments";
-const DEFAULT_SITE_URL = "https://fond-urakhinskogo.ru";
 const DESCRIPTION = "Благотворительное пожертвование на уставную деятельность";
 
 function getAllowedOrigin(req: Request): string {
-  const siteUrl = (Deno.env.get("SITE_URL") || DEFAULT_SITE_URL).trim().replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("SITE_URL") || "https://fond-urakhinskogo.ru").trim().replace(/\/+$/, "");
   const origin = req.headers.get("origin") || "";
   if (origin === siteUrl || origin === "https://fond-urakhinskogo.ru") {
     return origin;
@@ -79,7 +78,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const value = amount.toFixed(2);
     const donorName = cleanString(body?.donor_name, 80) || "Частное лицо";
     const comment = cleanString(body?.comment, 200);
-    const siteUrl = (Deno.env.get("SITE_URL") || DEFAULT_SITE_URL).trim().replace(/\/+$/, "");
     const auth = basicAuth();
     const idempotenceKey = crypto.randomUUID();
 
@@ -94,7 +92,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
         amount: { value, currency: "RUB" },
         capture: true,
         payment_method_data: { type: paymentMethod() },
-        confirmation: { type: "redirect", return_url: siteUrl },
+        confirmation: { type: "qr" },
         description: DESCRIPTION,
         metadata: { donor_name: donorName, comment },
       }),
@@ -107,8 +105,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const payment = await providerResponse.json() as Record<string, any>;
-    const confirmationUrl = payment?.confirmation?.confirmation_url;
-    if (!payment?.id || !confirmationUrl) {
+    const confirmationData = payment?.confirmation?.confirmation_data;
+    if (!payment?.id || !confirmationData) {
       console.error("[yookassa] unexpected payment payload", JSON.stringify(payment).slice(0, 500));
       return json(req, { error: "invalid_payment_response" }, 502);
     }
@@ -133,7 +131,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       donor_name: donorName,
       comment,
       description: DESCRIPTION,
-      confirmation_url: confirmationUrl,
+      confirmation_url: String(confirmationData),
       metadata: { donor_name: donorName, comment },
       raw: payment,
     });
@@ -145,7 +143,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     return json(req, {
       payment_id: String(payment.id),
-      confirmation_url: confirmationUrl,
+      confirmation_url: String(confirmationData),
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
