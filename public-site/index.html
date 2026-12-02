@@ -3572,14 +3572,30 @@ requestAnimationFrame(() => {
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
       }
 
-      // Нативный плавный скролл только по клику на ссылку: колесо/трекпад не трогаем
-      function nativeScrollTo(targetY) {
+      // Быстрый плавный скролл только по клику на ссылку: колесо/трекпад не трогаем
+      let anchorScrollRaf = null;
+      function animateScrollTo(targetY) {
+        if (anchorScrollRaf) cancelAnimationFrame(anchorScrollRaf);
+        const startY = window.scrollY;
+        const distance = targetY - startY;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) {
+        if (Math.abs(distance) < 2 || reduceMotion) {
           window.scrollTo(0, targetY);
           return;
         }
-        window.scrollTo({ top: targetY, left: 0, behavior: 'smooth' });
+        const duration = 300;
+        const startedAt = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - startedAt) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          window.scrollTo(0, startY + distance * eased);
+          if (p < 1) {
+            anchorScrollRaf = requestAnimationFrame(step);
+          } else {
+            anchorScrollRaf = null;
+          }
+        }
+        anchorScrollRaf = requestAnimationFrame(step);
       }
 
       function initMobileMenuAndTableControls() {
@@ -3695,8 +3711,8 @@ requestAnimationFrame(() => {
             navState.isNavigating = true;
             navState.lastScrollY = window.scrollY;
 
-            // Нативный плавный переход, без «резины» и без влияния на колесо
-            nativeScrollTo(targetY);
+            // Быстрый плавный переход, без «резины» и без влияния на колесо
+            animateScrollTo(targetY);
 
             // Monitor for scroll completion
             monitorScrollSettle();
@@ -3763,7 +3779,7 @@ requestAnimationFrame(() => {
               const target = document.querySelector(id);
               if (target) {
                 e.preventDefault();
-                nativeScrollTo(id === '#about' ? 0 : target.getBoundingClientRect().top + window.scrollY);
+                animateScrollTo(id === '#about' ? 0 : target.getBoundingClientRect().top + window.scrollY);
               }
             });
           });
@@ -3779,8 +3795,8 @@ requestAnimationFrame(() => {
                 e.preventDefault();
                 const headerH = (document.querySelector('.header')?.offsetHeight || 72);
                 const top = id === '#about' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 12);
-                // Нативный плавный скролл браузера
-                nativeScrollTo(top);
+                // Быстрый плавный скролл
+                animateScrollTo(top);
               }
               // «Годовой отчёт 2025» — переключить период отчёта на 2025
               if ((link.textContent || '').includes('2025') && (link.getAttribute('href')||'').includes('reports')) {
