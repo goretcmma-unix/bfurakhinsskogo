@@ -4,7 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const YOOKASSA_PAYMENTS_URL = "https://api.yookassa.ru/v3/payments";
-const DESCRIPTION = "Благотворительное пожертвование на уставную деятельность";
+const DESCRIPTION = "Благотворительные пожертвования";
 
 function getAllowedOrigin(req: Request): string {
   const siteUrl = (Deno.env.get("SITE_URL") || "https://fond-urakhinskogo.ru").trim().replace(/\/+$/, "");
