@@ -1672,13 +1672,17 @@
         }
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
 
-        /* Photo starts below site header */
-        .hero-visual, .hero-image-wrap {
+        /* Photo fills hero; clipped below header edge */
+        .hero-visual {
           position: absolute;
-          top: 72px;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          inset: 0;
+          overflow: hidden;
+          z-index: 0;
+          clip-path: inset(72px 0 0 0);
+        }
+        .hero-image-wrap {
+          position: absolute;
+          inset: 0;
           overflow: hidden;
           z-index: 0;
         }
