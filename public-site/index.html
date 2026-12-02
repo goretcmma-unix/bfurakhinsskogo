@@ -1672,7 +1672,7 @@
         }
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
 
-        /* Photo fills hero, but not above header boundary */
+        /* Same desktop framing, scaled: starts below header, no crop */
         .hero-visual {
           position: absolute;
           top: 72px;
@@ -1684,7 +1684,7 @@
         }
         .hero-image-wrap {
           position: absolute;
-          top: -72px;
+          top: 0;
           left: 0;
           right: 0;
           bottom: 0;
@@ -1692,8 +1692,8 @@
           z-index: 0;
         }
         .hero-image {
-          object-fit: cover !important;
-          object-position: left bottom !important;
+          object-fit: contain !important;
+          object-position: left top !important;
           width: 100%;
           height: 100%;
         }
