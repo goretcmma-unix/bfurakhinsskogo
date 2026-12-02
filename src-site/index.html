@@ -1659,43 +1659,37 @@
           padding: 0 !important;
           min-height: clamp(560px, 72vh, 760px);
           overflow: visible !important;
-          position: relative;
+          position: relative !important;
           isolation: isolate;
         }
         .hero .container {
           padding-inline: clamp(20px, 4vw, 48px);
-          position: relative;
-          height: 100%;
+          position: static;
+          height: auto;
           min-height: inherit;
           overflow: visible;
         }
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
 
-        .hero-visual, .hero-image-wrap { position: absolute; inset: 0; overflow: hidden; }
+        .hero-visual, .hero-image-wrap { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
         .hero-image {
           object-position: 72% center !important;
           object-fit: cover !important;
           width: 100%;
           height: 100%;
         }
-        /* Side readability + bottom fade inside image area */
+        /* Side readability only - no heavy bottom wash over full hero */
         .hero-visual::after {
           background:
             linear-gradient(90deg,
               rgba(10,15,18,0.98) 0%,
               rgba(10,15,18,0.92) 28%,
-              rgba(10,15,18,0.72) 44%,
-              rgba(10,15,18,0.38) 60%,
-              rgba(10,15,18,0.12) 74%,
-              rgba(10,15,18,0.24) 100%),
-            linear-gradient(to top,
-              #0a0f12 0%,
-              rgba(10,15,18,0.88) 10%,
-              rgba(10,15,18,0.52) 22%,
-              rgba(10,15,18,0.18) 34%,
-              rgba(10,15,18,0) 46%) !important;
+              rgba(10,15,18,0.70) 44%,
+              rgba(10,15,18,0.34) 60%,
+              rgba(10,15,18,0.10) 74%,
+              rgba(10,15,18,0.22) 100%) !important;
         }
-        /* Extra boundary blend pinned to hero bottom edge */
+        /* Bottom boundary transition: pinned to hero bottom, only lower strip */
         .hero::after {
           content: "" !important;
           position: absolute !important;
@@ -1704,13 +1698,17 @@
           bottom: 0 !important;
           top: auto !important;
           width: 100% !important;
-          height: clamp(96px, 12vw, 160px) !important;
-          background: linear-gradient(to top, #0a0f12 0%, rgba(10,15,18,0.72) 38%, rgba(10,15,18,0) 100%) !important;
+          height: clamp(110px, 14vw, 180px) !important;
+          background: linear-gradient(to top,
+            #0a0f12 0%,
+            #0a0f12 18%,
+            rgba(10,15,18,0.82) 42%,
+            rgba(10,15,18,0.38) 68%,
+            rgba(10,15,18,0) 100%) !important;
           pointer-events: none !important;
           z-index: 2 !important;
           opacity: 1 !important;
           mix-blend-mode: normal !important;
-          background-image: none;
         }
         .hero::before { content: none !important; }
 
@@ -1722,7 +1720,7 @@
           bottom: auto !important;
           width: min(48%, 600px) !important;
           max-width: min(48%, 600px) !important;
-          padding: 0 clamp(20px, 3.5vw, 40px) 0 0 !important;
+          padding: 0 clamp(20px, 4vw, 48px) 0 0 !important;
           margin: 0 !important;
           box-sizing: border-box;
           z-index: 3 !important;
