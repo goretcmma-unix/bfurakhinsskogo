@@ -1815,12 +1815,14 @@
         }
         .hero-actions {
           flex-direction: column !important;
-          align-items: stretch !important;
+          align-items: flex-start !important;
           gap: 12px !important;
         }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
-          width: 100% !important;
+          width: auto !important;
+          min-width: 240px;
+          max-width: 260px;
           justify-content: center;
         }
       }
