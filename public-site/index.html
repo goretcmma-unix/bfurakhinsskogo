@@ -1862,7 +1862,7 @@
 
       /* ===== Hero: large phones / small tablets (481px–767px) ===== */
       @media (min-width: 481px) and (max-width: 767px) {
-        .hero { padding: 20px 0 0; min-height: 75vh; min-height: 75svh; display: flex; align-items: stretch; }
+        .hero { padding: 20px 0 0; min-height: 75vh; min-height: 75svh; display: flex; align-items: stretch; background: #0A0D0D; }
         .hero .container { position: relative; z-index: 1; width: 100%; height: 100%; padding: 0; }
         .hero-grid { position: relative; height: 100%; min-height: 100%; display: block; gap: 0; }
         .hero-visual {
@@ -1876,8 +1876,8 @@
         .hero-image-wrap {
           position: absolute;
           top: 0; left: 0; right: 0;
-          height: 65%;
-          min-height: 0;
+          height: min(72%, 560px);
+          min-height: 480px;
           background: transparent;
           border-radius: 0;
           overflow: hidden;
@@ -1886,10 +1886,10 @@
           content: '';
           position: absolute;
           left: 0; right: 0; bottom: 0;
-          height: 140px;
+          height: 160px;
           z-index: 1;
           pointer-events: none;
-          background: linear-gradient(to bottom, transparent 0%, rgba(10,13,13,0.35) 40%, rgba(10,13,13,0.72) 72%, #0A0D0D 100%);
+          background: linear-gradient(to bottom, transparent 0%, rgba(10,13,13,0.25) 35%, rgba(10,13,13,0.65) 68%, #0A0D0D 100%);
         }
         .hero-image { object-position: center top; }
         .hero-visual::after { background: none; }
@@ -1901,7 +1901,7 @@
           width: 100%;
           max-width: none;
           box-sizing: border-box;
-          padding: 0 0 240px;
+          padding: 0 0 200px;
           display: flex;
           flex-direction: column;
           min-height: calc(75vh - 20px);
@@ -1938,8 +1938,8 @@
           position: absolute;
           left: 0; right: 0; bottom: 0;
           display: flex; flex-direction: column; align-items: center; gap: 12px;
-          padding: 28px 24px 28px;
-          background: linear-gradient(to top, #0A0D0D 0%, rgba(10,13,13,0.92) 30%, rgba(10,13,13,0.55) 62%, rgba(10,13,13,0.15) 82%, transparent 100%);
+          padding: 20px 24px 24px;
+          background: linear-gradient(to top, #0A0D0D 0%, #0A0D0D 45%, rgba(10,13,13,0.85) 72%, rgba(10,13,13,0.35) 90%, transparent 100%);
         }
         .hero-urgent-mobile { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 360px; }
         .hero-urgent-mobile-line { display: flex; flex-direction: column; gap: 4px; }
