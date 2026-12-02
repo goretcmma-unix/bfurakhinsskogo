@@ -1,5 +1,6 @@
 [
   {
+    "id": "f5396d4f-d455-4158-b6f1-ccc4b799dfc0",
     "date": "2026-11-30",
     "time": "04:13",
     "type": "income",
@@ -10,6 +11,7 @@
     "doc": null
   },
   {
+    "id": "a295a640-a7b2-4f02-96a7-0cb353b048f6",
     "date": "2026-11-30",
     "time": "00:53",
     "type": "income",
@@ -20,6 +22,7 @@
     "doc": null
   },
   {
+    "id": "b1e1b152-7dc0-4f4f-a791-9e6ff35f3afe",
     "date": "2026-11-27",
     "time": "14:28",
     "type": "income",
@@ -30,6 +33,7 @@
     "doc": null
   },
   {
+    "id": "ba98e9fe-1675-4bbd-ae70-668441a8957d",
     "date": "2026-11-27",
     "time": "13:34",
     "type": "income",
@@ -40,6 +44,7 @@
     "doc": null
   },
   {
+    "id": "81dbd4e0-f6e1-4a5f-b5ca-03fdf8897a6d",
     "date": "2026-11-27",
     "time": "12:25",
     "type": "income",
@@ -50,6 +55,7 @@
     "doc": null
   },
   {
+    "id": "777c7fdc-7c25-40e0-a3c1-f03a4bbe392a",
     "date": "2026-11-27",
     "time": "02:45",
     "type": "income",
@@ -60,6 +66,7 @@
     "doc": null
   },
   {
+    "id": "8e3e717c-e958-42ed-b2b4-cd3ea2f1758c",
     "date": "2026-11-23",
     "time": "00:51",
     "type": "income",
@@ -70,6 +77,7 @@
     "doc": null
   },
   {
+    "id": "7ba2ef85-f8dd-4b50-86a4-86345a3372b8",
     "date": "2026-11-21",
     "time": "04:49",
     "type": "expense",
@@ -80,6 +88,7 @@
     "doc": null
   },
   {
+    "id": "92b5ba7c-04bb-4a51-bc61-48c6d108728e",
     "date": "2026-11-20",
     "time": "17:09",
     "type": "income",
@@ -90,6 +99,7 @@
     "doc": null
   },
   {
+    "id": "1a177951-42d6-4f4e-ba7e-6e1896f1e02c",
     "date": "2026-11-20",
     "time": "14:10",
     "type": "income",
@@ -100,6 +110,7 @@
     "doc": null
   },
   {
+    "id": "718b0204-c80e-4aba-b3b9-a36a226ef005",
     "date": "2026-11-20",
     "time": "10:38",
     "type": "income",
@@ -110,6 +121,7 @@
     "doc": null
   },
   {
+    "id": "82b28ba6-6729-4db3-aa92-9d0ca4e9f7eb",
     "date": "2026-11-20",
     "time": "02:16",
     "type": "income",
@@ -120,6 +132,7 @@
     "doc": null
   },
   {
+    "id": "2461b6f5-c1c9-430f-88e2-eb947eae4082",
     "date": "2026-11-19",
     "time": "20:16",
     "type": "income",
@@ -130,6 +143,7 @@
     "doc": null
   },
   {
+    "id": "fabc8c50-14f1-4a00-9519-0bb3bd244caf",
     "date": "2026-11-19",
     "time": "16:36",
     "type": "income",
@@ -140,6 +154,7 @@
     "doc": null
   },
   {
+    "id": "d3c30cf1-8570-46e5-8cd5-7a22d212f4c8",
     "date": "2026-11-19",
     "time": "01:04",
     "type": "income",
@@ -150,6 +165,7 @@
     "doc": null
   },
   {
+    "id": "5ba9718d-a806-4856-9e54-6d229a9cced3",
     "date": "2026-11-19",
     "time": "01:02",
     "type": "income",
@@ -160,6 +176,7 @@
     "doc": null
   },
   {
+    "id": "ac552b07-1954-47be-b23a-9022ed62e126",
     "date": "2026-11-18",
     "time": "23:24",
     "type": "income",
@@ -170,6 +187,7 @@
     "doc": null
   },
   {
+    "id": "5fbbfd53-b014-4310-b706-772f96b22ae3",
     "date": "2026-11-17",
     "time": "15:55",
     "type": "expense",
@@ -180,6 +198,7 @@
     "doc": null
   },
   {
+    "id": "bbedef94-3fd7-4a8e-9488-6a9d425d8979",
     "date": "2026-11-16",
     "time": "00:49",
     "type": "income",
@@ -190,6 +209,7 @@
     "doc": null
   },
   {
+    "id": "c70537e1-5f13-43f9-98a4-01413d17e144",
     "date": "2026-11-13",
     "time": "15:25",
     "type": "income",
@@ -200,6 +220,7 @@
     "doc": null
   },
   {
+    "id": "56bd7922-457d-4645-9562-16aa72a6de56",
     "date": "2026-11-13",
     "time": "13:07",
     "type": "income",
@@ -210,6 +231,7 @@
     "doc": null
   },
   {
+    "id": "846bbc35-9eca-4643-a661-3bf34ae49ec6",
     "date": "2026-11-12",
     "time": "13:42",
     "type": "income",
@@ -220,6 +242,7 @@
     "doc": null
   },
   {
+    "id": "d9279738-ca36-482b-8107-1a6a12dd8954",
     "date": "2026-11-09",
     "time": "01:05",
     "type": "income",
@@ -230,6 +253,7 @@
     "doc": null
   },
   {
+    "id": "267a0bce-17af-4071-bbbd-a1d8dbf4fcc6",
     "date": "2026-11-06",
     "time": "16:16",
     "type": "income",
@@ -240,6 +264,7 @@
     "doc": null
   },
   {
+    "id": "1ae141b3-fb01-464f-8b26-967c41712ddc",
     "date": "2026-11-06",
     "time": "12:27",
     "type": "income",
@@ -250,6 +275,7 @@
     "doc": null
   },
   {
+    "id": "520c8ffb-bb2b-47b6-afd1-57ab328c7ad4",
     "date": "2026-11-06",
     "time": "11:59",
     "type": "income",
@@ -260,6 +286,7 @@
     "doc": null
   },
   {
+    "id": "57a91b20-2643-48db-bd8a-687dd2d7191a",
     "date": "2026-11-06",
     "time": "09:15",
     "type": "income",
@@ -270,6 +297,7 @@
     "doc": null
   },
   {
+    "id": "fea68584-a9ef-4838-b418-52097e8d84a6",
     "date": "2026-10-30",
     "time": "12:42",
     "type": "income",
@@ -280,6 +308,7 @@
     "doc": null
   },
   {
+    "id": "1040f537-6cd5-439e-b891-07bacb1b2628",
     "date": "2026-10-30",
     "time": "11:18",
     "type": "income",
@@ -290,6 +319,7 @@
     "doc": null
   },
   {
+    "id": "5a5c82b7-559f-44bf-80dc-029ff1c31d5d",
     "date": "2026-10-30",
     "time": "10:23",
     "type": "income",
@@ -300,6 +330,7 @@
     "doc": null
   },
   {
+    "id": "5817a4ea-396a-4571-8a58-401e8d5bb5cc",
     "date": "2026-10-29",
     "time": "14:54",
     "type": "income",
@@ -310,6 +341,7 @@
     "doc": null
   },
   {
+    "id": "8671c62c-6430-4826-aa67-fd0619424fc0",
     "date": "2026-10-23",
     "time": "18:28",
     "type": "income",
@@ -320,6 +352,7 @@
     "doc": null
   },
   {
+    "id": "4c0b192f-efac-4488-a0c1-b4004559b3a8",
     "date": "2026-10-23",
     "time": "16:19",
     "type": "income",
@@ -330,6 +363,7 @@
     "doc": null
   },
   {
+    "id": "b50b50e8-c677-4aa9-8d87-47b080021f9a",
     "date": "2026-10-23",
     "time": "12:40",
     "type": "income",
@@ -340,6 +374,7 @@
     "doc": null
   },
   {
+    "id": "b0665e1c-09bf-4cb5-af7c-9672a97243c4",
     "date": "2026-10-19",
     "time": "14:34",
     "type": "expense",
@@ -350,6 +385,7 @@
     "doc": null
   },
   {
+    "id": "344984ab-1bfc-460c-b732-bb12ae1ba426",
     "date": "2026-10-19",
     "time": "00:49",
     "type": "income",
@@ -360,6 +396,7 @@
     "doc": null
   },
   {
+    "id": "91ae881e-9113-4cf3-991c-147bb8c73cf8",
     "date": "2026-10-16",
     "time": "15:46",
     "type": "income",
@@ -370,6 +407,7 @@
     "doc": null
   },
   {
+    "id": "900b0551-1ee1-4a77-810c-5d6d707b5ac6",
     "date": "2026-10-16",
     "time": "13:46",
     "type": "income",
@@ -380,6 +418,7 @@
     "doc": null
   },
   {
+    "id": "33e27616-182f-46ba-8f7c-70731764e35b",
     "date": "2026-10-16",
     "time": "13:20",
     "type": "income",
@@ -390,6 +429,7 @@
     "doc": null
   },
   {
+    "id": "165f23b1-2709-4d1a-86de-9a2961de954c",
     "date": "2026-10-16",
     "time": "01:02",
     "type": "income",
@@ -400,6 +440,7 @@
     "doc": null
   },
   {
+    "id": "e5b7106d-cfae-4882-85bd-cbe5a2144a5b",
     "date": "2026-10-09",
     "time": "16:26",
     "type": "income",
@@ -410,6 +451,7 @@
     "doc": null
   },
   {
+    "id": "c710a3d7-fc73-4f5d-99c3-02313e551f2a",
     "date": "2026-10-09",
     "time": "13:44",
     "type": "income",
@@ -420,6 +462,7 @@
     "doc": null
   },
   {
+    "id": "cad4d12e-8317-4dfd-b5ac-8edd8139d9c0",
     "date": "2026-10-09",
     "time": "11:19",
     "type": "income",
@@ -430,6 +473,7 @@
     "doc": null
   },
   {
+    "id": "4d3b79c6-6bed-44b3-b5c8-708ced09a8a3",
     "date": "2026-10-05",
     "time": "11:10",
     "type": "income",
@@ -440,6 +484,7 @@
     "doc": null
   },
   {
+    "id": "35c65a90-1f44-4674-85ea-47439aa982fe",
     "date": "2026-09-25",
     "time": "13:01",
     "type": "income",
@@ -450,6 +495,7 @@
     "doc": null
   },
   {
+    "id": "05a08d4c-c2fa-49ec-a450-c9869c3a3444",
     "date": "2026-09-25",
     "time": "11:49",
     "type": "income",
@@ -460,6 +506,7 @@
     "doc": null
   },
   {
+    "id": "6c946d49-da2d-4af5-a235-02ddeae0af16",
     "date": "2026-09-24",
     "time": "12:14",
     "type": "income",
@@ -470,6 +517,7 @@
     "doc": null
   },
   {
+    "id": "1b833e65-8648-478a-b7ac-6527ef371a03",
     "date": "2026-09-23",
     "time": "09:52",
     "type": "expense",
@@ -480,6 +528,7 @@
     "doc": null
   },
   {
+    "id": "530b2785-cfa6-4a26-851e-e6e10e2e94b8",
     "date": "2026-09-18",
     "time": "12:37",
     "type": "income",
@@ -490,6 +539,7 @@
     "doc": null
   },
   {
+    "id": "8bc86f75-d344-40eb-8d78-93fc35429304",
     "date": "2026-09-18",
     "time": "10:23",
     "type": "income",
@@ -500,6 +550,7 @@
     "doc": null
   },
   {
+    "id": "09e3d803-63f4-4fbd-b412-e464f6a06f0e",
     "date": "2026-09-18",
     "time": "09:38",
     "type": "income",
@@ -510,6 +561,7 @@
     "doc": null
   },
   {
+    "id": "ef1ae543-d410-4986-a379-edc55796b7c6",
     "date": "2026-09-18",
     "time": "09:07",
     "type": "income",
@@ -520,6 +572,7 @@
     "doc": null
   },
   {
+    "id": "7dde97de-fadd-4caa-b281-b499b6dc42eb",
     "date": "2026-09-17",
     "time": "18:55",
     "type": "income",
@@ -530,6 +583,7 @@
     "doc": null
   },
   {
+    "id": "59a2de5c-380d-4738-b14e-516440022f5e",
     "date": "2026-09-11",
     "time": "16:15",
     "type": "income",
@@ -540,6 +594,7 @@
     "doc": null
   },
   {
+    "id": "5df538f2-95bd-4d5e-b676-dbda1d953e32",
     "date": "2026-09-11",
     "time": "10:24",
     "type": "income",
@@ -550,6 +605,7 @@
     "doc": null
   },
   {
+    "id": "d7018400-3b9e-4f35-b183-4a0e5e69bcb2",
     "date": "2026-09-11",
     "time": "09:57",
     "type": "income",
@@ -560,6 +616,7 @@
     "doc": null
   },
   {
+    "id": "deabca32-beac-4403-af49-fea7a6580922",
     "date": "2026-09-04",
     "time": "16:20",
     "type": "income",
@@ -570,6 +627,7 @@
     "doc": null
   },
   {
+    "id": "2c64e18c-3356-4db6-a9ea-c50e3c642ff5",
     "date": "2026-09-04",
     "time": "10:49",
     "type": "income",
@@ -580,6 +638,7 @@
     "doc": null
   },
   {
+    "id": "98ce6d1d-e9c6-4ac1-b5ee-9995478cbb43",
     "date": "2026-09-04",
     "time": "10:03",
     "type": "income",
@@ -590,6 +649,7 @@
     "doc": null
   },
   {
+    "id": "84ad8500-64c6-4c40-bf2b-19d51c803b3e",
     "date": "2026-08-28",
     "time": "18:10",
     "type": "income",
@@ -600,6 +660,7 @@
     "doc": null
   },
   {
+    "id": "9ca0372e-fb2d-4fe0-8857-3c74a24f33d4",
     "date": "2026-08-28",
     "time": "12:41",
     "type": "income",
@@ -610,6 +671,7 @@
     "doc": null
   },
   {
+    "id": "033051b1-daee-4545-af89-841f405c6369",
     "date": "2026-08-28",
     "time": "10:16",
     "type": "income",
@@ -620,6 +682,7 @@
     "doc": null
   },
   {
+    "id": "b02eb649-a24e-456b-9f5b-77727c54c226",
     "date": "2026-08-26",
     "time": "04:51",
     "type": "income",
@@ -630,6 +693,7 @@
     "doc": null
   },
   {
+    "id": "cd0bbc4f-4b71-4090-a3b8-3612e9464d97",
     "date": "2026-08-24",
     "time": "09:59",
     "type": "expense",
@@ -640,6 +704,7 @@
     "doc": null
   },
   {
+    "id": "bc5165ca-e1a5-4c09-9958-0ace0c1f8aef",
     "date": "2026-08-21",
     "time": "13:42",
     "type": "income",
@@ -650,6 +715,7 @@
     "doc": null
   },
   {
+    "id": "920168ca-3ee9-4850-bbaf-f1863081c4f0",
     "date": "2026-08-21",
     "time": "12:29",
     "type": "income",
@@ -660,6 +726,7 @@
     "doc": null
   },
   {
+    "id": "ffb2f9d4-de25-4ba4-b68e-98e741c2d377",
     "date": "2026-08-17",
     "time": "02:33",
     "type": "income",
@@ -670,6 +737,7 @@
     "doc": null
   },
   {
+    "id": "2e82abb1-a378-4910-8ac6-5b00b40a409e",
     "date": "2026-08-17",
     "time": "01:00",
     "type": "income",
@@ -680,6 +748,7 @@
     "doc": null
   },
   {
+    "id": "59b4d4c8-0a94-40fe-b877-97e17eb65db2",
     "date": "2026-08-17",
     "time": "01:00",
     "type": "income",
@@ -690,6 +759,7 @@
     "doc": null
   },
   {
+    "id": "e643e373-b7df-4f27-9a12-3162b52c2320",
     "date": "2026-08-17",
     "time": "00:59",
     "type": "income",
@@ -700,6 +770,7 @@
     "doc": null
   },
   {
+    "id": "99741bdb-4d85-4ec0-94af-336325ef7046",
     "date": "2026-08-17",
     "time": "00:56",
     "type": "income",
@@ -710,6 +781,7 @@
     "doc": null
   },
   {
+    "id": "4e8c8b29-1b5e-49ef-a52f-9c2bd169dc14",
     "date": "2026-08-17",
     "time": "00:55",
     "type": "income",
@@ -720,6 +792,7 @@
     "doc": null
   },
   {
+    "id": "f511e213-e81b-448a-aabb-c034fc7ad583",
     "date": "2026-08-17",
     "time": "00:55",
     "type": "income",
@@ -730,6 +803,7 @@
     "doc": null
   },
   {
+    "id": "486eec07-915d-41fe-a394-3b21ad254b08",
     "date": "2026-08-17",
     "time": "00:55",
     "type": "income",
@@ -740,6 +814,7 @@
     "doc": null
   },
   {
+    "id": "f20ba659-c36a-446b-b28b-fdc5248a2490",
     "date": "2026-08-17",
     "time": "00:54",
     "type": "income",
@@ -750,6 +825,7 @@
     "doc": null
   },
   {
+    "id": "d53ce373-7cf4-45ad-8483-cd4de44e8618",
     "date": "2026-08-17",
     "time": "00:53",
     "type": "income",
@@ -760,6 +836,7 @@
     "doc": null
   },
   {
+    "id": "5149ad4f-f6a3-4c15-814a-c1d73b5c55b0",
     "date": "2026-08-15",
     "time": "15:42",
     "type": "income",
@@ -770,6 +847,7 @@
     "doc": null
   },
   {
+    "id": "256ddcfa-b134-4633-b6f8-570881c394b7",
     "date": "2026-08-14",
     "time": "21:25",
     "type": "income",
@@ -780,6 +858,7 @@
     "doc": null
   },
   {
+    "id": "5c10208b-a18f-44f6-a338-3172981ff59c",
     "date": "2026-08-14",
     "time": "21:15",
     "type": "income",
@@ -790,6 +869,7 @@
     "doc": null
   },
   {
+    "id": "1322f1cf-498b-47b2-9a81-d46dffc81058",
     "date": "2026-08-14",
     "time": "19:21",
     "type": "income",
@@ -800,6 +880,7 @@
     "doc": null
   },
   {
+    "id": "3c114642-1fb8-4734-afef-1810c66c1c31",
     "date": "2026-08-14",
     "time": "18:59",
     "type": "income",
@@ -810,6 +891,7 @@
     "doc": null
   },
   {
+    "id": "aa3d27e2-6426-473b-abec-7f70eb5cf53d",
     "date": "2026-08-14",
     "time": "18:56",
     "type": "income",
@@ -820,6 +902,7 @@
     "doc": null
   },
   {
+    "id": "aad8bd7a-e0b7-4193-9bdf-9e7378278a9a",
     "date": "2026-08-14",
     "time": "18:07",
     "type": "income",
@@ -830,6 +913,7 @@
     "doc": null
   },
   {
+    "id": "0e65dead-296e-41ae-99e7-7774dcc06a73",
     "date": "2026-08-14",
     "time": "18:06",
     "type": "income",
@@ -840,6 +924,7 @@
     "doc": null
   },
   {
+    "id": "0f31f2b3-b59f-4185-8809-99cf9461dddf",
     "date": "2026-08-14",
     "time": "17:42",
     "type": "income",
@@ -850,6 +935,7 @@
     "doc": null
   },
   {
+    "id": "91473451-c071-47c3-aa13-bb609c22285c",
     "date": "2026-08-14",
     "time": "16:16",
     "type": "income",
@@ -860,6 +946,7 @@
     "doc": null
   },
   {
+    "id": "26b3d65d-fe21-490a-b6e2-a0f14d3cadab",
     "date": "2026-08-14",
     "time": "16:14",
     "type": "income",
@@ -870,6 +957,7 @@
     "doc": null
   },
   {
+    "id": "ea0bec65-2f6a-4b81-8f5f-b758d7a35257",
     "date": "2026-08-14",
     "time": "15:44",
     "type": "income",
@@ -880,6 +968,7 @@
     "doc": null
   },
   {
+    "id": "1b2dc549-071b-422f-96d5-ccbd475b0272",
     "date": "2026-08-14",
     "time": "15:40",
     "type": "income",
@@ -890,6 +979,7 @@
     "doc": null
   },
   {
+    "id": "709b1b5e-f848-433a-93d5-fec7e94a671d",
     "date": "2026-08-14",
     "time": "15:40",
     "type": "income",
@@ -900,6 +990,7 @@
     "doc": null
   },
   {
+    "id": "d8a24d92-5763-4a19-8b50-054ac6810a7d",
     "date": "2026-08-14",
     "time": "15:24",
     "type": "income",
@@ -910,6 +1001,7 @@
     "doc": null
   },
   {
+    "id": "b81738e3-5ba7-4c69-a568-0b1f79c73f76",
     "date": "2026-08-14",
     "time": "14:25",
     "type": "income",
@@ -920,6 +1012,7 @@
     "doc": null
   },
   {
+    "id": "f0196642-ca75-4b35-8d43-7863863fed68",
     "date": "2026-08-14",
     "time": "14:18",
     "type": "income",
@@ -930,6 +1023,7 @@
     "doc": null
   },
   {
+    "id": "4cbbf949-8b6c-43e1-9a84-9c2f40377a1e",
     "date": "2026-08-14",
     "time": "14:01",
     "type": "income",
@@ -940,6 +1034,7 @@
     "doc": null
   },
   {
+    "id": "e626393f-17f2-42b0-a3d6-4045ba2409fe",
     "date": "2026-08-14",
     "time": "13:12",
     "type": "income",
@@ -950,6 +1045,7 @@
     "doc": null
   },
   {
+    "id": "168bfc8c-34e4-4e21-aee9-0e035b2042a1",
     "date": "2026-08-14",
     "time": "13:11",
     "type": "income",
@@ -960,6 +1056,7 @@
     "doc": null
   },
   {
+    "id": "ed34caa0-5a13-4a0e-a500-689b5add7488",
     "date": "2026-08-14",
     "time": "13:05",
     "type": "income",
@@ -970,6 +1067,7 @@
     "doc": null
   },
   {
+    "id": "0cff5d11-3b42-4a0d-96d1-16f8d9da691e",
     "date": "2026-08-14",
     "time": "12:53",
     "type": "income",
@@ -980,6 +1078,7 @@
     "doc": null
   },
   {
+    "id": "a982a6d3-5599-4ba4-b259-3c4f7db9c720",
     "date": "2026-08-14",
     "time": "12:17",
     "type": "income",
@@ -990,6 +1089,7 @@
     "doc": null
   },
   {
+    "id": "0b649e8f-ec99-4692-aef0-93cb64b42223",
     "date": "2026-08-14",
     "time": "12:06",
     "type": "income",
@@ -1000,6 +1100,7 @@
     "doc": null
   },
   {
+    "id": "c84df444-f81a-4845-a7b3-5d8c1218a258",
     "date": "2026-08-14",
     "time": "10:09",
     "type": "income",
@@ -1010,6 +1111,7 @@
     "doc": null
   },
   {
+    "id": "725a08c9-9391-46da-a7cd-f1a8d37e5ff5",
     "date": "2026-08-14",
     "time": "09:51",
     "type": "income",
@@ -1020,6 +1122,7 @@
     "doc": null
   },
   {
+    "id": "0e7c378c-9edc-43aa-8d2c-5be62e58d896",
     "date": "2026-08-14",
     "time": "09:48",
     "type": "income",
@@ -1030,6 +1133,7 @@
     "doc": null
   },
   {
+    "id": "77aa6c5c-b784-45b2-b97c-ff14b66bcf25",
     "date": "2026-08-14",
     "time": "09:47",
     "type": "income",
@@ -1040,6 +1144,7 @@
     "doc": null
   },
   {
+    "id": "2a7a2f37-2a96-481b-aadd-4ba915435647",
     "date": "2026-08-14",
     "time": "09:38",
     "type": "income",
@@ -1050,6 +1155,7 @@
     "doc": null
   },
   {
+    "id": "120f5342-7041-4fa8-ae9a-0844efe2d168",
     "date": "2026-08-14",
     "time": "09:34",
     "type": "income",
@@ -1060,6 +1166,7 @@
     "doc": null
   },
   {
+    "id": "026540a1-6e50-41de-9b38-8d7a515adc25",
     "date": "2026-08-14",
     "time": "07:37",
     "type": "income",
@@ -1070,6 +1177,7 @@
     "doc": null
   },
   {
+    "id": "1b51328c-cd31-4918-8671-7c593ce05f27",
     "date": "2026-08-14",
     "time": "07:29",
     "type": "income",
@@ -1080,6 +1188,7 @@
     "doc": null
   },
   {
+    "id": "975608fe-76aa-4926-af7b-c73ae5708290",
     "date": "2026-08-14",
     "time": "06:50",
     "type": "income",
@@ -1090,6 +1199,7 @@
     "doc": null
   },
   {
+    "id": "e3ee0876-0d49-4e33-94ad-82c7dfd2ac6a",
     "date": "2026-08-14",
     "time": "06:01",
     "type": "income",
@@ -1100,6 +1210,7 @@
     "doc": null
   },
   {
+    "id": "68fc5753-ebca-446b-b801-9f7076eb2ded",
     "date": "2026-08-14",
     "time": "05:13",
     "type": "income",
@@ -1110,6 +1221,7 @@
     "doc": null
   },
   {
+    "id": "1bdfd460-1448-42bf-a884-337dc3266015",
     "date": "2026-08-14",
     "time": "05:06",
     "type": "income",
@@ -1120,6 +1232,7 @@
     "doc": null
   },
   {
+    "id": "8783dae0-eec7-4aae-b13a-d3680f598431",
     "date": "2026-08-14",
     "time": "03:53",
     "type": "income",
@@ -1130,6 +1243,7 @@
     "doc": null
   },
   {
+    "id": "13649772-714d-4565-a40d-8df0a9f6dbcd",
     "date": "2026-08-14",
     "time": "01:47",
     "type": "income",
@@ -1140,6 +1254,7 @@
     "doc": null
   },
   {
+    "id": "f0d5b8f5-beb7-4756-8c8f-4a3574812c1b",
     "date": "2026-08-14",
     "time": "01:03",
     "type": "income",
@@ -1150,6 +1265,7 @@
     "doc": null
   },
   {
+    "id": "7b842fc7-d8ab-423d-bc04-851544a70a64",
     "date": "2026-08-14",
     "time": "00:50",
     "type": "income",
@@ -1160,6 +1276,7 @@
     "doc": null
   },
   {
+    "id": "4e47472d-08dc-4b4a-963a-882ab47af3fa",
     "date": "2026-08-14",
     "time": "00:50",
     "type": "income",
@@ -1170,6 +1287,7 @@
     "doc": null
   },
   {
+    "id": "b12f4b9e-8681-46bd-b01e-491517fc20c9",
     "date": "2026-08-13",
     "time": "23:45",
     "type": "income",
@@ -1180,6 +1298,7 @@
     "doc": null
   },
   {
+    "id": "c6c1084e-f7a4-4d18-8e83-a13a91fce985",
     "date": "2026-08-13",
     "time": "23:18",
     "type": "income",
@@ -1190,6 +1309,7 @@
     "doc": null
   },
   {
+    "id": "bd9a1477-a1dd-4237-86e6-60cd2bf5e652",
     "date": "2026-08-13",
     "time": "22:42",
     "type": "income",
@@ -1200,6 +1320,7 @@
     "doc": null
   },
   {
+    "id": "4c133c48-b28c-422f-9c42-e91f07c58cbf",
     "date": "2026-08-13",
     "time": "22:41",
     "type": "income",
@@ -1210,6 +1331,7 @@
     "doc": null
   },
   {
+    "id": "d0e6b8ff-517a-4bf9-a5b9-f33b32647730",
     "date": "2026-08-13",
     "time": "21:41",
     "type": "income",
@@ -1220,6 +1342,7 @@
     "doc": null
   },
   {
+    "id": "51a94691-5221-4c91-a6fc-28bac8d5fe2a",
     "date": "2026-08-13",
     "time": "21:39",
     "type": "income",
@@ -1230,6 +1353,7 @@
     "doc": null
   },
   {
+    "id": "028b6afb-116a-4bc9-a73d-83142b789318",
     "date": "2026-08-13",
     "time": "21:11",
     "type": "income",
@@ -1240,6 +1364,7 @@
     "doc": null
   },
   {
+    "id": "ff6f28b7-dfc6-4d9c-a6f1-a42c8bc8a730",
     "date": "2026-08-13",
     "time": "20:40",
     "type": "income",
@@ -1250,6 +1375,7 @@
     "doc": null
   },
   {
+    "id": "fc96bb00-8f63-4998-b204-6fcaa00236d9",
     "date": "2026-08-13",
     "time": "20:15",
     "type": "income",
@@ -1260,6 +1386,7 @@
     "doc": null
   },
   {
+    "id": "25be5643-e479-4a52-a06d-a6839d3ae2b4",
     "date": "2026-08-13",
     "time": "20:13",
     "type": "income",
@@ -1270,6 +1397,7 @@
     "doc": null
   },
   {
+    "id": "c3271149-a458-419f-818e-60e807ed8e05",
     "date": "2026-08-13",
     "time": "20:04",
     "type": "income",
@@ -1280,6 +1408,7 @@
     "doc": null
   },
   {
+    "id": "a0e3348a-874e-4940-8612-3c6eb6190ad3",
     "date": "2026-08-13",
     "time": "19:43",
     "type": "income",
@@ -1290,6 +1419,7 @@
     "doc": null
   },
   {
+    "id": "73f1359d-7624-4be6-86c5-56fb67238f69",
     "date": "2026-08-13",
     "time": "19:12",
     "type": "income",
@@ -1300,6 +1430,7 @@
     "doc": null
   },
   {
+    "id": "d041ff44-bbe0-4412-9779-515d920f1f3d",
     "date": "2026-08-13",
     "time": "18:34",
     "type": "income",
@@ -1310,6 +1441,7 @@
     "doc": null
   },
   {
+    "id": "dac2bb15-c4de-4896-870e-3d1e8adc8a4b",
     "date": "2026-08-13",
     "time": "17:40",
     "type": "income",
@@ -1320,6 +1452,7 @@
     "doc": null
   },
   {
+    "id": "d5b051b6-2075-4cf9-8968-0b03d6976742",
     "date": "2026-08-13",
     "time": "17:28",
     "type": "income",
@@ -1330,6 +1463,7 @@
     "doc": null
   },
   {
+    "id": "37ac8f6f-9e2c-4f15-819a-b1303bf03b52",
     "date": "2026-08-13",
     "time": "16:03",
     "type": "income",
@@ -1340,6 +1474,7 @@
     "doc": null
   },
   {
+    "id": "0a56af7f-b7d8-47e6-93f7-5ef3c7e26098",
     "date": "2026-08-13",
     "time": "15:55",
     "type": "income",
@@ -1350,6 +1485,7 @@
     "doc": null
   },
   {
+    "id": "a5f4e658-357e-44c1-b5c7-7aadd2635129",
     "date": "2026-08-13",
     "time": "15:31",
     "type": "income",
@@ -1360,6 +1496,7 @@
     "doc": null
   },
   {
+    "id": "0628348c-f28b-46a9-9786-6e8fa913d399",
     "date": "2026-08-13",
     "time": "15:07",
     "type": "income",
@@ -1370,6 +1507,7 @@
     "doc": null
   },
   {
+    "id": "049e1c3c-8021-45ff-a0b3-91d4c1b58e0b",
     "date": "2026-08-13",
     "time": "15:04",
     "type": "income",
@@ -1380,6 +1518,7 @@
     "doc": null
   },
   {
+    "id": "cb655885-c8fe-4d7d-acb1-cc3f9c0bb497",
     "date": "2026-08-13",
     "time": "14:49",
     "type": "income",
@@ -1390,6 +1529,7 @@
     "doc": null
   },
   {
+    "id": "e67785bd-590d-4e1f-ac94-f8b578ca8f33",
     "date": "2026-08-13",
     "time": "14:49",
     "type": "income",
@@ -1400,6 +1540,7 @@
     "doc": null
   },
   {
+    "id": "429a97d6-86ca-4181-8e97-b78edb232b45",
     "date": "2026-08-13",
     "time": "14:44",
     "type": "income",
@@ -1410,6 +1551,7 @@
     "doc": null
   },
   {
+    "id": "77e5676a-a240-485d-95c2-e14959c63bfe",
     "date": "2026-08-13",
     "time": "14:32",
     "type": "income",
@@ -1420,6 +1562,7 @@
     "doc": null
   },
   {
+    "id": "980cdaca-3234-488a-a205-c83b519a7ebb",
     "date": "2026-08-13",
     "time": "13:28",
     "type": "income",
@@ -1430,6 +1573,7 @@
     "doc": null
   },
   {
+    "id": "ab411e2a-1e5c-41d4-acff-de8f538cb3c8",
     "date": "2026-08-13",
     "time": "13:06",
     "type": "income",
@@ -1440,6 +1584,7 @@
     "doc": null
   },
   {
+    "id": "63adeccd-7092-446d-b1d3-07d87e1a9f2b",
     "date": "2026-08-13",
     "time": "13:01",
     "type": "income",
@@ -1450,6 +1595,7 @@
     "doc": null
   },
   {
+    "id": "e9edcac6-63f2-49cd-aeed-5996a9502b39",
     "date": "2026-08-13",
     "time": "13:01",
     "type": "income",
@@ -1460,6 +1606,7 @@
     "doc": null
   },
   {
+    "id": "bc250f05-1e93-4ae0-9a7e-97539af6d366",
     "date": "2026-08-13",
     "time": "12:09",
     "type": "income",
@@ -1470,6 +1617,7 @@
     "doc": null
   },
   {
+    "id": "6f787117-8aae-4b3a-9490-44d0e4189cfd",
     "date": "2026-08-13",
     "time": "12:08",
     "type": "income",
@@ -1480,6 +1628,7 @@
     "doc": null
   },
   {
+    "id": "dcfd90a5-128a-4582-9e81-a37e97a693df",
     "date": "2026-08-13",
     "time": "11:30",
     "type": "income",
@@ -1490,6 +1639,7 @@
     "doc": null
   },
   {
+    "id": "57b5173d-d411-42ed-9074-26419978899d",
     "date": "2026-08-12",
     "time": "17:55",
     "type": "income",
@@ -1500,6 +1650,7 @@
     "doc": null
   },
   {
+    "id": "9e878535-ce9d-4474-af66-00acb57819e6",
     "date": "2026-08-12",
     "time": "17:55",
     "type": "income",
@@ -1510,6 +1661,7 @@
     "doc": null
   },
   {
+    "id": "047ddc6f-98d4-4522-b779-a5bffe568ff4",
     "date": "2026-08-07",
     "time": "13:08",
     "type": "income",
@@ -1520,6 +1672,7 @@
     "doc": null
   },
   {
+    "id": "08f220b4-ea91-4f64-ade6-cb84552a5a5a",
     "date": "2026-07-31",
     "time": "15:11",
     "type": "income",
@@ -1530,6 +1683,7 @@
     "doc": null
   },
   {
+    "id": "0f12b577-3d63-4535-9c78-4534afaeffc3",
     "date": "2026-07-31",
     "time": "14:43",
     "type": "income",
@@ -1540,6 +1694,7 @@
     "doc": null
   },
   {
+    "id": "8ccc8a78-9676-4f65-93b8-95e9fc4a6235",
     "date": "2026-07-31",
     "time": "12:37",
     "type": "income",
@@ -1550,6 +1705,7 @@
     "doc": null
   },
   {
+    "id": "8ccea9aa-5afa-4e09-87d1-49e8870f183d",
     "date": "2026-07-31",
     "time": "10:01",
     "type": "income",
@@ -1560,6 +1716,7 @@
     "doc": null
   },
   {
+    "id": "11bbb615-5479-4c63-b769-ab9faa0c2753",
     "date": "2026-07-30",
     "time": "19:48",
     "type": "income",
@@ -1570,6 +1727,7 @@
     "doc": null
   },
   {
+    "id": "b761a29a-222d-4430-80b7-961a60c27b8b",
     "date": "2026-07-24",
     "time": "20:12",
     "type": "income",
@@ -1580,6 +1738,7 @@
     "doc": null
   },
   {
+    "id": "ceca551e-5a6c-4a2d-b27f-1cc810d64b52",
     "date": "2026-07-24",
     "time": "17:47",
     "type": "income",
@@ -1590,6 +1749,7 @@
     "doc": null
   },
   {
+    "id": "3f7edd3c-51a5-435c-9a82-6f5f61fdbf96",
     "date": "2026-07-24",
     "time": "17:36",
     "type": "income",
@@ -1600,6 +1760,7 @@
     "doc": null
   },
   {
+    "id": "3b75073c-666a-479e-a6e3-f5d39c2c717c",
     "date": "2026-07-24",
     "time": "16:20",
     "type": "income",
@@ -1610,6 +1771,7 @@
     "doc": null
   },
   {
+    "id": "f2affb5a-c328-4809-8847-cb5e5cd0b324",
     "date": "2026-07-24",
     "time": "14:20",
     "type": "income",
@@ -1620,6 +1782,7 @@
     "doc": null
   },
   {
+    "id": "ff4d15e6-e4ca-45e9-8d5d-bc9c06d69035",
     "date": "2026-07-24",
     "time": "12:44",
     "type": "income",
@@ -1630,6 +1793,7 @@
     "doc": null
   },
   {
+    "id": "96d7c1d4-6578-4fa5-b741-f768e893b984",
     "date": "2026-07-24",
     "time": "10:41",
     "type": "income",
@@ -1640,6 +1804,7 @@
     "doc": null
   },
   {
+    "id": "ea25eb13-c75f-4ddd-b9c1-b818ec8536cf",
     "date": "2026-07-24",
     "time": "10:40",
     "type": "income",
@@ -1650,6 +1815,7 @@
     "doc": null
   },
   {
+    "id": "017e5156-456a-41cb-a6c0-188cbe8cd5d3",
     "date": "2026-07-17",
     "time": "16:24",
     "type": "income",
@@ -1660,6 +1826,7 @@
     "doc": null
   },
   {
+    "id": "737ea429-68f3-44c8-a8bb-f3bddd75efd7",
     "date": "2026-07-17",
     "time": "12:47",
     "type": "income",
@@ -1670,6 +1837,7 @@
     "doc": null
   },
   {
+    "id": "538742f4-e8ca-4998-9f6e-a4438ebd5d5b",
     "date": "2026-07-17",
     "time": "12:37",
     "type": "income",
@@ -1680,6 +1848,7 @@
     "doc": null
   },
   {
+    "id": "d4538e48-e7f3-48fb-8d8b-f2322a1f5b46",
     "date": "2026-07-15",
     "time": "14:50",
     "type": "expense",
@@ -1690,6 +1859,7 @@
     "doc": null
   },
   {
+    "id": "ee9f678a-a13d-4aa8-80a1-ae7477ab8150",
     "date": "2026-07-10",
     "time": "19:24",
     "type": "income",
@@ -1700,6 +1870,7 @@
     "doc": null
   },
   {
+    "id": "695cc64a-1960-4ac8-a504-07bcf52d745e",
     "date": "2026-07-10",
     "time": "16:44",
     "type": "income",
@@ -1710,6 +1881,7 @@
     "doc": null
   },
   {
+    "id": "cdf1f855-b6d5-43c1-9fb0-bd30d4f6205b",
     "date": "2026-07-10",
     "time": "13:08",
     "type": "income",
@@ -1720,6 +1892,7 @@
     "doc": null
   },
   {
+    "id": "66fa861b-9180-4ecc-97b4-1e8457ce2e52",
     "date": "2026-07-10",
     "time": "13:05",
     "type": "income",
@@ -1730,6 +1903,7 @@
     "doc": null
   },
   {
+    "id": "12448d19-5be7-4d4c-849b-5412a4ba5653",
     "date": "2026-07-10",
     "time": "11:12",
     "type": "income",
@@ -1740,6 +1914,7 @@
     "doc": null
   },
   {
+    "id": "0caa154f-cbdf-4629-93b6-253227240d78",
     "date": "2026-07-10",
     "time": "10:20",
     "type": "income",
@@ -1750,6 +1925,7 @@
     "doc": null
   },
   {
+    "id": "df2ea4bb-031a-47f7-89b7-00cd732e465b",
     "date": "2026-07-06",
     "time": "00:59",
     "type": "income",
@@ -1760,6 +1936,7 @@
     "doc": null
   },
   {
+    "id": "534b1ae5-68bf-4154-a258-c1fb5f4d94c4",
     "date": "2026-07-03",
     "time": "19:24",
     "type": "income",
@@ -1770,6 +1947,7 @@
     "doc": null
   },
   {
+    "id": "d761ebf1-c641-44f1-a81d-50adaf9d886a",
     "date": "2026-07-03",
     "time": "15:14",
     "type": "income",
@@ -1780,6 +1958,7 @@
     "doc": null
   },
   {
+    "id": "970700d4-6325-4a67-9b86-17a1e806348e",
     "date": "2026-07-03",
     "time": "12:43",
     "type": "income",
@@ -1790,6 +1969,7 @@
     "doc": null
   },
   {
+    "id": "9d4222e8-0c54-4e1d-ab9d-a8bbccd473f1",
     "date": "2026-07-03",
     "time": "10:49",
     "type": "income",
@@ -1800,6 +1980,7 @@
     "doc": null
   },
   {
+    "id": "67f9bedf-2f3e-46d7-8a31-6577a4bde6c0",
     "date": "2026-07-03",
     "time": "10:44",
     "type": "income",
@@ -1810,6 +1991,7 @@
     "doc": null
   },
   {
+    "id": "ae865d61-61fe-4f06-8f8d-15570514aabf",
     "date": "2026-07-01",
     "time": "22:21",
     "type": "income",
@@ -1820,6 +2002,7 @@
     "doc": null
   },
   {
+    "id": "14072360-5f8f-47e1-9bb6-eb60aa942c8a",
     "date": "2026-06-26",
     "time": "17:27",
     "type": "income",
@@ -1830,6 +2013,7 @@
     "doc": null
   },
   {
+    "id": "6d9a8c4c-64ce-4f67-a432-37c0365e6c26",
     "date": "2026-06-26",
     "time": "17:27",
     "type": "income",
@@ -1840,6 +2024,7 @@
     "doc": null
   },
   {
+    "id": "ba59b9bf-8c31-40c3-902d-63e0e866f0d7",
     "date": "2026-06-26",
     "time": "15:00",
     "type": "income",
@@ -1850,6 +2035,7 @@
     "doc": null
   },
   {
+    "id": "964b57b1-fff8-46ad-81ec-9a6c9a5f8096",
     "date": "2026-06-26",
     "time": "10:31",
     "type": "income",
@@ -1860,6 +2046,7 @@
     "doc": null
   },
   {
+    "id": "045f023a-2343-495f-8e67-4db29adf7ac1",
     "date": "2026-06-26",
     "time": "10:08",
     "type": "income",
@@ -1870,6 +2057,7 @@
     "doc": null
   },
   {
+    "id": "e8f54a96-aded-4ae0-906b-4d42e9ebbe75",
     "date": "2026-06-19",
     "time": "19:07",
     "type": "income",
@@ -1880,6 +2068,7 @@
     "doc": null
   },
   {
+    "id": "558481d1-cc07-47b7-a9b1-c79bad077be2",
     "date": "2026-06-19",
     "time": "15:22",
     "type": "income",
@@ -1890,6 +2079,7 @@
     "doc": null
   },
   {
+    "id": "5ae123bd-bc55-4fcc-8905-7a4ab6a6e5af",
     "date": "2026-06-19",
     "time": "14:41",
     "type": "income",
@@ -1900,6 +2090,7 @@
     "doc": null
   },
   {
+    "id": "afb5d586-d6a7-492a-9d14-e84b732f516a",
     "date": "2026-06-19",
     "time": "10:25",
     "type": "income",
@@ -1910,6 +2101,7 @@
     "doc": null
   },
   {
+    "id": "6af432df-69e1-4f5d-a2a8-84771242023f",
     "date": "2026-06-19",
     "time": "10:08",
     "type": "income",
@@ -1920,6 +2112,7 @@
     "doc": null
   },
   {
+    "id": "12201018-44ce-479e-8e6d-854794f12cb5",
     "date": "2026-06-18",
     "time": "21:21",
     "type": "income",
@@ -1930,6 +2123,7 @@
     "doc": null
   },
   {
+    "id": "ef235081-5b1f-43d8-8a5e-5603eb2ffc67",
     "date": "2026-06-17",
     "time": "11:57",
     "type": "expense",
@@ -1940,6 +2134,7 @@
     "doc": null
   },
   {
+    "id": "3c01be5c-223b-4007-9d65-63ea28bec32a",
     "date": "2026-06-15",
     "time": "00:55",
     "type": "income",
@@ -1950,6 +2145,7 @@
     "doc": null
   },
   {
+    "id": "aa6f37d5-9556-441b-bff0-4a7e6ad4d778",
     "date": "2026-06-15",
     "time": "00:54",
     "type": "income",
@@ -1960,6 +2156,7 @@
     "doc": null
   },
   {
+    "id": "dba901f0-3a62-47df-a892-6c77eb61592f",
     "date": "2026-06-15",
     "time": "00:53",
     "type": "income",
@@ -1970,6 +2167,7 @@
     "doc": null
   },
   {
+    "id": "42cfa939-f798-45fa-9639-d65755093209",
     "date": "2026-06-15",
     "time": "00:53",
     "type": "income",
@@ -1980,6 +2178,7 @@
     "doc": null
   },
   {
+    "id": "3aad1d7f-faed-4a33-bfd2-1c53e97b4b0c",
     "date": "2026-06-12",
     "time": "11:20",
     "type": "income",
@@ -1990,6 +2189,7 @@
     "doc": null
   },
   {
+    "id": "9d0a00eb-16fa-4c8a-9fe1-ca03b2f39479",
     "date": "2026-06-09",
     "time": "01:13",
     "type": "income",
@@ -2000,6 +2200,7 @@
     "doc": null
   },
   {
+    "id": "d852dda5-2f99-4332-a25d-2091e853263f",
     "date": "2026-06-05",
     "time": "19:58",
     "type": "income",
@@ -2010,6 +2211,7 @@
     "doc": null
   },
   {
+    "id": "4bd13d7d-f51a-4a5f-8a0f-5c99948cb963",
     "date": "2026-06-05",
     "time": "12:09",
     "type": "income",
@@ -2020,6 +2222,7 @@
     "doc": null
   },
   {
+    "id": "4dc51c7c-c13e-4ad0-aaef-8f8b8553f496",
     "date": "2026-06-05",
     "time": "12:09",
     "type": "income",
@@ -2030,6 +2233,7 @@
     "doc": null
   },
   {
+    "id": "ddd53d5e-b12a-46e9-a7e7-7e4c7622768e",
     "date": "2026-05-29",
     "time": "18:35",
     "type": "income",
@@ -2040,6 +2244,7 @@
     "doc": null
   },
   {
+    "id": "1b55cc2a-9469-4fcf-8d27-381c257be2a0",
     "date": "2026-05-29",
     "time": "13:54",
     "type": "income",
@@ -2050,6 +2255,7 @@
     "doc": null
   },
   {
+    "id": "986f126b-4d52-4f29-ab85-7057fd0925d0",
     "date": "2026-05-29",
     "time": "13:52",
     "type": "income",
@@ -2060,6 +2266,7 @@
     "doc": null
   },
   {
+    "id": "655bcb6d-e50e-4d83-9a79-34406da7fd39",
     "date": "2026-05-29",
     "time": "10:29",
     "type": "income",
@@ -2070,6 +2277,7 @@
     "doc": null
   },
   {
+    "id": "845226d9-5dd1-4326-bdb4-0e60fc784ce4",
     "date": "2026-05-22",
     "time": "20:57",
     "type": "income",
@@ -2080,6 +2288,7 @@
     "doc": null
   },
   {
+    "id": "56980894-fb30-4abd-a657-de6439a06ad0",
     "date": "2026-05-22",
     "time": "18:37",
     "type": "income",
@@ -2090,6 +2299,7 @@
     "doc": null
   },
   {
+    "id": "2f436ea4-36e6-4df0-80a9-6f60ef5a88a9",
     "date": "2026-05-22",
     "time": "18:37",
     "type": "income",
@@ -2100,6 +2310,7 @@
     "doc": null
   },
   {
+    "id": "b658ef21-aea0-4571-a29e-037fc049b9b9",
     "date": "2026-05-22",
     "time": "12:45",
     "type": "income",
@@ -2110,6 +2321,7 @@
     "doc": null
   },
   {
+    "id": "a27d2958-1785-4dbf-866f-defba448ddb2",
     "date": "2026-05-22",
     "time": "11:13",
     "type": "income",
@@ -2120,6 +2332,7 @@
     "doc": null
   },
   {
+    "id": "3cf051e4-5dc9-4762-853f-3a10c20d747f",
     "date": "2026-05-21",
     "time": "12:37",
     "type": "income",
@@ -2130,6 +2343,7 @@
     "doc": null
   },
   {
+    "id": "61e331e0-eec0-45e4-b0ce-32b1bc7a8746",
     "date": "2026-05-20",
     "time": "10:12",
     "type": "income",
@@ -2140,6 +2354,7 @@
     "doc": null
   },
   {
+    "id": "ae4443a7-8726-4454-8194-3971ba917663",
     "date": "2026-05-19",
     "time": "17:24",
     "type": "income",
@@ -2150,6 +2365,7 @@
     "doc": null
   },
   {
+    "id": "db627cac-092a-463a-820d-ff23e1849640",
     "date": "2026-05-15",
     "time": "21:05",
     "type": "income",
@@ -2160,6 +2376,7 @@
     "doc": null
   },
   {
+    "id": "43f56a24-17e7-4b50-93de-9228b9edcfc3",
     "date": "2026-05-15",
     "time": "12:59",
     "type": "income",
@@ -2170,6 +2387,7 @@
     "doc": null
   },
   {
+    "id": "3faa5737-eda6-4481-b75c-5863d430733c",
     "date": "2026-05-14",
     "time": "14:18",
     "type": "expense",
@@ -2180,6 +2398,7 @@
     "doc": null
   },
   {
+    "id": "b3812672-184e-4aba-8dce-7de019f9d7d1",
     "date": "2026-05-08",
     "time": "10:59",
     "type": "income",
@@ -2190,6 +2409,7 @@
     "doc": null
   },
   {
+    "id": "170aeabc-f444-4b72-b2f2-b21496f94cb2",
     "date": "2026-05-08",
     "time": "10:07",
     "type": "income",
@@ -2200,6 +2420,7 @@
     "doc": null
   },
   {
+    "id": "b05f951d-ef19-4314-b7d3-67bead75ce49",
     "date": "2026-05-08",
     "time": "09:51",
     "type": "income",
@@ -2210,6 +2431,7 @@
     "doc": null
   },
   {
+    "id": "ab562e16-ba3f-490d-a878-7b850f07ff97",
     "date": "2026-05-08",
     "time": "09:50",
     "type": "income",
@@ -2220,6 +2442,7 @@
     "doc": null
   },
   {
+    "id": "e11d1ce1-dee9-4e4a-af81-4cd507e8d5ea",
     "date": "2026-05-08",
     "time": "08:25",
     "type": "income",
@@ -2230,6 +2453,7 @@
     "doc": null
   },
   {
+    "id": "80d5748f-c78d-4e72-9652-4a1be233afca",
     "date": "2026-05-04",
     "time": "00:56",
     "type": "income",
@@ -2240,6 +2464,7 @@
     "doc": null
   },
   {
+    "id": "99f5f9ec-e95b-4dbb-ab0d-ac6085a5f8a9",
     "date": "2026-05-04",
     "time": "00:55",
     "type": "income",
@@ -2250,6 +2475,7 @@
     "doc": null
   },
   {
+    "id": "e4e8d4a7-1dee-4b69-a90e-45dcf060ca92",
     "date": "2026-05-04",
     "time": "00:52",
     "type": "income",
@@ -2260,6 +2486,7 @@
     "doc": null
   },
   {
+    "id": "6386b670-5776-477f-97c8-25267948524e",
     "date": "2026-05-04",
     "time": "00:52",
     "type": "income",
@@ -2270,6 +2497,7 @@
     "doc": null
   },
   {
+    "id": "9fd16795-65dc-4c10-b5cf-0d402cecadb7",
     "date": "2026-04-29",
     "time": "22:00",
     "type": "income",
@@ -2280,6 +2508,7 @@
     "doc": null
   },
   {
+    "id": "55640922-5fc5-43ac-9947-a63b32ac4e14",
     "date": "2026-04-29",
     "time": "16:05",
     "type": "income",
@@ -2290,6 +2519,7 @@
     "doc": null
   },
   {
+    "id": "61ff1bfa-9b87-4edc-b077-6612dc3de3b8",
     "date": "2026-04-29",
     "time": "11:03",
     "type": "income",
@@ -2300,6 +2530,7 @@
     "doc": null
   },
   {
+    "id": "11a6d404-6463-441c-b806-77756e415aae",
     "date": "2026-04-24",
     "time": "09:39",
     "type": "income",
@@ -2310,6 +2541,7 @@
     "doc": null
   },
   {
+    "id": "d6e3cc2e-8d06-468c-87fe-368444ae097e",
     "date": "2026-04-22",
     "time": "21:08",
     "type": "income",
@@ -2320,6 +2552,7 @@
     "doc": null
   },
   {
+    "id": "364c96d7-7cc7-41c8-adc7-53a7b238fe48",
     "date": "2026-04-17",
     "time": "18:28",
     "type": "income",
@@ -2330,6 +2563,7 @@
     "doc": null
   },
   {
+    "id": "729be901-1e85-4b8f-8888-8c9fc7bcedfd",
     "date": "2026-04-17",
     "time": "13:18",
     "type": "income",
@@ -2340,6 +2574,7 @@
     "doc": null
   },
   {
+    "id": "88904230-50b2-4e50-8312-ee35bac29368",
     "date": "2026-04-17",
     "time": "11:59",
     "type": "income",
@@ -2350,6 +2585,7 @@
     "doc": null
   },
   {
+    "id": "294d149d-a53f-4011-a34e-36a9117deaa6",
     "date": "2026-04-17",
     "time": "10:27",
     "type": "income",
@@ -2360,6 +2596,7 @@
     "doc": null
   },
   {
+    "id": "7cf9b82f-e774-489b-b50e-f7cbcb51032e",
     "date": "2026-04-17",
     "time": "10:20",
     "type": "income",
@@ -2370,6 +2607,7 @@
     "doc": null
   },
   {
+    "id": "d339e64d-a2a1-4391-a6ca-9078b14d3220",
     "date": "2026-04-17",
     "time": "09:45",
     "type": "income",
@@ -2380,6 +2618,7 @@
     "doc": null
   },
   {
+    "id": "15736557-68ed-4638-b820-169a55d26e51",
     "date": "2026-04-16",
     "time": "22:05",
     "type": "income",
@@ -2390,6 +2629,7 @@
     "doc": null
   },
   {
+    "id": "2266e633-1066-4e6e-a773-7e2d30ac2617",
     "date": "2026-04-16",
     "time": "11:24",
     "type": "income",
@@ -2400,6 +2640,7 @@
     "doc": null
   },
   {
+    "id": "41bb8e5c-50d2-4082-a4ec-29812967b2c4",
     "date": "2026-04-16",
     "time": "01:15",
     "type": "income",
@@ -2410,6 +2651,7 @@
     "doc": null
   },
   {
+    "id": "baef3ae1-37bd-40b2-b8e0-0698204aee17",
     "date": "2026-04-15",
     "time": "16:37",
     "type": "income",
@@ -2420,6 +2662,7 @@
     "doc": null
   },
   {
+    "id": "67788fef-7193-4a7d-b50e-d81543b27857",
     "date": "2026-04-15",
     "time": "12:53",
     "type": "income",
@@ -2430,6 +2673,7 @@
     "doc": null
   },
   {
+    "id": "8b90c1c3-19fd-4186-b0f9-b42fd14ca1a7",
     "date": "2026-04-15",
     "time": "10:05",
     "type": "income",
@@ -2440,6 +2684,7 @@
     "doc": null
   },
   {
+    "id": "15c23db6-99a3-4dd4-8ad7-deaa6122065a",
     "date": "2026-04-14",
     "time": "12:28",
     "type": "income",
@@ -2450,6 +2695,7 @@
     "doc": null
   },
   {
+    "id": "90ae0f2e-b056-4ffd-87e1-58bb38ce0f41",
     "date": "2026-04-14",
     "time": "01:00",
     "type": "income",
@@ -2460,6 +2706,7 @@
     "doc": null
   },
   {
+    "id": "3b30801a-155e-4d99-9032-ac3b54e4c542",
     "date": "2026-04-14",
     "time": "00:41",
     "type": "income",
@@ -2470,6 +2717,7 @@
     "doc": null
   },
   {
+    "id": "65351d3b-88c6-4466-b142-3d6ff4e6b70d",
     "date": "2026-04-13",
     "time": "20:36",
     "type": "income",
@@ -2480,6 +2728,7 @@
     "doc": null
   },
   {
+    "id": "1129b9be-648b-4de4-a3a5-17316bd3b78e",
     "date": "2026-04-13",
     "time": "19:07",
     "type": "income",
@@ -2490,6 +2739,7 @@
     "doc": null
   },
   {
+    "id": "ddce6a02-21d7-4b0d-b58b-0760e9c60b55",
     "date": "2026-04-13",
     "time": "12:01",
     "type": "income",
@@ -2500,6 +2750,7 @@
     "doc": null
   },
   {
+    "id": "089e1276-8f39-4c4b-8ae1-96d5dda6dcee",
     "date": "2026-04-13",
     "time": "01:02",
     "type": "income",
@@ -2510,6 +2761,7 @@
     "doc": null
   },
   {
+    "id": "d7f2a3aa-08d7-4fae-ac57-3a51e27f70df",
     "date": "2026-04-13",
     "time": "01:02",
     "type": "income",
@@ -2520,6 +2772,7 @@
     "doc": null
   },
   {
+    "id": "6a5d0d8e-4725-4bf0-8780-2e9ce739771f",
     "date": "2026-04-13",
     "time": "01:00",
     "type": "income",
@@ -2530,6 +2783,7 @@
     "doc": null
   },
   {
+    "id": "e98e9708-f16b-4fb9-a52d-76750b919a2c",
     "date": "2026-04-13",
     "time": "01:00",
     "type": "income",
@@ -2540,6 +2794,7 @@
     "doc": null
   },
   {
+    "id": "80a09a09-eb39-44cf-8605-be79cc6fe1c4",
     "date": "2026-04-13",
     "time": "00:59",
     "type": "income",
@@ -2550,6 +2805,7 @@
     "doc": null
   },
   {
+    "id": "0cd1d245-c886-437e-9f0a-f6bbf1ccddb7",
     "date": "2026-04-13",
     "time": "00:59",
     "type": "income",
@@ -2560,6 +2816,7 @@
     "doc": null
   },
   {
+    "id": "9d0f7437-6eb5-4194-8218-b5e62774d754",
     "date": "2026-04-13",
     "time": "00:58",
     "type": "income",
@@ -2570,6 +2827,7 @@
     "doc": null
   },
   {
+    "id": "7b61d00b-faef-4225-b86a-2997b3ee89ef",
     "date": "2026-04-13",
     "time": "00:58",
     "type": "income",
@@ -2580,6 +2838,7 @@
     "doc": null
   },
   {
+    "id": "c4cc8508-84c6-4934-b674-6c3320f8a163",
     "date": "2026-04-13",
     "time": "00:57",
     "type": "income",
@@ -2590,6 +2849,7 @@
     "doc": null
   },
   {
+    "id": "5227a607-1cca-4d9b-8da5-6647a08207b0",
     "date": "2026-04-13",
     "time": "00:56",
     "type": "income",
@@ -2600,6 +2860,7 @@
     "doc": null
   },
   {
+    "id": "ab824ca1-88e5-418f-bce4-556b482fa638",
     "date": "2026-04-13",
     "time": "00:56",
     "type": "income",
@@ -2610,6 +2871,7 @@
     "doc": null
   },
   {
+    "id": "ac57a1f5-e164-431b-98e0-c48372997d13",
     "date": "2026-04-13",
     "time": "00:56",
     "type": "income",
@@ -2620,6 +2882,7 @@
     "doc": null
   },
   {
+    "id": "2d352045-a827-4c1f-a650-c4ea8f140b5d",
     "date": "2026-04-13",
     "time": "00:55",
     "type": "income",
@@ -2630,6 +2893,7 @@
     "doc": null
   },
   {
+    "id": "2d41f445-fa15-477d-be46-dcfbb28873a1",
     "date": "2026-04-13",
     "time": "00:54",
     "type": "income",
@@ -2640,6 +2904,7 @@
     "doc": null
   },
   {
+    "id": "5102a0f8-30f1-40e1-b591-1486a3c35e7c",
     "date": "2026-04-13",
     "time": "00:54",
     "type": "income",
@@ -2650,6 +2915,7 @@
     "doc": null
   },
   {
+    "id": "e3b3bd56-7e56-4d87-baf1-201e1bc47454",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
@@ -2660,6 +2926,7 @@
     "doc": null
   },
   {
+    "id": "bab063c0-2716-4fa3-a4d5-030e330c9e33",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
@@ -2670,6 +2937,7 @@
     "doc": null
   },
   {
+    "id": "cd974198-6e57-4245-8c25-7027a2196a7f",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
@@ -2680,6 +2948,7 @@
     "doc": null
   },
   {
+    "id": "da9bc675-65ad-4948-9825-dc097d98c190",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
@@ -2690,6 +2959,7 @@
     "doc": null
   },
   {
+    "id": "4332a454-0152-4fd4-bab6-5026b0d2cbca",
     "date": "2026-04-13",
     "time": "00:52",
     "type": "income",
@@ -2700,6 +2970,7 @@
     "doc": null
   },
   {
+    "id": "a62716cb-91f4-47d8-955a-b349018a8dbf",
     "date": "2026-04-13",
     "time": "00:51",
     "type": "income",
@@ -2710,6 +2981,7 @@
     "doc": null
   },
   {
+    "id": "0e7c9c7e-d3e6-45c5-83e1-f75fdfb4ebb5",
     "date": "2026-04-13",
     "time": "00:51",
     "type": "income",
@@ -2720,6 +2992,7 @@
     "doc": null
   },
   {
+    "id": "7fdb7f9c-2fc3-4359-ab51-60ae34d36756",
     "date": "2026-04-13",
     "time": "00:51",
     "type": "income",
@@ -2730,6 +3003,7 @@
     "doc": null
   },
   {
+    "id": "08028357-3b4f-4142-8217-16a376e1691d",
     "date": "2026-04-13",
     "time": "00:50",
     "type": "income",
@@ -2740,6 +3014,7 @@
     "doc": null
   },
   {
+    "id": "e47a87d6-89b4-4545-8643-960f871629a8",
     "date": "2026-04-12",
     "time": "08:50",
     "type": "income",
@@ -2750,6 +3025,7 @@
     "doc": null
   },
   {
+    "id": "6ffbb1c1-fade-4731-aece-5276c2b2bf03",
     "date": "2026-04-11",
     "time": "19:01",
     "type": "income",
@@ -2760,6 +3036,7 @@
     "doc": null
   },
   {
+    "id": "bb93cb0a-1f58-4f72-a186-d37bdd50efb4",
     "date": "2026-04-11",
     "time": "18:59",
     "type": "income",
@@ -2770,6 +3047,7 @@
     "doc": null
   },
   {
+    "id": "a7060333-95da-43ac-a79f-c5ca711aa316",
     "date": "2026-04-11",
     "time": "12:53",
     "type": "income",
@@ -2780,6 +3058,7 @@
     "doc": null
   },
   {
+    "id": "b31f5f8d-b764-4ec3-9790-fb680ab121eb",
     "date": "2026-04-10",
     "time": "17:45",
     "type": "income",
@@ -2790,6 +3069,7 @@
     "doc": null
   },
   {
+    "id": "a460d13e-3493-49f2-86b3-004051936b7f",
     "date": "2026-04-10",
     "time": "17:44",
     "type": "income",
@@ -2800,6 +3080,7 @@
     "doc": null
   },
   {
+    "id": "82421b1f-0831-4534-922b-b262acd52a5d",
     "date": "2026-04-10",
     "time": "14:36",
     "type": "income",
@@ -2810,6 +3091,7 @@
     "doc": null
   },
   {
+    "id": "c5a57b66-fc53-4a0c-9b9f-1cb94bdc30b8",
     "date": "2026-04-10",
     "time": "13:21",
     "type": "income",
@@ -2820,6 +3102,7 @@
     "doc": null
   },
   {
+    "id": "6d2d0dd0-7afc-4469-81b5-a981dd974a07",
     "date": "2026-04-10",
     "time": "12:25",
     "type": "income",
@@ -2830,6 +3113,7 @@
     "doc": null
   },
   {
+    "id": "6c99a184-a650-4464-a632-0d236f5fcf30",
     "date": "2026-04-10",
     "time": "10:29",
     "type": "income",
@@ -2840,6 +3124,7 @@
     "doc": null
   },
   {
+    "id": "b17111d0-59d4-4026-9c95-b3b363b568b4",
     "date": "2026-04-09",
     "time": "12:13",
     "type": "expense",
@@ -2850,6 +3135,7 @@
     "doc": null
   },
   {
+    "id": "094c4dff-cbc8-4ca3-8ad1-b6cf8e18fd6b",
     "date": "2026-04-06",
     "time": "00:59",
     "type": "income",
@@ -2860,6 +3146,7 @@
     "doc": null
   },
   {
+    "id": "40acf6b7-0234-4902-b33d-a08c4d7c8fb5",
     "date": "2026-04-03",
     "time": "23:38",
     "type": "income",
@@ -2870,6 +3157,7 @@
     "doc": null
   },
   {
+    "id": "ad2fd391-a97e-4fd3-9e0c-fce3fa17c650",
     "date": "2026-04-03",
     "time": "18:54",
     "type": "income",
@@ -2880,6 +3168,7 @@
     "doc": null
   },
   {
+    "id": "8a0d727e-49c2-4ed0-aa4f-bd7c7ea4231d",
     "date": "2026-04-03",
     "time": "15:33",
     "type": "income",
@@ -2890,6 +3179,7 @@
     "doc": null
   },
   {
+    "id": "2c63b6ce-03f6-48ab-ab9b-5f59f90b9627",
     "date": "2026-04-03",
     "time": "15:06",
     "type": "income",
@@ -2900,6 +3190,7 @@
     "doc": null
   },
   {
+    "id": "1432bbec-1e48-4a86-a4e9-204763881557",
     "date": "2026-04-03",
     "time": "13:31",
     "type": "income",
@@ -2910,6 +3201,7 @@
     "doc": null
   },
   {
+    "id": "5c2c290a-aa51-451a-8700-6819ff451eee",
     "date": "2026-04-03",
     "time": "12:10",
     "type": "income",
@@ -2920,6 +3212,7 @@
     "doc": null
   },
   {
+    "id": "a7856840-40c4-4636-89c0-8e670c4abb0e",
     "date": "2026-04-03",
     "time": "10:28",
     "type": "income",
@@ -2930,6 +3223,7 @@
     "doc": null
   },
   {
+    "id": "5bb63d02-b407-4823-8e64-a2c6de9f5335",
     "date": "2026-04-01",
     "time": "13:52",
     "type": "income",
@@ -2940,6 +3234,7 @@
     "doc": null
   },
   {
+    "id": "3a907d4d-3897-41bc-9bc9-17390e68f537",
     "date": "2026-03-27",
     "time": "18:08",
     "type": "income",
@@ -2950,6 +3245,7 @@
     "doc": null
   },
   {
+    "id": "02cbd401-1d3a-4d09-899a-1be24aad840f",
     "date": "2026-03-27",
     "time": "17:36",
     "type": "income",
@@ -2960,6 +3256,7 @@
     "doc": null
   },
   {
+    "id": "936d3309-9e3a-4ea5-bdea-c40ec5e728fe",
     "date": "2026-03-27",
     "time": "16:25",
     "type": "income",
@@ -2970,6 +3267,7 @@
     "doc": null
   },
   {
+    "id": "f2427ddc-e54c-48de-9aca-6f69e96d9a83",
     "date": "2026-03-27",
     "time": "13:18",
     "type": "income",
@@ -2980,6 +3278,7 @@
     "doc": null
   },
   {
+    "id": "565c8316-2996-4dce-807d-d236734e5465",
     "date": "2026-03-27",
     "time": "12:16",
     "type": "income",
@@ -2990,6 +3289,7 @@
     "doc": null
   },
   {
+    "id": "88f121ba-9377-438c-95d7-0d8b793774bf",
     "date": "2026-03-27",
     "time": "12:04",
     "type": "income",
@@ -3000,6 +3300,7 @@
     "doc": null
   },
   {
+    "id": "4ddd5596-fe23-462d-8a6e-38b81ff4474d",
     "date": "2026-03-27",
     "time": "11:51",
     "type": "income",
@@ -3010,6 +3311,7 @@
     "doc": null
   },
   {
+    "id": "dff3ea65-40ec-4c4c-aeb2-03584d508a2d",
     "date": "2026-03-19",
     "time": "18:25",
     "type": "income",
@@ -3020,6 +3322,7 @@
     "doc": null
   },
   {
+    "id": "a354f7a2-2f29-4922-bf14-443a44d3062e",
     "date": "2026-03-19",
     "time": "17:56",
     "type": "income",
@@ -3030,6 +3333,7 @@
     "doc": null
   },
   {
+    "id": "5d2e14df-5523-4788-94dc-b795c635c15a",
     "date": "2026-03-19",
     "time": "17:50",
     "type": "income",
@@ -3040,6 +3344,7 @@
     "doc": null
   },
   {
+    "id": "fd6016fc-e22f-476d-a16c-0d7c3178ec45",
     "date": "2026-03-19",
     "time": "03:11",
     "type": "income",
@@ -3050,6 +3355,7 @@
     "doc": null
   },
   {
+    "id": "3e385f7a-8dcc-4bba-b1b5-a91ca287a263",
     "date": "2026-03-18",
     "time": "17:34",
     "type": "income",
@@ -3060,6 +3366,7 @@
     "doc": null
   },
   {
+    "id": "2195a9f0-c2eb-4e0f-a69c-569f86cfca5f",
     "date": "2026-03-18",
     "time": "03:11",
     "type": "income",
@@ -3070,6 +3377,7 @@
     "doc": null
   },
   {
+    "id": "02a54a8d-a957-4f47-b9c1-9108dda9d667",
     "date": "2026-03-17",
     "time": "17:48",
     "type": "income",
@@ -3080,6 +3388,7 @@
     "doc": null
   },
   {
+    "id": "f7b61665-fa4e-44c7-883b-a96c4a43a8e3",
     "date": "2026-03-17",
     "time": "04:10",
     "type": "income",
@@ -3090,6 +3399,7 @@
     "doc": null
   },
   {
+    "id": "60fc813c-dc35-4429-924d-bc6e1b04773e",
     "date": "2026-03-16",
     "time": "23:28",
     "type": "income",
@@ -3100,6 +3410,7 @@
     "doc": null
   },
   {
+    "id": "97c35b14-33c3-447f-84a9-f5f52a6eb858",
     "date": "2026-03-16",
     "time": "16:50",
     "type": "income",
@@ -3110,6 +3421,7 @@
     "doc": null
   },
   {
+    "id": "44516b86-ff44-4447-9db9-e5eeaa84d31b",
     "date": "2026-03-16",
     "time": "03:07",
     "type": "income",
@@ -3120,6 +3432,7 @@
     "doc": null
   },
   {
+    "id": "6f12249f-5fee-4cb3-91c0-b81dd7ccf87a",
     "date": "2026-03-16",
     "time": "01:06",
     "type": "income",
@@ -3130,6 +3443,7 @@
     "doc": null
   },
   {
+    "id": "de209055-0f95-43cc-a6e1-2f69bd63161b",
     "date": "2026-03-16",
     "time": "01:02",
     "type": "income",
@@ -3140,6 +3454,7 @@
     "doc": null
   },
   {
+    "id": "49684a7e-d526-48ea-a8ae-db2a33e457fe",
     "date": "2026-03-16",
     "time": "00:57",
     "type": "income",
@@ -3150,6 +3465,7 @@
     "doc": null
   },
   {
+    "id": "03ee0b45-998d-4cf9-8a76-2d96ae0f6f12",
     "date": "2026-03-16",
     "time": "00:54",
     "type": "income",
@@ -3160,6 +3476,7 @@
     "doc": null
   },
   {
+    "id": "be109dc1-160a-46bb-861b-909f30cd5a74",
     "date": "2026-03-16",
     "time": "00:48",
     "type": "income",
@@ -3170,6 +3487,7 @@
     "doc": null
   },
   {
+    "id": "d2ca4046-7c23-4559-895a-c4ffe8edad39",
     "date": "2026-03-16",
     "time": "00:48",
     "type": "income",
@@ -3180,6 +3498,7 @@
     "doc": null
   },
   {
+    "id": "a4704076-186e-4882-8cb1-bc6b83b7cb16",
     "date": "2026-03-13",
     "time": "17:24",
     "type": "income",
@@ -3190,6 +3509,7 @@
     "doc": null
   },
   {
+    "id": "f79cee9c-6b0d-498d-891f-6260d71af79c",
     "date": "2026-03-13",
     "time": "17:23",
     "type": "income",
@@ -3200,6 +3520,7 @@
     "doc": null
   },
   {
+    "id": "50ed5252-81fa-448e-921e-43fb30d5ce57",
     "date": "2026-03-13",
     "time": "15:34",
     "type": "income",
@@ -3210,6 +3531,7 @@
     "doc": null
   },
   {
+    "id": "f5f3e77c-82ab-4827-bc52-d1eb4956e9bb",
     "date": "2026-03-13",
     "time": "14:25",
     "type": "income",
@@ -3220,6 +3542,7 @@
     "doc": null
   },
   {
+    "id": "783d44a8-edbb-4440-bf11-4f54cba58334",
     "date": "2026-03-13",
     "time": "13:56",
     "type": "income",
@@ -3230,6 +3553,7 @@
     "doc": null
   },
   {
+    "id": "12cdc07d-e1f9-4444-bf24-b02f667a8a62",
     "date": "2026-03-13",
     "time": "13:45",
     "type": "income",
@@ -3240,6 +3564,7 @@
     "doc": null
   },
   {
+    "id": "8b2cdadb-7add-4040-851b-2c2c891be509",
     "date": "2026-03-13",
     "time": "12:05",
     "type": "income",
@@ -3250,6 +3575,7 @@
     "doc": null
   },
   {
+    "id": "4bd1e2cb-740a-471d-aae0-c075ab26710e",
     "date": "2026-03-13",
     "time": "11:59",
     "type": "income",
@@ -3260,6 +3586,7 @@
     "doc": null
   },
   {
+    "id": "086241ac-5c0f-4496-bf1a-65c41cb31e03",
     "date": "2026-03-13",
     "time": "05:27",
     "type": "income",
@@ -3270,6 +3597,7 @@
     "doc": null
   },
   {
+    "id": "ac6e5e56-9245-46ee-9b63-3920e09ec995",
     "date": "2026-03-12",
     "time": "22:09",
     "type": "income",
@@ -3280,6 +3608,7 @@
     "doc": null
   },
   {
+    "id": "4d82ba1f-5149-41aa-a297-c75ed39a2141",
     "date": "2026-03-12",
     "time": "16:36",
     "type": "income",
@@ -3290,6 +3619,7 @@
     "doc": null
   },
   {
+    "id": "9eb1f157-6740-4e8e-af66-cd5131663aa2",
     "date": "2026-03-12",
     "time": "00:49",
     "type": "income",
@@ -3300,6 +3630,7 @@
     "doc": null
   },
   {
+    "id": "60892b0c-a6a8-4ba8-81c3-2d6f434ff522",
     "date": "2026-03-11",
     "time": "22:19",
     "type": "income",
@@ -3310,6 +3641,7 @@
     "doc": null
   },
   {
+    "id": "26f29b2c-7987-417e-9501-d47de68779ad",
     "date": "2026-03-10",
     "time": "23:06",
     "type": "income",
@@ -3320,6 +3652,7 @@
     "doc": null
   },
   {
+    "id": "a4f4860d-c7d8-4ea5-877d-a3802c8a5798",
     "date": "2026-03-10",
     "time": "20:59",
     "type": "income",
@@ -3330,6 +3663,7 @@
     "doc": null
   },
   {
+    "id": "0765cd89-94f1-4685-a803-1e609a42b7e8",
     "date": "2026-03-10",
     "time": "16:20",
     "type": "income",
@@ -3340,6 +3674,7 @@
     "doc": null
   },
   {
+    "id": "2b500594-cdfc-40bc-9ec7-44a2e65fb2f9",
     "date": "2026-03-10",
     "time": "01:11",
     "type": "income",
@@ -3350,6 +3685,7 @@
     "doc": null
   },
   {
+    "id": "9e550403-6bbe-4ad5-b4bd-e63374d223f1",
     "date": "2026-03-10",
     "time": "01:10",
     "type": "income",
@@ -3360,6 +3696,7 @@
     "doc": null
   },
   {
+    "id": "65a94835-4acd-4ea3-a666-c69332ce8537",
     "date": "2026-03-10",
     "time": "01:01",
     "type": "income",
@@ -3370,6 +3707,7 @@
     "doc": null
   },
   {
+    "id": "98060b62-68a0-49eb-980a-5117fb8d83e3",
     "date": "2026-03-06",
     "time": "23:07",
     "type": "income",
@@ -3380,6 +3718,7 @@
     "doc": null
   },
   {
+    "id": "d4fc2cb2-89a2-4fce-9526-4b9612f00ae5",
     "date": "2026-03-06",
     "time": "16:52",
     "type": "income",
@@ -3390,6 +3729,7 @@
     "doc": null
   },
   {
+    "id": "9a642298-4538-4e31-b27a-e436b6056a82",
     "date": "2026-03-06",
     "time": "14:26",
     "type": "income",
@@ -3400,6 +3740,7 @@
     "doc": null
   },
   {
+    "id": "740d3923-3a5e-4006-8b99-47c83e1b44e6",
     "date": "2026-03-06",
     "time": "12:55",
     "type": "income",
@@ -3410,6 +3751,7 @@
     "doc": null
   },
   {
+    "id": "4d70bf2f-8fde-4233-a825-3256c85050a3",
     "date": "2026-03-06",
     "time": "11:19",
     "type": "income",
@@ -3420,6 +3762,7 @@
     "doc": null
   },
   {
+    "id": "21169257-6a27-4977-a88f-466da67b8c43",
     "date": "2026-03-02",
     "time": "01:02",
     "type": "income",
@@ -3430,6 +3773,7 @@
     "doc": null
   },
   {
+    "id": "0ce425b3-d51a-405b-b94e-c0943ad2f66c",
     "date": "2026-02-27",
     "time": "23:12",
     "type": "income",
@@ -3440,6 +3784,7 @@
     "doc": null
   },
   {
+    "id": "9e32d06d-531f-4594-a972-ad256930adc8",
     "date": "2026-02-27",
     "time": "18:41",
     "type": "income",
@@ -3450,6 +3795,7 @@
     "doc": null
   },
   {
+    "id": "bafe5bca-3c1f-46d7-bc4d-901c082a8d45",
     "date": "2026-02-27",
     "time": "17:33",
     "type": "income",
@@ -3460,6 +3806,7 @@
     "doc": null
   },
   {
+    "id": "f30297b3-e593-4e80-bf1e-0237d96ac588",
     "date": "2026-02-27",
     "time": "17:08",
     "type": "income",
@@ -3470,6 +3817,7 @@
     "doc": null
   },
   {
+    "id": "56a21bca-f051-4537-848a-baa9b64886dd",
     "date": "2026-02-24",
     "time": "01:06",
     "type": "income",
@@ -3480,6 +3828,7 @@
     "doc": null
   },
   {
+    "id": "cbecf8b9-39d3-4b45-9e4c-95be2b71a8d4",
     "date": "2026-02-24",
     "time": "00:58",
     "type": "income",
@@ -3490,6 +3839,7 @@
     "doc": null
   },
   {
+    "id": "5284a336-8f66-4652-acb8-167d69b69738",
     "date": "2026-02-24",
     "time": "00:57",
     "type": "income",
@@ -3500,6 +3850,7 @@
     "doc": null
   },
   {
+    "id": "9fde9a6d-79e7-4f0f-98ff-c2d123858a0c",
     "date": "2026-02-24",
     "time": "00:52",
     "type": "income",
@@ -3510,6 +3861,7 @@
     "doc": null
   },
   {
+    "id": "bf0abb83-662e-427a-9823-72eab78929f5",
     "date": "2026-02-20",
     "time": "17:08",
     "type": "income",
@@ -3520,6 +3872,7 @@
     "doc": null
   },
   {
+    "id": "de1b0672-b642-4628-b1ca-5c682b8a3298",
     "date": "2026-02-20",
     "time": "16:13",
     "type": "income",
@@ -3530,6 +3883,7 @@
     "doc": null
   },
   {
+    "id": "97fa4b5f-565d-49c9-9517-eab704167d64",
     "date": "2026-02-20",
     "time": "13:25",
     "type": "income",
@@ -3540,6 +3894,7 @@
     "doc": null
   },
   {
+    "id": "5130372c-c28a-4a6c-8b32-4cbb71802e58",
     "date": "2026-02-20",
     "time": "10:58",
     "type": "income",
@@ -3550,6 +3905,7 @@
     "doc": null
   },
   {
+    "id": "248fb457-0e79-424f-9a7d-209457caf806",
     "date": "2026-02-13",
     "time": "17:09",
     "type": "income",
@@ -3560,6 +3916,7 @@
     "doc": null
   },
   {
+    "id": "454a6187-023d-4688-9185-1ca0c499391c",
     "date": "2026-02-13",
     "time": "14:14",
     "type": "income",
@@ -3570,6 +3927,7 @@
     "doc": null
   },
   {
+    "id": "eff1a745-144d-4edd-8276-4e1cdad056dd",
     "date": "2026-02-13",
     "time": "11:46",
     "type": "income",
@@ -3580,6 +3938,7 @@
     "doc": null
   },
   {
+    "id": "4548ef5d-7d7d-41a0-9050-967547766320",
     "date": "2026-02-09",
     "time": "00:54",
     "type": "income",
@@ -3590,6 +3949,7 @@
     "doc": null
   },
   {
+    "id": "0547796b-1331-4128-8fef-1592bfdcc460",
     "date": "2026-02-06",
     "time": "15:09",
     "type": "income",
@@ -3600,6 +3960,7 @@
     "doc": null
   },
   {
+    "id": "0c00b92d-4763-483b-8230-8c5aff096c80",
     "date": "2026-02-06",
     "time": "13:52",
     "type": "income",
@@ -3610,6 +3971,7 @@
     "doc": null
   },
   {
+    "id": "bf8ccf18-93d1-42f7-bff5-83936b6351ff",
     "date": "2026-01-30",
     "time": "16:47",
     "type": "income",
@@ -3620,6 +3982,7 @@
     "doc": null
   },
   {
+    "id": "7d5fe591-6ac2-4d73-abad-16153214da26",
     "date": "2026-01-30",
     "time": "11:13",
     "type": "income",
@@ -3630,6 +3993,7 @@
     "doc": null
   },
   {
+    "id": "252e3fc3-f85c-4a2f-a871-197766a6e92b",
     "date": "2026-01-30",
     "time": "09:58",
     "type": "income",
@@ -3640,6 +4004,7 @@
     "doc": null
   },
   {
+    "id": "8a29ece1-31d5-4bf3-b56b-d7317ecb48bf",
     "date": "2026-01-30",
     "time": "05:52",
     "type": "income",
@@ -3650,6 +4015,7 @@
     "doc": null
   },
   {
+    "id": "3706a510-a0d4-4aff-bb8f-a9e8924d029a",
     "date": "2026-01-23",
     "time": "15:13",
     "type": "income",
@@ -3660,6 +4026,7 @@
     "doc": null
   },
   {
+    "id": "b86070b3-d852-4c9d-a0a9-64eea8352a35",
     "date": "2026-01-23",
     "time": "12:45",
     "type": "income",
@@ -3670,6 +4037,7 @@
     "doc": null
   },
   {
+    "id": "804a8e4b-7653-4aa6-91d1-5c4ac83d0e1d",
     "date": "2026-01-23",
     "time": "11:38",
     "type": "income",
@@ -3680,6 +4048,7 @@
     "doc": null
   },
   {
+    "id": "a9890510-7140-42e3-a196-b2dae0e65214",
     "date": "2026-01-23",
     "time": "06:03",
     "type": "expense",
@@ -3690,6 +4059,7 @@
     "doc": null
   },
   {
+    "id": "bcf51b78-68f0-4aab-a79a-6f056cddd5f2",
     "date": "2026-01-16",
     "time": "20:45",
     "type": "income",
@@ -3700,6 +4070,7 @@
     "doc": null
   },
   {
+    "id": "a1ff3f31-c7e7-4bef-831a-5691db7d969a",
     "date": "2026-01-16",
     "time": "18:25",
     "type": "income",
@@ -3710,6 +4081,7 @@
     "doc": null
   },
   {
+    "id": "39a4fcb6-c822-45b4-b5e1-bc10d2565870",
     "date": "2026-01-16",
     "time": "16:37",
     "type": "income",
@@ -3720,6 +4092,7 @@
     "doc": null
   },
   {
+    "id": "7b796cdd-2bd1-4533-afaa-60c8797b0826",
     "date": "2026-01-16",
     "time": "15:55",
     "type": "income",
@@ -3730,6 +4103,7 @@
     "doc": null
   },
   {
+    "id": "10aa8da7-75ed-489f-82d9-5565b6c85587",
     "date": "2026-01-16",
     "time": "13:12",
     "type": "income",
@@ -3740,6 +4114,7 @@
     "doc": null
   },
   {
+    "id": "67407cb6-320c-424d-beb1-30e5adb5ed64",
     "date": "2026-01-16",
     "time": "10:20",
     "type": "income",
@@ -3750,6 +4125,7 @@
     "doc": null
   },
   {
+    "id": "63a6c839-59e6-4ef4-a295-6b0355c925ab",
     "date": "2026-01-09",
     "time": "16:05",
     "type": "income",
@@ -3760,6 +4136,7 @@
     "doc": null
   },
   {
+    "id": "4ad4003c-2134-4b0d-a5b2-f700f7e8037b",
     "date": "2026-01-09",
     "time": "11:40",
     "type": "income",
@@ -3770,6 +4147,7 @@
     "doc": null
   },
   {
+    "id": "c85f8c76-5c6d-450f-aa50-0f47c76e6d8b",
     "date": "2026-01-09",
     "time": "11:34",
     "type": "income",
@@ -3780,6 +4158,7 @@
     "doc": null
   },
   {
+    "id": "605571c7-0c6c-4e15-bc38-50a54b68a514",
     "date": "2026-01-06",
     "time": "00:54",
     "type": "income",
@@ -3790,6 +4169,7 @@
     "doc": null
   },
   {
+    "id": "49a54ae1-8163-4a68-a81e-fe5928030c56",
     "date": "2026-01-03",
     "time": "00:55",
     "type": "income",
@@ -3800,6 +4180,7 @@
     "doc": null
   },
   {
+    "id": "05cfe6b3-a08b-4de0-a3b6-bd9bf016a00b",
     "date": "2026-01-03",
     "time": "00:53",
     "type": "income",
@@ -3810,6 +4191,7 @@
     "doc": null
   },
   {
+    "id": "dc8b5e68-0f4d-48b0-97f0-f5b6d2feed62",
     "date": "2026-01-03",
     "time": "00:53",
     "type": "income",
@@ -3820,6 +4202,7 @@
     "doc": null
   },
   {
+    "id": "0c31d6c4-0786-4dcc-8adf-ec6d1ecf16cc",
     "date": "2025-12-29",
     "time": "00:49",
     "type": "income",
@@ -3830,6 +4213,7 @@
     "doc": null
   },
   {
+    "id": "4681cf06-5859-4426-b6e9-af101d506f56",
     "date": "2025-12-26",
     "time": "16:45",
     "type": "income",
@@ -3840,6 +4224,7 @@
     "doc": null
   },
   {
+    "id": "0a8b52eb-1792-423a-892c-d9673bde4ef9",
     "date": "2025-12-26",
     "time": "16:00",
     "type": "income",
@@ -3850,6 +4235,7 @@
     "doc": null
   },
   {
+    "id": "14d7ee3f-2bb8-407f-a5a7-d5dee39adba7",
     "date": "2025-12-26",
     "time": "14:25",
     "type": "income",
@@ -3860,6 +4246,7 @@
     "doc": null
   },
   {
+    "id": "5070854f-960a-446b-96e2-e535a95385dc",
     "date": "2025-12-26",
     "time": "10:09",
     "type": "income",
@@ -3870,6 +4257,7 @@
     "doc": null
   },
   {
+    "id": "ad21f4af-34f7-4948-ba79-7a5250161ce6",
     "date": "2025-12-26",
     "time": "09:39",
     "type": "income",
@@ -3880,6 +4268,7 @@
     "doc": null
   },
   {
+    "id": "fc16b6e7-833e-47e8-bea0-aeb8b30dbeb4",
     "date": "2025-12-19",
     "time": "19:12",
     "type": "income",
@@ -3890,6 +4279,7 @@
     "doc": null
   },
   {
+    "id": "98c24318-39c9-4189-af8a-087736659561",
     "date": "2025-12-19",
     "time": "18:15",
     "type": "income",
@@ -3900,6 +4290,7 @@
     "doc": null
   },
   {
+    "id": "a55ac6a8-2078-4609-bbc7-4579548fa11d",
     "date": "2025-12-19",
     "time": "16:03",
     "type": "income",
@@ -3910,6 +4301,7 @@
     "doc": null
   },
   {
+    "id": "173f60c0-0b5c-4849-bf2f-f0c4a27cef65",
     "date": "2025-12-19",
     "time": "12:33",
     "type": "income",
@@ -3920,6 +4312,7 @@
     "doc": null
   },
   {
+    "id": "b1210c13-759c-4a8f-81d7-3f6a09fbe429",
     "date": "2025-12-19",
     "time": "11:33",
     "type": "income",
@@ -3930,6 +4323,7 @@
     "doc": null
   },
   {
+    "id": "43a9b69f-4317-4ffe-8551-9a22545874ab",
     "date": "2025-12-19",
     "time": "11:23",
     "type": "income",
@@ -3940,6 +4334,7 @@
     "doc": null
   },
   {
+    "id": "f1ec2b52-6419-4491-8192-4c857f89b999",
     "date": "2025-12-12",
     "time": "19:35",
     "type": "income",
@@ -3950,6 +4345,7 @@
     "doc": null
   },
   {
+    "id": "ff1f4e24-b19c-40e0-adbf-439307a14778",
     "date": "2025-12-12",
     "time": "13:07",
     "type": "income",
@@ -3960,6 +4356,7 @@
     "doc": null
   },
   {
+    "id": "e08da055-26e9-4755-bc34-40d9c2b8b77c",
     "date": "2025-12-12",
     "time": "12:00",
     "type": "income",
@@ -3970,6 +4367,7 @@
     "doc": null
   },
   {
+    "id": "af951d5d-d957-4585-b8d0-5729f5ca625e",
     "date": "2025-12-12",
     "time": "11:50",
     "type": "income",
@@ -3980,6 +4378,7 @@
     "doc": null
   },
   {
+    "id": "5f77a155-e742-442f-bf93-6e3fe5b57c4b",
     "date": "2025-12-05",
     "time": "14:14",
     "type": "income",
@@ -3990,6 +4389,7 @@
     "doc": null
   },
   {
+    "id": "a25cf2a4-492f-4252-943b-d5559793d62b",
     "date": "2025-12-05",
     "time": "11:58",
     "type": "income",
@@ -4000,6 +4400,7 @@
     "doc": null
   },
   {
+    "id": "57d8fc46-3f1c-4228-ab9e-d1632396c286",
     "date": "2025-12-05",
     "time": "10:30",
     "type": "income",
@@ -4010,6 +4411,7 @@
     "doc": null
   },
   {
+    "id": "58ac9993-2cde-4ebe-95ad-216213ba7927",
     "date": "2025-12-04",
     "time": "01:04",
     "type": "expense",
@@ -4020,6 +4422,7 @@
     "doc": null
   },
   {
+    "id": "383561e0-a086-4780-adda-041a78f065b3",
     "date": "2025-11-28",
     "time": "17:02",
     "type": "income",
@@ -4030,6 +4433,7 @@
     "doc": null
   },
   {
+    "id": "84ce87c7-70c4-4b63-b085-0617b7c8d752",
     "date": "2025-11-28",
     "time": "13:53",
     "type": "income",
@@ -4040,6 +4444,7 @@
     "doc": null
   },
   {
+    "id": "9f776148-887b-4692-b1c0-7b048e1114bc",
     "date": "2025-11-21",
     "time": "18:30",
     "type": "income",
@@ -4050,6 +4455,7 @@
     "doc": null
   },
   {
+    "id": "39c56687-fb49-4392-bd7f-70f7b3ae23c7",
     "date": "2025-11-21",
     "time": "10:51",
     "type": "income",
@@ -4060,6 +4466,7 @@
     "doc": null
   },
   {
+    "id": "25d05fb7-49df-467c-97ce-673a1bbe2aa0",
     "date": "2025-11-19",
     "time": "17:51",
     "type": "income",
@@ -4070,6 +4477,7 @@
     "doc": null
   },
   {
+    "id": "deb7bae0-e2c6-4938-bdbf-289a4c95633e",
     "date": "2025-11-14",
     "time": "17:17",
     "type": "income",
@@ -4080,6 +4488,7 @@
     "doc": null
   },
   {
+    "id": "386c1c3b-96ad-47e6-8f05-371b7d194c62",
     "date": "2025-11-14",
     "time": "15:06",
     "type": "income",
@@ -4090,6 +4499,7 @@
     "doc": null
   },
   {
+    "id": "856101eb-af35-49d9-b3cc-7cd8e02f63be",
     "date": "2025-11-14",
     "time": "11:07",
     "type": "expense",
@@ -4100,6 +4510,7 @@
     "doc": null
   },
   {
+    "id": "02854ac6-d798-43cd-a25a-0f82c67caaf4",
     "date": "2025-11-07",
     "time": "16:21",
     "type": "income",
@@ -4110,6 +4521,7 @@
     "doc": null
   },
   {
+    "id": "996e74f9-a0e3-4150-8202-baded7602186",
     "date": "2025-11-07",
     "time": "10:57",
     "type": "income",
@@ -4120,6 +4532,7 @@
     "doc": null
   },
   {
+    "id": "c11368c4-ce96-4a8a-80a8-44d32809f1b8",
     "date": "2025-11-07",
     "time": "10:24",
     "type": "income",
@@ -4130,6 +4543,7 @@
     "doc": null
   },
   {
+    "id": "85d1a780-f55c-4fa6-aa71-6f9e30a07ac3",
     "date": "2025-11-07",
     "time": "09:46",
     "type": "income",
@@ -4140,6 +4554,7 @@
     "doc": null
   },
   {
+    "id": "9ac0f980-ebe9-4c1a-9b22-ed9aab7be365",
     "date": "2025-11-07",
     "time": "09:04",
     "type": "income",
@@ -4150,6 +4565,7 @@
     "doc": null
   },
   {
+    "id": "c7097066-2a3a-444d-994a-d0e5eb499d81",
     "date": "2025-10-31",
     "time": "18:24",
     "type": "income",
@@ -4160,6 +4576,7 @@
     "doc": null
   },
   {
+    "id": "7c506ef8-2898-459b-857a-4da5a8e20496",
     "date": "2025-10-31",
     "time": "12:03",
     "type": "income",
@@ -4170,6 +4587,7 @@
     "doc": null
   },
   {
+    "id": "b7ab20f3-ea4d-46df-9393-fafdc7a736b0",
     "date": "2025-10-31",
     "time": "11:57",
     "type": "income",
@@ -4180,6 +4598,7 @@
     "doc": null
   },
   {
+    "id": "d5393a5c-ef92-445a-9299-52a4ad4ae3dd",
     "date": "2025-10-31",
     "time": "10:09",
     "type": "income",
@@ -4190,6 +4609,7 @@
     "doc": null
   },
   {
+    "id": "3365298b-26ff-4146-a531-68241e33bfaf",
     "date": "2025-10-31",
     "time": "10:06",
     "type": "income",
@@ -4200,6 +4620,7 @@
     "doc": null
   },
   {
+    "id": "5e7d232d-e08f-4536-abb2-17ce20a4386e",
     "date": "2025-10-25",
     "time": "07:42",
     "type": "income",
@@ -4210,6 +4631,7 @@
     "doc": null
   },
   {
+    "id": "68785ad9-1109-4ada-b18b-0a236e83c2fb",
     "date": "2025-10-24",
     "time": "16:59",
     "type": "income",
@@ -4220,6 +4642,7 @@
     "doc": null
   },
   {
+    "id": "1149a2d4-ab88-4a6a-a7a2-7b998f7881ff",
     "date": "2025-10-24",
     "time": "15:03",
     "type": "income",
@@ -4230,6 +4653,7 @@
     "doc": null
   },
   {
+    "id": "7b406ce0-2e77-44a4-a78b-c09016c5b4a1",
     "date": "2025-10-24",
     "time": "12:36",
     "type": "income",
@@ -4240,6 +4664,7 @@
     "doc": null
   },
   {
+    "id": "83800491-8958-42d1-85d9-67a76778d0dd",
     "date": "2025-10-24",
     "time": "08:13",
     "type": "income",
@@ -4250,6 +4675,7 @@
     "doc": null
   },
   {
+    "id": "b076ecec-e250-432f-93c5-527d18e73ec9",
     "date": "2025-10-17",
     "time": "21:27",
     "type": "income",
@@ -4260,6 +4686,7 @@
     "doc": null
   },
   {
+    "id": "aca05d1a-493a-4985-bed6-7c3df32c7e67",
     "date": "2025-10-17",
     "time": "19:54",
     "type": "income",
@@ -4270,6 +4697,7 @@
     "doc": null
   },
   {
+    "id": "350d34fd-4c56-4bcf-ae2f-917b848bff2d",
     "date": "2025-10-17",
     "time": "12:38",
     "type": "income",
@@ -4280,6 +4708,7 @@
     "doc": null
   },
   {
+    "id": "ce87581a-865a-4aca-a20a-8b186b66f403",
     "date": "2025-10-17",
     "time": "12:05",
     "type": "income",
@@ -4290,6 +4719,7 @@
     "doc": null
   },
   {
+    "id": "dbbbf752-8ca4-4056-8482-c3ffb68f38ba",
     "date": "2025-10-17",
     "time": "10:28",
     "type": "income",
@@ -4300,6 +4730,7 @@
     "doc": null
   },
   {
+    "id": "11a9f3ad-ef5d-4157-a5c3-d739fd6cda34",
     "date": "2025-10-17",
     "time": "10:20",
     "type": "income",
@@ -4310,6 +4741,7 @@
     "doc": null
   },
   {
+    "id": "cf668f87-3378-4742-b2a6-b41f0a27ed97",
     "date": "2025-10-17",
     "time": "10:14",
     "type": "income",
@@ -4320,6 +4752,7 @@
     "doc": null
   },
   {
+    "id": "196a9410-a113-46e5-857b-68f9ad7ea3f5",
     "date": "2025-10-17",
     "time": "10:08",
     "type": "income",
@@ -4330,6 +4763,7 @@
     "doc": null
   },
   {
+    "id": "aac90e6f-d5bc-4ccf-9adf-67decdafbf9a",
     "date": "2025-10-10",
     "time": "20:22",
     "type": "expense",
@@ -4340,6 +4774,7 @@
     "doc": null
   },
   {
+    "id": "11d866d0-348d-4ec3-96be-557e559b455c",
     "date": "2025-10-10",
     "time": "15:01",
     "type": "income",
@@ -4350,6 +4785,7 @@
     "doc": null
   },
   {
+    "id": "72313a18-d5b1-4f8a-9645-266e5e9e14d1",
     "date": "2025-10-10",
     "time": "13:25",
     "type": "income",
@@ -4360,6 +4796,7 @@
     "doc": null
   },
   {
+    "id": "5a978eb1-e850-468a-95be-7401ee40489b",
     "date": "2025-10-10",
     "time": "12:26",
     "type": "income",
@@ -4370,6 +4807,7 @@
     "doc": null
   },
   {
+    "id": "4d4d1986-c5d7-4368-a9b5-4250c482a73c",
     "date": "2025-10-10",
     "time": "10:41",
     "type": "income",
@@ -4380,6 +4818,7 @@
     "doc": null
   },
   {
+    "id": "ec497e69-c355-485a-a979-696feb1be32c",
     "date": "2025-10-10",
     "time": "10:02",
     "type": "income",
@@ -4390,6 +4829,7 @@
     "doc": null
   },
   {
+    "id": "3bc4abd0-d4df-4106-a651-91a0b91e049d",
     "date": "2025-10-10",
     "time": "09:53",
     "type": "income",
@@ -4400,6 +4840,7 @@
     "doc": null
   },
   {
+    "id": "09fbca09-0237-49e4-8981-77d0203d70d0",
     "date": "2025-10-10",
     "time": "09:35",
     "type": "income",
@@ -4410,6 +4851,7 @@
     "doc": null
   },
   {
+    "id": "3f04f12a-2ed9-4ff0-b5a2-5f9990f38ab8",
     "date": "2025-10-10",
     "time": "09:08",
     "type": "income",
@@ -4420,6 +4862,7 @@
     "doc": null
   },
   {
+    "id": "40ececfb-2959-452d-95c5-4ae573847ccf",
     "date": "2025-10-10",
     "time": "08:42",
     "type": "income",
@@ -4430,6 +4873,7 @@
     "doc": null
   },
   {
+    "id": "763500bc-a271-4ac7-a34f-99b4555af421",
     "date": "2025-10-10",
     "time": "08:36",
     "type": "income",
@@ -4440,6 +4884,7 @@
     "doc": null
   },
   {
+    "id": "12b63b6f-d04d-4c5d-b559-5900b79a44c7",
     "date": "2025-10-09",
     "time": "21:23",
     "type": "income",
@@ -4450,6 +4895,7 @@
     "doc": null
   },
   {
+    "id": "486fbdaa-a8f8-4cbd-b7a1-0eada45a8ddf",
     "date": "2025-10-09",
     "time": "20:58",
     "type": "income",
@@ -4460,6 +4906,7 @@
     "doc": null
   },
   {
+    "id": "c476e90e-3a8b-467e-b1f6-38ec3d192428",
     "date": "2025-10-09",
     "time": "11:31",
     "type": "income",
@@ -4470,6 +4917,7 @@
     "doc": null
   },
   {
+    "id": "59c8c95b-db9f-4765-96ae-a6511a2370e4",
     "date": "2025-10-09",
     "time": "10:52",
     "type": "income",
@@ -4480,6 +4928,7 @@
     "doc": null
   },
   {
+    "id": "ced9cbfa-aed1-4158-beb0-d8205c158367",
     "date": "2025-10-09",
     "time": "10:41",
     "type": "income",
@@ -4490,6 +4939,7 @@
     "doc": null
   },
   {
+    "id": "2b8045d0-ef75-46e4-9a9a-87a80a0c265c",
     "date": "2025-10-08",
     "time": "14:27",
     "type": "income",
@@ -4500,6 +4950,7 @@
     "doc": null
   },
   {
+    "id": "47106477-b1a5-4980-9d73-f14c64e8bdcd",
     "date": "2025-10-08",
     "time": "11:55",
     "type": "income",
@@ -4510,6 +4961,7 @@
     "doc": null
   },
   {
+    "id": "0526004d-4e2a-4a8b-9fd5-0f201f9e1740",
     "date": "2025-10-08",
     "time": "08:45",
     "type": "income",
@@ -4520,6 +4972,7 @@
     "doc": null
   },
   {
+    "id": "5f9aca08-6861-499c-9da0-c9080bbc38f4",
     "date": "2025-10-08",
     "time": "00:49",
     "type": "income",
@@ -4530,6 +4983,7 @@
     "doc": null
   },
   {
+    "id": "4bc2528e-b154-4b63-8b64-b35ed3a4d1da",
     "date": "2025-10-07",
     "time": "21:11",
     "type": "income",
@@ -4540,6 +4994,7 @@
     "doc": null
   },
   {
+    "id": "f3df17da-3297-4ab8-9e80-12bf88d52257",
     "date": "2025-10-07",
     "time": "20:29",
     "type": "income",
@@ -4550,6 +5005,7 @@
     "doc": null
   },
   {
+    "id": "4477a355-3573-48fc-91b6-5a1636e0b1fc",
     "date": "2025-10-07",
     "time": "19:46",
     "type": "income",
@@ -4560,6 +5016,7 @@
     "doc": null
   },
   {
+    "id": "9f4a8dc1-a882-45ef-886c-97ee42720514",
     "date": "2025-10-07",
     "time": "18:22",
     "type": "income",
@@ -4570,6 +5027,7 @@
     "doc": null
   },
   {
+    "id": "8a55385d-8b1d-40e0-ad4c-5b9a9ffd9ead",
     "date": "2025-10-07",
     "time": "17:39",
     "type": "income",
@@ -4580,6 +5038,7 @@
     "doc": null
   },
   {
+    "id": "868aad9e-d4da-4d29-93f1-024e2e5a750d",
     "date": "2025-10-07",
     "time": "16:40",
     "type": "income",
@@ -4590,6 +5049,7 @@
     "doc": null
   },
   {
+    "id": "a672a713-1dd6-4a33-9593-1089d359b2ae",
     "date": "2025-10-07",
     "time": "16:38",
     "type": "income",
@@ -4600,6 +5060,7 @@
     "doc": null
   },
   {
+    "id": "94180981-2ce1-4706-b9ee-bc325189be9e",
     "date": "2025-10-07",
     "time": "16:22",
     "type": "income",
@@ -4610,6 +5071,7 @@
     "doc": null
   },
   {
+    "id": "d29c4101-c2a4-4b46-9723-b6be6fdead50",
     "date": "2025-10-07",
     "time": "13:29",
     "type": "income",
@@ -4620,6 +5082,7 @@
     "doc": null
   },
   {
+    "id": "81692f6f-bab7-427a-850d-b4659c1922bd",
     "date": "2025-10-07",
     "time": "12:57",
     "type": "income",
@@ -4630,6 +5093,7 @@
     "doc": null
   },
   {
+    "id": "9dbd4950-f646-4657-9cc5-14d29240adc1",
     "date": "2025-10-06",
     "time": "01:03",
     "type": "income",
@@ -4640,6 +5104,7 @@
     "doc": null
   },
   {
+    "id": "b66a04d7-d8bd-4665-9edd-21b6c79416d0",
     "date": "2025-10-06",
     "time": "00:48",
     "type": "income",
@@ -4650,6 +5115,7 @@
     "doc": null
   },
   {
+    "id": "05f2075e-46ea-416b-826e-620a6cd7247c",
     "date": "2025-10-03",
     "time": "15:06",
     "type": "income",
@@ -4660,6 +5126,7 @@
     "doc": null
   },
   {
+    "id": "290db419-ae35-4d07-8757-dfb93501bb68",
     "date": "2025-10-03",
     "time": "12:55",
     "type": "income",
@@ -4670,6 +5137,7 @@
     "doc": null
   },
   {
+    "id": "469d7fd3-592d-428a-96e9-ebcdac2e5a1a",
     "date": "2025-10-03",
     "time": "11:47",
     "type": "income",
@@ -4680,6 +5148,7 @@
     "doc": null
   },
   {
+    "id": "7eca687d-1413-43c3-a5cb-211c1db5f08b",
     "date": "2025-10-03",
     "time": "11:33",
     "type": "income",
@@ -4690,6 +5159,7 @@
     "doc": null
   },
   {
+    "id": "f435d2d2-7254-493f-94af-0237ccd109a3",
     "date": "2025-10-03",
     "time": "09:26",
     "type": "income",
@@ -4700,6 +5170,7 @@
     "doc": null
   },
   {
+    "id": "be551d3c-2fc1-4d45-91d1-ee1d0f34c5c9",
     "date": "2025-09-29",
     "time": "00:49",
     "type": "income",
@@ -4710,6 +5181,7 @@
     "doc": null
   },
   {
+    "id": "41b2fd47-8047-4657-98c9-11407ebc8b3e",
     "date": "2025-09-26",
     "time": "15:24",
     "type": "income",
@@ -4720,6 +5192,7 @@
     "doc": null
   },
   {
+    "id": "42c27c41-9c95-4c87-a1e3-6b48b7d8be94",
     "date": "2025-09-26",
     "time": "14:39",
     "type": "income",
@@ -4730,6 +5203,7 @@
     "doc": null
   },
   {
+    "id": "11ad5e65-cb42-43e8-bfde-d85e3af17b42",
     "date": "2025-09-26",
     "time": "14:39",
     "type": "income",
@@ -4740,6 +5214,7 @@
     "doc": null
   },
   {
+    "id": "3c5cb98f-f8e2-4e96-a541-7f64cc929781",
     "date": "2025-09-26",
     "time": "14:04",
     "type": "income",
@@ -4750,6 +5225,7 @@
     "doc": null
   },
   {
+    "id": "648562c5-30cc-4890-a884-19b05b5b65a0",
     "date": "2025-09-26",
     "time": "12:19",
     "type": "income",
@@ -4760,6 +5236,7 @@
     "doc": null
   },
   {
+    "id": "795a8d52-fcc5-41b1-aa99-6c28676a82d4",
     "date": "2025-09-26",
     "time": "11:46",
     "type": "income",
@@ -4770,6 +5247,7 @@
     "doc": null
   },
   {
+    "id": "cad4493b-3352-47f6-a9cb-043b69f9f6c4",
     "date": "2025-09-26",
     "time": "10:26",
     "type": "income",
@@ -4780,6 +5258,7 @@
     "doc": null
   },
   {
+    "id": "72f4817b-0077-4755-a72a-d52d9872b3fd",
     "date": "2025-09-26",
     "time": "10:18",
     "type": "income",
@@ -4790,6 +5269,7 @@
     "doc": null
   },
   {
+    "id": "343d2b3b-f125-4614-95a0-4455002f1750",
     "date": "2025-09-26",
     "time": "09:51",
     "type": "income",
@@ -4800,6 +5280,7 @@
     "doc": null
   },
   {
+    "id": "4aeaf4ea-5d24-4ce5-aacf-4152405d1f3c",
     "date": "2025-09-26",
     "time": "05:46",
     "type": "income",
@@ -4810,6 +5291,7 @@
     "doc": null
   },
   {
+    "id": "b37acc00-128c-46ca-994a-80ff5571d821",
     "date": "2025-09-22",
     "time": "00:53",
     "type": "income",
@@ -4820,6 +5302,7 @@
     "doc": null
   },
   {
+    "id": "aa453523-3a15-424f-912e-ad960baa1f01",
     "date": "2025-09-19",
     "time": "18:23",
     "type": "income",
@@ -4830,6 +5313,7 @@
     "doc": null
   },
   {
+    "id": "30e1640e-1986-4623-91b8-843b8862681a",
     "date": "2025-09-19",
     "time": "13:41",
     "type": "income",
@@ -4840,6 +5324,7 @@
     "doc": null
   },
   {
+    "id": "41c6b535-4944-4559-a2b5-4f302ced0371",
     "date": "2025-09-19",
     "time": "11:28",
     "type": "income",
@@ -4850,6 +5335,7 @@
     "doc": null
   },
   {
+    "id": "7163a373-86ad-45c4-897d-422e28f79791",
     "date": "2025-09-19",
     "time": "10:54",
     "type": "income",
@@ -4860,6 +5346,7 @@
     "doc": null
   },
   {
+    "id": "daedadff-7c0d-4e0a-875c-671f8cbc6d08",
     "date": "2025-09-19",
     "time": "10:30",
     "type": "income",
@@ -4870,6 +5357,7 @@
     "doc": null
   },
   {
+    "id": "018e3c13-98d7-4348-a5b0-b287ed5ef168",
     "date": "2025-09-19",
     "time": "10:15",
     "type": "income",
@@ -4880,6 +5368,7 @@
     "doc": null
   },
   {
+    "id": "1bb762bf-f88c-43fd-9fc6-7a7c0e4ff535",
     "date": "2025-09-19",
     "time": "10:15",
     "type": "income",
@@ -4890,6 +5379,7 @@
     "doc": null
   },
   {
+    "id": "2ac540c5-1e40-4f39-b0de-adfaa9540f04",
     "date": "2025-09-12",
     "time": "17:21",
     "type": "income",
@@ -4900,6 +5390,7 @@
     "doc": null
   },
   {
+    "id": "a19074ff-058d-4e3a-a9cd-8af5eac426fd",
     "date": "2025-09-12",
     "time": "14:38",
     "type": "income",
@@ -4910,6 +5401,7 @@
     "doc": null
   },
   {
+    "id": "bdec790e-9e97-42be-95f7-e190553cfa2b",
     "date": "2025-09-12",
     "time": "12:22",
     "type": "income",
@@ -4920,6 +5412,7 @@
     "doc": null
   },
   {
+    "id": "715c7f84-b5b4-401a-a144-07514a3def00",
     "date": "2025-09-12",
     "time": "11:48",
     "type": "income",
@@ -4930,6 +5423,7 @@
     "doc": null
   },
   {
+    "id": "d5d48e0b-f7d1-483e-b459-247109cfb58f",
     "date": "2025-09-12",
     "time": "11:12",
     "type": "income",
@@ -4940,6 +5434,7 @@
     "doc": null
   },
   {
+    "id": "ff29483d-00e1-4221-8e17-c460111468d9",
     "date": "2025-09-12",
     "time": "11:03",
     "type": "income",
@@ -4950,6 +5445,7 @@
     "doc": null
   },
   {
+    "id": "e9f708b5-2876-48f5-a7fe-fc912cb44346",
     "date": "2025-09-12",
     "time": "11:00",
     "type": "income",
@@ -4960,6 +5456,7 @@
     "doc": null
   },
   {
+    "id": "5e124c96-d6f0-42b8-b540-52923a893d0c",
     "date": "2025-09-12",
     "time": "10:53",
     "type": "income",
@@ -4970,6 +5467,7 @@
     "doc": null
   },
   {
+    "id": "e3fc9ab2-7310-41f5-b1b5-d801b724520c",
     "date": "2025-09-11",
     "time": "20:31",
     "type": "income",
@@ -4980,6 +5478,7 @@
     "doc": null
   },
   {
+    "id": "ab76b3c9-45ba-4913-8623-7cd291a6fd3f",
     "date": "2025-09-08",
     "time": "10:22",
     "type": "income",
@@ -4990,6 +5489,7 @@
     "doc": null
   },
   {
+    "id": "e3244617-83e1-4116-9847-e38ac80fad1d",
     "date": "2025-09-08",
     "time": "01:04",
     "type": "income",
@@ -5000,6 +5500,7 @@
     "doc": null
   },
   {
+    "id": "472c707a-f445-4d41-8486-539737da063a",
     "date": "2025-09-08",
     "time": "01:03",
     "type": "income",
@@ -5010,6 +5511,7 @@
     "doc": null
   },
   {
+    "id": "50fcb4f9-b79a-446d-831c-e883baef3b4c",
     "date": "2025-09-08",
     "time": "01:02",
     "type": "income",
@@ -5020,6 +5522,7 @@
     "doc": null
   },
   {
+    "id": "2daedd7f-caa8-498c-8cee-89f1f50826b7",
     "date": "2025-09-08",
     "time": "01:02",
     "type": "income",
@@ -5030,6 +5533,7 @@
     "doc": null
   },
   {
+    "id": "1fc08d37-94b2-4d53-8ef9-9815c3f26669",
     "date": "2025-09-08",
     "time": "01:01",
     "type": "income",
@@ -5040,6 +5544,7 @@
     "doc": null
   },
   {
+    "id": "6e90a695-c78d-4286-9785-3cdc47de4edd",
     "date": "2025-09-08",
     "time": "01:01",
     "type": "income",
@@ -5050,6 +5555,7 @@
     "doc": null
   },
   {
+    "id": "85f122e9-d420-4331-ae3d-2f81dc4b1128",
     "date": "2025-09-08",
     "time": "00:48",
     "type": "income",
@@ -5060,6 +5566,7 @@
     "doc": null
   },
   {
+    "id": "a2b85a8b-16ee-4749-b9aa-261461109647",
     "date": "2025-09-07",
     "time": "16:22",
     "type": "income",
@@ -5070,6 +5577,7 @@
     "doc": null
   },
   {
+    "id": "b74d0c11-8e37-4142-a997-bfab7872b168",
     "date": "2025-09-05",
     "time": "22:56",
     "type": "income",
@@ -5080,6 +5588,7 @@
     "doc": null
   },
   {
+    "id": "5a504de7-b82a-4081-83b2-18ae253909f7",
     "date": "2025-09-05",
     "time": "22:38",
     "type": "income",
@@ -5090,6 +5599,7 @@
     "doc": null
   },
   {
+    "id": "80ea4089-217d-487a-bb0f-78779136af5e",
     "date": "2025-09-05",
     "time": "19:27",
     "type": "income",
@@ -5100,6 +5610,7 @@
     "doc": null
   },
   {
+    "id": "2b2f023e-32bc-4fa2-8e4a-ef64ea5a53d8",
     "date": "2025-09-05",
     "time": "18:52",
     "type": "income",
@@ -5110,6 +5621,7 @@
     "doc": null
   },
   {
+    "id": "c2dd1ea9-c878-4cdb-b72b-140a881b84e3",
     "date": "2025-09-05",
     "time": "13:06",
     "type": "income",
@@ -5120,6 +5632,7 @@
     "doc": null
   },
   {
+    "id": "4daecb1b-228e-4256-b7e8-9af2b572b99c",
     "date": "2025-09-05",
     "time": "12:28",
     "type": "income",
@@ -5130,6 +5643,7 @@
     "doc": null
   },
   {
+    "id": "26026bbd-f584-435a-b17f-194f62bd4fa5",
     "date": "2025-09-05",
     "time": "12:15",
     "type": "income",
@@ -5140,6 +5654,7 @@
     "doc": null
   },
   {
+    "id": "0500111e-58aa-4c69-a044-bbe9706f88d6",
     "date": "2025-09-05",
     "time": "10:11",
     "type": "income",
@@ -5150,6 +5665,7 @@
     "doc": null
   },
   {
+    "id": "92a22381-71cc-4ead-815e-3d32f4715c53",
     "date": "2025-09-05",
     "time": "09:36",
     "type": "income",
@@ -5160,6 +5676,7 @@
     "doc": null
   },
   {
+    "id": "9691c829-dcf6-4493-9aaf-8b4528d88d21",
     "date": "2025-09-05",
     "time": "08:43",
     "type": "income",
@@ -5170,6 +5687,7 @@
     "doc": null
   },
   {
+    "id": "fa0e2c98-93bc-4470-b803-780d9a2fd56f",
     "date": "2025-09-04",
     "time": "21:11",
     "type": "income",
@@ -5180,6 +5698,7 @@
     "doc": null
   },
   {
+    "id": "add3750a-da45-4a0e-af99-f3f4d9762dd3",
     "date": "2025-09-01",
     "time": "00:54",
     "type": "income",
@@ -5190,6 +5709,7 @@
     "doc": null
   },
   {
+    "id": "e2220e9f-9d59-418c-b025-394f518714ac",
     "date": "2025-08-29",
     "time": "22:41",
     "type": "income",
@@ -5200,6 +5720,7 @@
     "doc": null
   },
   {
+    "id": "2595e4ea-d903-4f07-848c-aacc3cc40f62",
     "date": "2025-08-29",
     "time": "12:08",
     "type": "income",
@@ -5210,6 +5731,7 @@
     "doc": null
   },
   {
+    "id": "c64f543b-f7a3-458b-ace6-58a041fa26ba",
     "date": "2025-08-29",
     "time": "11:04",
     "type": "income",
@@ -5220,6 +5742,7 @@
     "doc": null
   },
   {
+    "id": "372fba09-5722-4cd7-961b-a94e47464a1f",
     "date": "2025-08-29",
     "time": "10:46",
     "type": "income",
@@ -5230,6 +5753,7 @@
     "doc": null
   },
   {
+    "id": "02dbcae6-b269-46d0-8576-910f07193653",
     "date": "2025-08-29",
     "time": "10:04",
     "type": "income",
@@ -5240,6 +5764,7 @@
     "doc": null
   },
   {
+    "id": "c53ae57c-6279-4164-8b8b-7561091b0657",
     "date": "2025-08-29",
     "time": "10:01",
     "type": "income",
@@ -5250,6 +5775,7 @@
     "doc": null
   },
   {
+    "id": "f0134423-213e-4bf6-a80d-b063e27c264b",
     "date": "2025-08-29",
     "time": "09:54",
     "type": "income",
@@ -5260,6 +5786,7 @@
     "doc": null
   },
   {
+    "id": "12ea9c02-3dce-4c93-9a3b-b494d3555fe9",
     "date": "2025-08-22",
     "time": "22:36",
     "type": "income",
@@ -5270,6 +5797,7 @@
     "doc": null
   },
   {
+    "id": "3a5a223d-6ea1-44e4-970c-f63fe814f264",
     "date": "2025-08-22",
     "time": "16:55",
     "type": "income",
@@ -5280,6 +5808,7 @@
     "doc": null
   },
   {
+    "id": "98691c49-54ef-45e1-a446-879470a389b3",
     "date": "2025-08-22",
     "time": "14:16",
     "type": "income",
@@ -5290,6 +5819,7 @@
     "doc": null
   },
   {
+    "id": "1e4fc865-f57d-4138-8b3d-c08b0fb395ec",
     "date": "2025-08-22",
     "time": "14:10",
     "type": "income",
@@ -5300,6 +5830,7 @@
     "doc": null
   },
   {
+    "id": "578870d7-83c4-4988-8f81-bd96b9723bcf",
     "date": "2025-08-22",
     "time": "11:54",
     "type": "income",
@@ -5310,6 +5841,7 @@
     "doc": null
   },
   {
+    "id": "3a37aa03-b9a8-4c35-b267-935ecd53f177",
     "date": "2025-08-22",
     "time": "11:22",
     "type": "income",
@@ -5320,6 +5852,7 @@
     "doc": null
   },
   {
+    "id": "eaa5d19d-bb15-4a63-9d23-95bb2032ae22",
     "date": "2025-08-22",
     "time": "11:06",
     "type": "income",
@@ -5330,6 +5863,7 @@
     "doc": null
   },
   {
+    "id": "38073d09-5524-4fd6-a89c-f8b700ba033a",
     "date": "2025-08-22",
     "time": "10:59",
     "type": "income",
@@ -5340,6 +5874,7 @@
     "doc": null
   },
   {
+    "id": "3e3c8f84-3e07-453a-92f6-f902762627fa",
     "date": "2025-08-22",
     "time": "10:26",
     "type": "income",
@@ -5350,6 +5885,7 @@
     "doc": null
   },
   {
+    "id": "713eebdd-b401-4b6f-9224-bc86015bbd5a",
     "date": "2025-08-22",
     "time": "10:23",
     "type": "income",
@@ -5360,6 +5896,7 @@
     "doc": null
   },
   {
+    "id": "1b27e73d-2511-4bdb-be08-cc0f337e40fb",
     "date": "2025-08-15",
     "time": "18:24",
     "type": "income",
@@ -5370,6 +5907,7 @@
     "doc": null
   },
   {
+    "id": "f119b8f1-49b0-4b1d-b4ea-9f01bbec3bff",
     "date": "2025-08-15",
     "time": "13:54",
     "type": "income",
@@ -5380,6 +5918,7 @@
     "doc": null
   },
   {
+    "id": "e739b09f-3a72-4aa2-9805-39da394903db",
     "date": "2025-08-15",
     "time": "13:25",
     "type": "income",
@@ -5390,6 +5929,7 @@
     "doc": null
   },
   {
+    "id": "e7d8be50-ebb4-4085-a120-40d83c21a9c4",
     "date": "2025-08-15",
     "time": "12:52",
     "type": "income",
@@ -5400,6 +5940,7 @@
     "doc": null
   },
   {
+    "id": "39872fc2-be1d-4186-bbca-f8bd32b73502",
     "date": "2025-08-15",
     "time": "11:39",
     "type": "income",
@@ -5410,6 +5951,7 @@
     "doc": null
   },
   {
+    "id": "c0dc6a66-a0f3-40ad-b9e4-3f96b6e3e5be",
     "date": "2025-08-15",
     "time": "09:55",
     "type": "income",
@@ -5420,6 +5962,7 @@
     "doc": null
   },
   {
+    "id": "664ca587-3a12-4c0b-bb9b-4f32bb786f84",
     "date": "2025-08-15",
     "time": "09:52",
     "type": "income",
@@ -5430,6 +5973,7 @@
     "doc": null
   },
   {
+    "id": "27b3ce5e-200c-410f-b74b-f373ba83846b",
     "date": "2025-08-08",
     "time": "15:15",
     "type": "income",
@@ -5440,6 +5984,7 @@
     "doc": null
   },
   {
+    "id": "306ef81d-1f1d-4e35-bfb6-42eba13b5426",
     "date": "2025-08-08",
     "time": "09:03",
     "type": "income",
@@ -5450,6 +5995,7 @@
     "doc": null
   },
   {
+    "id": "d3a29fdf-2d25-47ad-aa06-96582ba97170",
     "date": "2025-08-08",
     "time": "08:35",
     "type": "income",
@@ -5460,6 +6006,7 @@
     "doc": null
   },
   {
+    "id": "8b8d8d52-bce7-4c38-bba3-b317e734078c",
     "date": "2025-08-01",
     "time": "18:19",
     "type": "income",
@@ -5470,6 +6017,7 @@
     "doc": null
   },
   {
+    "id": "69c518d8-647b-4526-bab0-f3b6b265c515",
     "date": "2025-08-01",
     "time": "12:42",
     "type": "income",
@@ -5480,6 +6028,7 @@
     "doc": null
   },
   {
+    "id": "b01d200e-0aee-4d26-bb9e-09a73010284a",
     "date": "2025-08-01",
     "time": "11:06",
     "type": "income",
@@ -5490,6 +6039,7 @@
     "doc": null
   },
   {
+    "id": "0a008138-52a5-4fbc-b639-15484055c3c6",
     "date": "2025-07-31",
     "time": "16:42",
     "type": "income",
@@ -5500,6 +6050,7 @@
     "doc": null
   },
   {
+    "id": "38ec5c30-2abb-4191-9535-f7dff8685315",
     "date": "2025-07-28",
     "time": "01:00",
     "type": "income",
@@ -5510,6 +6061,7 @@
     "doc": null
   },
   {
+    "id": "5be76032-3c07-474e-9622-73407b986df4",
     "date": "2025-07-28",
     "time": "01:00",
     "type": "income",
@@ -5520,6 +6072,7 @@
     "doc": null
   },
   {
+    "id": "424c9bf6-fc36-41f5-8f17-64636feacf6b",
     "date": "2025-07-28",
     "time": "00:59",
     "type": "income",
@@ -5530,6 +6083,7 @@
     "doc": null
   },
   {
+    "id": "e15ad93e-d594-490a-ab21-984a892d891d",
     "date": "2025-07-25",
     "time": "11:43",
     "type": "income",
@@ -5540,6 +6094,7 @@
     "doc": null
   },
   {
+    "id": "0e2732c2-e56f-4d16-bd5a-930e843b9e1b",
     "date": "2025-07-25",
     "time": "10:51",
     "type": "income",
@@ -5550,6 +6105,7 @@
     "doc": null
   },
   {
+    "id": "1cc79620-2aa8-46b9-bc20-179b301a557c",
     "date": "2025-07-25",
     "time": "10:31",
     "type": "income",
@@ -5560,6 +6116,7 @@
     "doc": null
   },
   {
+    "id": "376c3dae-d684-467d-981a-b8301ccadb24",
     "date": "2025-07-18",
     "time": "15:10",
     "type": "income",
@@ -5570,6 +6127,7 @@
     "doc": null
   },
   {
+    "id": "eca492a7-6d19-4d32-8fb1-8490b6d590de",
     "date": "2025-07-18",
     "time": "11:50",
     "type": "income",
@@ -5580,6 +6138,7 @@
     "doc": null
   },
   {
+    "id": "d0f05f3f-207c-492e-9818-cb934f460ffd",
     "date": "2025-07-18",
     "time": "08:36",
     "type": "income",
@@ -5590,6 +6149,7 @@
     "doc": null
   },
   {
+    "id": "86249250-8768-4712-8d97-b06ce87afa3c",
     "date": "2025-07-11",
     "time": "22:14",
     "type": "income",
@@ -5600,6 +6160,7 @@
     "doc": null
   },
   {
+    "id": "cb3f1222-fd4c-435c-a708-b303ae9af905",
     "date": "2025-07-11",
     "time": "18:30",
     "type": "income",
@@ -5610,6 +6171,7 @@
     "doc": null
   },
   {
+    "id": "3e9b0102-ef59-4343-b1ca-c1351e312874",
     "date": "2025-07-11",
     "time": "16:06",
     "type": "income",
@@ -5620,6 +6182,7 @@
     "doc": null
   },
   {
+    "id": "ebcd3185-5294-4976-aa54-cf1d36d463e1",
     "date": "2025-07-11",
     "time": "14:01",
     "type": "income",
@@ -5630,6 +6193,7 @@
     "doc": null
   },
   {
+    "id": "518d0648-ed6a-41e7-b904-3e402c5f420a",
     "date": "2025-07-11",
     "time": "12:28",
     "type": "income",
@@ -5640,6 +6204,7 @@
     "doc": null
   },
   {
+    "id": "e66b2431-9a9c-41d6-bb5f-d14f6e1d3449",
     "date": "2025-07-07",
     "time": "00:56",
     "type": "income",
@@ -5650,6 +6215,7 @@
     "doc": null
   },
   {
+    "id": "b88d96e2-629e-4fb7-a29e-967c512c015c",
     "date": "2025-07-07",
     "time": "00:50",
     "type": "income",
@@ -5660,6 +6226,7 @@
     "doc": null
   },
   {
+    "id": "733a1f3d-fc08-4c17-819a-cd00cfaaba37",
     "date": "2025-07-04",
     "time": "12:40",
     "type": "income",
@@ -5670,6 +6237,7 @@
     "doc": null
   },
   {
+    "id": "f1a70021-d469-4c16-9bfd-2f591e43a5b6",
     "date": "2025-07-04",
     "time": "11:11",
     "type": "income",
@@ -5680,6 +6248,7 @@
     "doc": null
   },
   {
+    "id": "3d94c465-38ee-4fa8-a1cc-12afd6cae336",
     "date": "2025-06-27",
     "time": "23:21",
     "type": "income",
@@ -5690,6 +6259,7 @@
     "doc": null
   },
   {
+    "id": "7e04df60-f05e-492e-a636-c85e33cb23ad",
     "date": "2025-06-27",
     "time": "15:09",
     "type": "income",
@@ -5700,6 +6270,7 @@
     "doc": null
   },
   {
+    "id": "5f19fe12-9643-4220-a753-c2270f511916",
     "date": "2025-06-27",
     "time": "14:19",
     "type": "income",
@@ -5710,6 +6281,7 @@
     "doc": null
   },
   {
+    "id": "c7a00c7b-c7c0-45cb-b025-001932ec5211",
     "date": "2025-06-27",
     "time": "14:01",
     "type": "income",
@@ -5720,6 +6292,7 @@
     "doc": null
   },
   {
+    "id": "1532cadb-1530-4e79-b197-9c3872be47de",
     "date": "2025-06-27",
     "time": "13:52",
     "type": "income",
@@ -5730,6 +6303,7 @@
     "doc": null
   },
   {
+    "id": "8e659155-9888-4fba-9721-0790fc96b819",
     "date": "2025-06-27",
     "time": "13:47",
     "type": "income",
@@ -5740,6 +6314,7 @@
     "doc": null
   },
   {
+    "id": "26cd85e2-a235-4593-bdde-3f7777ed37f4",
     "date": "2025-06-27",
     "time": "13:47",
     "type": "income",
@@ -5750,6 +6325,7 @@
     "doc": null
   },
   {
+    "id": "509ec438-5451-4cfb-a256-3929c96398d0",
     "date": "2025-06-23",
     "time": "00:52",
     "type": "income",
@@ -5760,6 +6336,7 @@
     "doc": null
   },
   {
+    "id": "6dcfbf29-0910-4b21-80b8-ffd54e9afc96",
     "date": "2025-06-20",
     "time": "18:01",
     "type": "income",
@@ -5770,6 +6347,7 @@
     "doc": null
   },
   {
+    "id": "37e8dd3e-924a-47b2-9296-0bf3b7e944ef",
     "date": "2025-06-20",
     "time": "14:57",
     "type": "income",
@@ -5780,6 +6358,7 @@
     "doc": null
   },
   {
+    "id": "a6abcf3f-9112-46ed-8f8b-2854f0f08f28",
     "date": "2025-06-20",
     "time": "13:33",
     "type": "income",
@@ -5790,6 +6369,7 @@
     "doc": null
   },
   {
+    "id": "08bffe86-5850-4f6c-b4ed-8f7f45d6ca33",
     "date": "2025-06-20",
     "time": "11:08",
     "type": "income",
@@ -5800,6 +6380,7 @@
     "doc": null
   },
   {
+    "id": "e4080368-1abc-4019-845b-2f907ac0db70",
     "date": "2025-06-20",
     "time": "10:48",
     "type": "income",
@@ -5810,6 +6391,7 @@
     "doc": null
   },
   {
+    "id": "1a8026cf-cf55-4060-bbba-7677689124ce",
     "date": "2025-06-16",
     "time": "00:55",
     "type": "income",
@@ -5820,6 +6402,7 @@
     "doc": null
   },
   {
+    "id": "424b9d4e-1fbd-480f-b891-db864e610bb7",
     "date": "2025-06-13",
     "time": "21:35",
     "type": "income",
@@ -5830,6 +6413,7 @@
     "doc": null
   },
   {
+    "id": "c1f99095-6277-40bb-985f-4334706a7a2f",
     "date": "2025-06-13",
     "time": "09:39",
     "type": "income",
@@ -5840,6 +6424,7 @@
     "doc": null
   },
   {
+    "id": "3e434f69-3e0f-48e4-ad3c-3afb507cfe54",
     "date": "2025-06-09",
     "time": "00:55",
     "type": "income",
@@ -5850,6 +6435,7 @@
     "doc": null
   },
   {
+    "id": "4f9cbf26-9aca-4cf6-b501-47b3d7821b75",
     "date": "2025-06-06",
     "time": "11:06",
     "type": "income",
@@ -5860,6 +6446,7 @@
     "doc": null
   },
   {
+    "id": "9a9b0043-b257-40ac-a32e-946f645efb76",
     "date": "2025-05-30",
     "time": "21:32",
     "type": "income",
@@ -5870,6 +6457,7 @@
     "doc": null
   },
   {
+    "id": "d7ffb3d1-2906-4c94-95d0-9ae2f3ec77aa",
     "date": "2025-05-30",
     "time": "19:07",
     "type": "income",
@@ -5880,6 +6468,7 @@
     "doc": null
   },
   {
+    "id": "9b4c8474-deb4-447f-81be-d53da2188bcb",
     "date": "2025-05-30",
     "time": "18:25",
     "type": "income",
@@ -5890,6 +6479,7 @@
     "doc": null
   },
   {
+    "id": "11a5d989-1467-4c0a-90ef-76655795dd4c",
     "date": "2025-05-30",
     "time": "11:28",
     "type": "income",
@@ -5900,6 +6490,7 @@
     "doc": null
   },
   {
+    "id": "f46a4bb8-d7bb-44d6-b4ab-30cd476968f7",
     "date": "2025-05-30",
     "time": "11:06",
     "type": "income",
@@ -5910,6 +6501,7 @@
     "doc": null
   },
   {
+    "id": "8bf9009f-6a17-4645-800b-d136dfa24246",
     "date": "2025-05-30",
     "time": "10:44",
     "type": "income",
@@ -5920,6 +6512,7 @@
     "doc": null
   },
   {
+    "id": "24eacd9c-f466-47f7-9a4f-c88158aa6e81",
     "date": "2025-05-30",
     "time": "10:39",
     "type": "income",
@@ -5930,6 +6523,7 @@
     "doc": null
   },
   {
+    "id": "4bcbf8f3-689d-48a7-bac9-acee9af24df6",
     "date": "2025-05-26",
     "time": "19:23",
     "type": "income",
@@ -5940,6 +6534,7 @@
     "doc": null
   },
   {
+    "id": "bad2db3d-571d-430d-b080-25025ffb6f42",
     "date": "2025-05-26",
     "time": "00:57",
     "type": "income",
@@ -5950,6 +6545,7 @@
     "doc": null
   },
   {
+    "id": "0e63663b-894c-4ad8-b1e6-d5aa8b85d559",
     "date": "2025-05-26",
     "time": "00:57",
     "type": "income",
@@ -5960,6 +6556,7 @@
     "doc": null
   },
   {
+    "id": "7108b988-3959-4745-a78f-6dd28ca24a0f",
     "date": "2025-05-23",
     "time": "15:09",
     "type": "income",
@@ -5970,6 +6567,7 @@
     "doc": null
   },
   {
+    "id": "2013700f-382c-4035-aa1b-b5f4123b96bf",
     "date": "2025-05-23",
     "time": "13:42",
     "type": "income",
@@ -5980,6 +6578,7 @@
     "doc": null
   },
   {
+    "id": "018b7408-0fe5-4792-a1c8-4f04d767bd1d",
     "date": "2025-05-23",
     "time": "09:39",
     "type": "income",
@@ -5990,6 +6589,7 @@
     "doc": null
   },
   {
+    "id": "a44aba7c-0bf8-4787-ae49-ada8c4640c94",
     "date": "2025-05-23",
     "time": "09:26",
     "type": "income",
@@ -6000,6 +6600,7 @@
     "doc": null
   },
   {
+    "id": "f972f0c6-ab00-4eef-bf42-2a35c705ab42",
     "date": "2025-05-19",
     "time": "00:59",
     "type": "income",
@@ -6010,6 +6611,7 @@
     "doc": null
   },
   {
+    "id": "aa2ca36e-31f2-4663-9ec9-4c3522acb7f5",
     "date": "2025-05-16",
     "time": "23:10",
     "type": "income",
@@ -6020,6 +6622,7 @@
     "doc": null
   },
   {
+    "id": "4633e84b-96c2-4a1f-bb68-3410597fc31f",
     "date": "2025-05-16",
     "time": "14:22",
     "type": "income",
@@ -6030,6 +6633,7 @@
     "doc": null
   },
   {
+    "id": "8016ad0d-5901-4295-8f8e-8721f32dcdb0",
     "date": "2025-05-16",
     "time": "13:58",
     "type": "income",
@@ -6040,6 +6644,7 @@
     "doc": null
   },
   {
+    "id": "45526a7a-fbc2-49ac-94f2-ceea9a4b7c91",
     "date": "2025-05-16",
     "time": "13:33",
     "type": "income",
@@ -6050,6 +6655,7 @@
     "doc": null
   },
   {
+    "id": "bb868f66-fd02-441d-a708-89e25260def0",
     "date": "2025-05-16",
     "time": "10:16",
     "type": "income",
@@ -6060,6 +6666,7 @@
     "doc": null
   },
   {
+    "id": "2ed0a974-efbc-43ad-bddd-fb41e4a799ea",
     "date": "2025-05-16",
     "time": "09:33",
     "type": "income",
@@ -6070,6 +6677,7 @@
     "doc": null
   },
   {
+    "id": "4704bc6f-7e49-4831-b96d-6c908bbede88",
     "date": "2025-05-12",
     "time": "16:33",
     "type": "expense",
@@ -6080,6 +6688,7 @@
     "doc": null
   },
   {
+    "id": "a951f9e9-4c85-447e-8df7-f98a24d732d3",
     "date": "2025-05-10",
     "time": "01:00",
     "type": "income",
@@ -6090,6 +6699,7 @@
     "doc": null
   },
   {
+    "id": "b453284c-260a-4d14-ada0-31cfb95d2612",
     "date": "2025-05-10",
     "time": "00:57",
     "type": "income",
@@ -6100,6 +6710,7 @@
     "doc": null
   },
   {
+    "id": "ec0414f9-ad91-4b07-b06b-19355e4f3218",
     "date": "2025-05-10",
     "time": "00:57",
     "type": "income",
@@ -6110,6 +6721,7 @@
     "doc": null
   },
   {
+    "id": "e942ffdb-45b2-43a5-bed5-0def4b5a21f5",
     "date": "2025-05-09",
     "time": "11:38",
     "type": "income",
@@ -6120,6 +6732,7 @@
     "doc": null
   },
   {
+    "id": "883c8ebd-e90f-4289-b995-7809af67e9dd",
     "date": "2025-05-05",
     "time": "22:44",
     "type": "income",
@@ -6130,6 +6743,7 @@
     "doc": null
   },
   {
+    "id": "4477d572-4f9c-49f9-a636-ae45a729f35f",
     "date": "2025-05-02",
     "time": "22:33",
     "type": "income",
@@ -6140,6 +6754,7 @@
     "doc": null
   },
   {
+    "id": "0197e45e-648e-4129-8436-8136b0e6805d",
     "date": "2025-05-02",
     "time": "20:24",
     "type": "income",
@@ -6150,6 +6765,7 @@
     "doc": null
   },
   {
+    "id": "0a22b8d0-bbc2-4f87-b115-cecdb1495a89",
     "date": "2025-05-02",
     "time": "12:41",
     "type": "income",
@@ -6160,6 +6776,7 @@
     "doc": null
   },
   {
+    "id": "54d80c61-34e7-41a4-9ee4-ad13ad0fc87a",
     "date": "2025-05-02",
     "time": "09:43",
     "type": "income",
@@ -6170,6 +6787,7 @@
     "doc": null
   },
   {
+    "id": "978cdb62-bf02-4d68-820e-9567a67f852f",
     "date": "2025-05-02",
     "time": "09:19",
     "type": "income",
@@ -6180,6 +6798,7 @@
     "doc": null
   },
   {
+    "id": "1aa8cd90-9ba3-41c8-958c-938dc5fc1ac5",
     "date": "2025-05-02",
     "time": "09:14",
     "type": "income",
@@ -6190,6 +6809,7 @@
     "doc": null
   },
   {
+    "id": "4c7dd5f6-65aa-4004-b9a2-55ea20ee3c9b",
     "date": "2025-04-29",
     "time": "17:36",
     "type": "income",
@@ -6200,6 +6820,7 @@
     "doc": null
   },
   {
+    "id": "ccccfa73-28b0-4597-a5bd-5c6af5c2fce2",
     "date": "2025-04-28",
     "time": "00:49",
     "type": "income",
@@ -6210,6 +6831,7 @@
     "doc": null
   },
   {
+    "id": "f1ad1bd8-64b8-448f-a5f1-1cf0d66aacf2",
     "date": "2025-04-25",
     "time": "22:12",
     "type": "income",
@@ -6220,6 +6842,7 @@
     "doc": null
   },
   {
+    "id": "45f7dedf-34e1-4727-b9a6-0da28a55e410",
     "date": "2025-04-25",
     "time": "14:01",
     "type": "income",
@@ -6230,6 +6853,7 @@
     "doc": null
   },
   {
+    "id": "b3fec151-e743-464a-a311-e24d5e60a3c9",
     "date": "2025-04-25",
     "time": "12:04",
     "type": "income",
@@ -6240,6 +6864,7 @@
     "doc": null
   },
   {
+    "id": "e3c1a734-c1e5-4538-afa9-0db2aeef5491",
     "date": "2025-04-24",
     "time": "14:24",
     "type": "income",
@@ -6250,6 +6875,7 @@
     "doc": null
   },
   {
+    "id": "a9a64056-48cd-494a-adfe-af17c778a1bb",
     "date": "2025-04-22",
     "time": "16:51",
     "type": "income",
@@ -6260,6 +6886,7 @@
     "doc": null
   },
   {
+    "id": "a906568f-3678-423b-932e-ce9d949d9c9f",
     "date": "2025-04-21",
     "time": "20:59",
     "type": "income",
@@ -6270,6 +6897,7 @@
     "doc": null
   },
   {
+    "id": "a51cec56-264f-4be2-92e9-6d449aaa401a",
     "date": "2025-04-21",
     "time": "14:08",
     "type": "income",
@@ -6280,6 +6908,7 @@
     "doc": null
   },
   {
+    "id": "aa4e49a6-eac0-4814-b857-d5910ee3e023",
     "date": "2025-04-21",
     "time": "12:35",
     "type": "income",
@@ -6290,6 +6919,7 @@
     "doc": null
   },
   {
+    "id": "5407def3-8f35-4766-9622-bd5a96b3761e",
     "date": "2025-04-21",
     "time": "11:57",
     "type": "income",
@@ -6300,6 +6930,7 @@
     "doc": null
   },
   {
+    "id": "b885e44d-4b56-4e11-ae14-6b4918bcf5a9",
     "date": "2025-04-21",
     "time": "11:30",
     "type": "income",
@@ -6310,6 +6941,7 @@
     "doc": null
   },
   {
+    "id": "fb5856fb-fda0-449c-ba65-a38404d661a5",
     "date": "2025-04-21",
     "time": "10:49",
     "type": "income",
@@ -6320,6 +6952,7 @@
     "doc": null
   },
   {
+    "id": "b13458f6-fc23-4ae6-b122-36788cc64fdf",
     "date": "2025-04-21",
     "time": "10:20",
     "type": "income",
@@ -6330,6 +6963,7 @@
     "doc": null
   },
   {
+    "id": "bc05f7a4-e31e-4074-9487-a7b2c89cb3bd",
     "date": "2025-04-21",
     "time": "10:06",
     "type": "income",
@@ -6340,6 +6974,7 @@
     "doc": null
   },
   {
+    "id": "a47210b9-c941-40b8-92b2-9a5d5e9dbc61",
     "date": "2025-04-21",
     "time": "09:22",
     "type": "income",
@@ -6350,6 +6985,7 @@
     "doc": null
   },
   {
+    "id": "8d60797d-1c79-4d73-b408-5fd9638f96b8",
     "date": "2025-04-21",
     "time": "08:24",
     "type": "income",
@@ -6360,6 +6996,7 @@
     "doc": null
   },
   {
+    "id": "08a924d5-5f56-472e-bd74-5e44b7ea0ce7",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
@@ -6370,6 +7007,7 @@
     "doc": null
   },
   {
+    "id": "13192261-de22-411b-b29d-932f86464875",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
@@ -6380,6 +7018,7 @@
     "doc": null
   },
   {
+    "id": "1a59e4b5-71ba-4697-96f2-a4970334a88a",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
@@ -6390,6 +7029,7 @@
     "doc": null
   },
   {
+    "id": "22d5c651-3c72-4531-8815-92c35a45291e",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
@@ -6400,6 +7040,7 @@
     "doc": null
   },
   {
+    "id": "751e3177-1e32-49fc-9f8d-d8b94d1c5712",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
@@ -6410,6 +7051,7 @@
     "doc": null
   },
   {
+    "id": "85c851d0-c4fb-4cf5-b8aa-b13df86bcaa8",
     "date": "2025-04-21",
     "time": "00:58",
     "type": "income",
@@ -6420,6 +7062,7 @@
     "doc": null
   },
   {
+    "id": "90b7dfe5-d5cd-408a-955c-4d19b6cdeffc",
     "date": "2025-04-21",
     "time": "00:58",
     "type": "income",
@@ -6430,6 +7073,7 @@
     "doc": null
   },
   {
+    "id": "adfd5a45-a7f4-470f-b56c-89954b4ab476",
     "date": "2025-04-21",
     "time": "00:58",
     "type": "income",
@@ -6440,6 +7084,7 @@
     "doc": null
   },
   {
+    "id": "edf419aa-6aeb-4fc4-9385-b2594b0f5bc9",
     "date": "2025-04-21",
     "time": "00:58",
     "type": "income",
@@ -6450,6 +7095,7 @@
     "doc": null
   },
   {
+    "id": "5e4bcb7a-0f27-42ad-8b88-652dac59ea43",
     "date": "2025-04-19",
     "time": "15:10",
     "type": "expense",
@@ -6460,6 +7106,7 @@
     "doc": null
   },
   {
+    "id": "3bcb548d-5ec8-4ca1-a617-14629af4bc16",
     "date": "2025-04-18",
     "time": "23:08",
     "type": "income",
@@ -6470,6 +7117,7 @@
     "doc": null
   },
   {
+    "id": "54c101ac-7924-47e0-8499-4648d31ad711",
     "date": "2025-04-18",
     "time": "20:16",
     "type": "income",
@@ -6480,6 +7128,7 @@
     "doc": null
   },
   {
+    "id": "c65b573c-2c05-49ed-8a5f-201a42ff8043",
     "date": "2025-04-18",
     "time": "11:10",
     "type": "income",
@@ -6490,6 +7139,7 @@
     "doc": null
   },
   {
+    "id": "d63bec2b-7267-4507-96ca-c7f8952bcb5d",
     "date": "2025-04-18",
     "time": "11:03",
     "type": "income",
@@ -6500,6 +7150,7 @@
     "doc": null
   },
   {
+    "id": "dfe3edbc-9aa4-470e-97d0-25756027bf7f",
     "date": "2025-04-18",
     "time": "10:31",
     "type": "income",
@@ -6510,6 +7161,7 @@
     "doc": null
   },
   {
+    "id": "8d65bdf6-b59b-467c-a7f2-5b85b1e21a06",
     "date": "2025-04-18",
     "time": "10:30",
     "type": "income",
@@ -6520,6 +7172,7 @@
     "doc": null
   },
   {
+    "id": "e0e92566-ffbb-4dca-a58f-7ff2b74c5223",
     "date": "2025-04-18",
     "time": "10:28",
     "type": "income",
@@ -6530,6 +7183,7 @@
     "doc": null
   },
   {
+    "id": "e811a1f1-3f2c-4cda-98f8-dca75f31d8d3",
     "date": "2025-04-18",
     "time": "10:11",
     "type": "income",
@@ -6540,6 +7194,7 @@
     "doc": null
   },
   {
+    "id": "a8955e8d-970b-4616-8c8e-78cbde35a127",
     "date": "2025-04-18",
     "time": "10:02",
     "type": "income",
@@ -6550,6 +7205,7 @@
     "doc": null
   },
   {
+    "id": "48e1bf23-00e5-4fb3-b23b-9af52b9aa588",
     "date": "2025-04-18",
     "time": "01:07",
     "type": "income",
@@ -6560,6 +7216,7 @@
     "doc": null
   },
   {
+    "id": "3dc8d4b8-c7fe-460c-951c-81d7e8eee32e",
     "date": "2025-04-15",
     "time": "11:36",
     "type": "income",
@@ -6570,6 +7227,7 @@
     "doc": null
   },
   {
+    "id": "3a01f5d3-1ac3-4ff6-b924-af813be60abc",
     "date": "2025-04-15",
     "time": "01:07",
     "type": "income",
@@ -6580,6 +7238,7 @@
     "doc": null
   },
   {
+    "id": "6f3eceb4-8c5e-4465-a9f3-809396edf7a9",
     "date": "2025-04-14",
     "time": "00:49",
     "type": "income",
@@ -6590,6 +7249,7 @@
     "doc": null
   },
   {
+    "id": "c984c263-1036-403a-83ba-0db813cdc0ef",
     "date": "2025-04-11",
     "time": "22:24",
     "type": "income",
@@ -6600,6 +7260,7 @@
     "doc": null
   },
   {
+    "id": "79986bb2-e7d1-40ba-afda-37ad6780d006",
     "date": "2025-04-11",
     "time": "19:38",
     "type": "income",
@@ -6610,6 +7271,7 @@
     "doc": null
   },
   {
+    "id": "4d2299e6-86d6-4e31-8b70-a5e113c62482",
     "date": "2025-04-11",
     "time": "19:11",
     "type": "income",
@@ -6620,6 +7282,7 @@
     "doc": null
   },
   {
+    "id": "3ff4aad8-3772-4e4e-ac4d-b655ea81b3db",
     "date": "2025-04-11",
     "time": "17:20",
     "type": "income",
@@ -6630,6 +7293,7 @@
     "doc": null
   },
   {
+    "id": "28042746-51aa-44bb-9d28-1d1740222f17",
     "date": "2025-04-11",
     "time": "16:55",
     "type": "income",
@@ -6640,6 +7304,7 @@
     "doc": null
   },
   {
+    "id": "38d5d10a-5036-4d01-a4a9-7c105c03fa4d",
     "date": "2025-04-11",
     "time": "14:34",
     "type": "income",
@@ -6650,6 +7315,7 @@
     "doc": null
   },
   {
+    "id": "cc85af51-d352-492f-bab0-85f2a4cdf426",
     "date": "2025-04-11",
     "time": "13:08",
     "type": "income",
@@ -6660,6 +7326,7 @@
     "doc": null
   },
   {
+    "id": "e6908ef2-e97c-4d6c-8813-b467b65a7622",
     "date": "2025-04-11",
     "time": "12:01",
     "type": "income",
@@ -6670,6 +7337,7 @@
     "doc": null
   },
   {
+    "id": "df421597-1690-4e9e-9b3d-6fd235fee94d",
     "date": "2025-04-11",
     "time": "02:47",
     "type": "income",
@@ -6680,6 +7348,7 @@
     "doc": null
   },
   {
+    "id": "f2b18f20-0a24-4ab5-8c8b-9f1ec6a8e129",
     "date": "2025-04-10",
     "time": "22:39",
     "type": "income",
@@ -6690,6 +7359,7 @@
     "doc": null
   },
   {
+    "id": "e4eb929f-7d98-4234-a4e0-cf1e37ac12bc",
     "date": "2025-04-10",
     "time": "22:20",
     "type": "income",
@@ -6700,6 +7370,7 @@
     "doc": null
   },
   {
+    "id": "3c5b60f2-04ae-4059-807a-16fd41d471a3",
     "date": "2025-04-10",
     "time": "22:09",
     "type": "income",
@@ -6710,6 +7381,7 @@
     "doc": null
   },
   {
+    "id": "6d8ef933-d988-4f08-bb22-7b1fc1f1f90e",
     "date": "2025-04-10",
     "time": "13:42",
     "type": "income",
@@ -6720,6 +7392,7 @@
     "doc": null
   },
   {
+    "id": "a0fa2151-5703-44f8-974f-dc054a80580b",
     "date": "2025-04-04",
     "time": "17:13",
     "type": "income",
@@ -6730,6 +7403,7 @@
     "doc": null
   },
   {
+    "id": "f9a20549-eb13-48dd-b7f8-54fa6bd58b5d",
     "date": "2025-04-04",
     "time": "14:02",
     "type": "income",
@@ -6740,6 +7414,7 @@
     "doc": null
   },
   {
+    "id": "666b88ef-d449-4ff9-b87f-887cc902b228",
     "date": "2025-04-04",
     "time": "12:31",
     "type": "income",
@@ -6750,6 +7425,7 @@
     "doc": null
   },
   {
+    "id": "523b2adf-6e09-447a-a7bd-c775a44ec684",
     "date": "2025-04-04",
     "time": "12:13",
     "type": "income",
@@ -6760,6 +7436,7 @@
     "doc": null
   },
   {
+    "id": "9692632a-b32c-4e4f-a928-18089b6bf8b7",
     "date": "2025-04-04",
     "time": "09:32",
     "type": "income",
@@ -6770,6 +7447,7 @@
     "doc": null
   },
   {
+    "id": "3906cc4f-d2a1-4b25-b8cb-e3edcb085361",
     "date": "2025-04-02",
     "time": "18:16",
     "type": "income",
@@ -6780,6 +7458,7 @@
     "doc": null
   },
   {
+    "id": "9f7b8644-2e5b-468d-b12b-ca687d1586b8",
     "date": "2025-03-31",
     "time": "00:49",
     "type": "income",
@@ -6790,6 +7469,7 @@
     "doc": null
   },
   {
+    "id": "4d4317dc-fed5-4c43-b99a-b174c712ac60",
     "date": "2025-03-28",
     "time": "20:00",
     "type": "income",
@@ -6800,6 +7480,7 @@
     "doc": null
   },
   {
+    "id": "9993b149-ab9c-4624-9060-392414b93244",
     "date": "2025-03-28",
     "time": "16:43",
     "type": "income",
@@ -6810,6 +7491,7 @@
     "doc": null
   },
   {
+    "id": "b0c290c2-3ec5-4992-81f2-12119c4df234",
     "date": "2025-03-28",
     "time": "14:01",
     "type": "income",
@@ -6820,6 +7502,7 @@
     "doc": null
   },
   {
+    "id": "52185c3a-593c-4a15-baf5-e2d373527427",
     "date": "2025-03-28",
     "time": "12:16",
     "type": "income",
@@ -6830,6 +7513,7 @@
     "doc": null
   },
   {
+    "id": "ecd82daa-df59-413c-9e47-d980554cfa33",
     "date": "2025-03-28",
     "time": "08:33",
     "type": "income",
@@ -6840,6 +7524,7 @@
     "doc": null
   },
   {
+    "id": "5fb54cbd-8204-430e-b1e5-5090ca295227",
     "date": "2025-03-28",
     "time": "07:33",
     "type": "income",
@@ -6850,6 +7535,7 @@
     "doc": null
   },
   {
+    "id": "35a7ffc4-6599-474e-9bb6-8bd4d9e3a706",
     "date": "2025-03-27",
     "time": "00:38",
     "type": "income",
@@ -6860,6 +7546,7 @@
     "doc": null
   },
   {
+    "id": "20579768-e29b-4508-9828-ac5772ebaf70",
     "date": "2025-03-25",
     "time": "21:28",
     "type": "income",
@@ -6870,6 +7557,7 @@
     "doc": null
   },
   {
+    "id": "0431172f-dac4-4522-8ecc-3192f889e119",
     "date": "2025-03-24",
     "time": "22:59",
     "type": "income",
@@ -6880,6 +7568,7 @@
     "doc": null
   },
   {
+    "id": "539a8e60-d609-44dc-bd3e-9aae6ed08449",
     "date": "2025-03-24",
     "time": "02:13",
     "type": "income",
@@ -6890,6 +7579,7 @@
     "doc": null
   },
   {
+    "id": "43da0425-2a88-415d-9d7b-f2ac983bd2a5",
     "date": "2025-03-24",
     "time": "00:55",
     "type": "income",
@@ -6900,6 +7590,7 @@
     "doc": null
   },
   {
+    "id": "51f4d793-f6f2-401a-8287-fc0f49767b15",
     "date": "2025-03-24",
     "time": "00:49",
     "type": "income",
@@ -6910,6 +7601,7 @@
     "doc": null
   },
   {
+    "id": "6fadff43-e851-41dd-b553-6c3b05928678",
     "date": "2025-03-21",
     "time": "22:12",
     "type": "income",
@@ -6920,6 +7612,7 @@
     "doc": null
   },
   {
+    "id": "0bee153d-1a98-4c0b-89cf-940bf91a0d5d",
     "date": "2025-03-21",
     "time": "15:04",
     "type": "income",
@@ -6930,6 +7623,7 @@
     "doc": null
   },
   {
+    "id": "82ac7a99-1f72-42eb-bc80-85561b26aeb8",
     "date": "2025-03-21",
     "time": "15:00",
     "type": "income",
@@ -6940,6 +7634,7 @@
     "doc": null
   },
   {
+    "id": "e0eb693d-01b0-4d73-8b4c-1894c1d136ac",
     "date": "2025-03-21",
     "time": "14:16",
     "type": "income",
@@ -6950,6 +7645,7 @@
     "doc": null
   },
   {
+    "id": "eeb69310-e9f5-4a01-8656-852368357cfb",
     "date": "2025-03-21",
     "time": "12:16",
     "type": "income",
@@ -6960,6 +7656,7 @@
     "doc": null
   },
   {
+    "id": "43d5cd43-fbc7-49ef-bfe6-7a86c036824b",
     "date": "2025-03-21",
     "time": "11:23",
     "type": "income",
@@ -6970,6 +7667,7 @@
     "doc": null
   },
   {
+    "id": "c8dfe87a-2a15-463b-9c7f-0dfbbaf2054f",
     "date": "2025-03-21",
     "time": "11:04",
     "type": "income",
@@ -6980,6 +7678,7 @@
     "doc": null
   },
   {
+    "id": "93ffbd52-5ad3-40f9-b9b6-d36cbfa16655",
     "date": "2025-03-21",
     "time": "10:45",
     "type": "income",
@@ -6990,6 +7689,7 @@
     "doc": null
   },
   {
+    "id": "b5527972-2b4a-4d63-9117-a3b8e5805ccb",
     "date": "2025-03-21",
     "time": "02:38",
     "type": "income",
@@ -7000,6 +7700,7 @@
     "doc": null
   },
   {
+    "id": "d1f49fe6-943e-42a5-b5d6-e17b56ad5441",
     "date": "2025-03-14",
     "time": "21:39",
     "type": "income",
@@ -7010,6 +7711,7 @@
     "doc": null
   },
   {
+    "id": "5306f693-8114-4516-9246-b86edae623cf",
     "date": "2025-03-14",
     "time": "13:55",
     "type": "income",
@@ -7020,6 +7722,7 @@
     "doc": null
   },
   {
+    "id": "0e7eab21-1595-4969-aa1c-53ad5a570606",
     "date": "2025-03-14",
     "time": "13:41",
     "type": "income",
@@ -7030,6 +7733,7 @@
     "doc": null
   },
   {
+    "id": "a8bb7ae7-918b-49f4-8c24-339d54740dcb",
     "date": "2025-03-14",
     "time": "11:19",
     "type": "income",
@@ -7040,6 +7744,7 @@
     "doc": null
   },
   {
+    "id": "e0ebae0f-77f0-48aa-b5fe-cf4feccba87b",
     "date": "2025-03-14",
     "time": "10:36",
     "type": "income",
@@ -7050,6 +7755,7 @@
     "doc": null
   },
   {
+    "id": "614a7d5d-abb5-490f-819b-14f7af81ab9f",
     "date": "2025-03-06",
     "time": "11:51",
     "type": "income",
@@ -7060,6 +7766,7 @@
     "doc": null
   },
   {
+    "id": "a99a31a8-6ffd-4859-9ad0-54a61afd1d2f",
     "date": "2025-03-03",
     "time": "16:16",
     "type": "income",
@@ -7070,6 +7777,7 @@
     "doc": null
   },
   {
+    "id": "f7159ec0-c8a8-4218-8a3b-03d8c33aadd2",
     "date": "2025-02-28",
     "time": "15:48",
     "type": "income",
@@ -7080,6 +7788,7 @@
     "doc": null
   },
   {
+    "id": "79e56653-83d3-4aa8-b606-efeb17d3c1d9",
     "date": "2025-02-28",
     "time": "15:05",
     "type": "income",
@@ -7090,6 +7799,7 @@
     "doc": null
   },
   {
+    "id": "ea13b407-267a-4898-9b75-a5b3a25f5c1f",
     "date": "2025-02-28",
     "time": "15:02",
     "type": "income",
@@ -7100,6 +7810,7 @@
     "doc": null
   },
   {
+    "id": "bc5efd76-5615-4d08-90a2-8d376dd26b81",
     "date": "2025-02-28",
     "time": "14:43",
     "type": "income",
@@ -7110,6 +7821,7 @@
     "doc": null
   },
   {
+    "id": "a73604e1-9a7d-4db4-926b-288edd050fd2",
     "date": "2025-02-28",
     "time": "12:55",
     "type": "income",
@@ -7120,6 +7832,7 @@
     "doc": null
   },
   {
+    "id": "21817ac5-e183-4df1-b9d9-6aa70b36f42a",
     "date": "2025-02-28",
     "time": "11:06",
     "type": "income",
@@ -7130,6 +7843,7 @@
     "doc": null
   },
   {
+    "id": "4b999994-0b24-4bfc-a72c-62d5c25ce954",
     "date": "2025-02-28",
     "time": "06:43",
     "type": "income",
@@ -7140,6 +7854,7 @@
     "doc": null
   },
   {
+    "id": "7dcebf39-db96-40d8-b26f-f6e240f064df",
     "date": "2025-02-28",
     "time": "06:19",
     "type": "income",
@@ -7150,6 +7865,7 @@
     "doc": null
   },
   {
+    "id": "b93e166b-c700-4fb5-908d-c0e9423ea49c",
     "date": "2025-02-21",
     "time": "18:12",
     "type": "income",
@@ -7160,6 +7876,7 @@
     "doc": null
   },
   {
+    "id": "0d5fdd13-774f-4859-a2a1-0ae8a11e1724",
     "date": "2025-02-21",
     "time": "15:59",
     "type": "income",
@@ -7170,6 +7887,7 @@
     "doc": null
   },
   {
+    "id": "370bcf50-32cd-4812-b425-b6ab3190d234",
     "date": "2025-02-21",
     "time": "14:56",
     "type": "income",
@@ -7180,6 +7898,7 @@
     "doc": null
   },
   {
+    "id": "e2754ecd-f190-4f74-bade-6e800569de2f",
     "date": "2025-02-21",
     "time": "14:39",
     "type": "income",
@@ -7190,6 +7909,7 @@
     "doc": null
   },
   {
+    "id": "857cc9bd-6c90-4227-be4e-cc828f376a4c",
     "date": "2025-02-21",
     "time": "14:38",
     "type": "income",
@@ -7200,6 +7920,7 @@
     "doc": null
   },
   {
+    "id": "40d39bcb-7493-445e-aa6c-13ef784517a2",
     "date": "2025-02-21",
     "time": "14:37",
     "type": "income",
@@ -7210,6 +7931,7 @@
     "doc": null
   },
   {
+    "id": "7e957268-a52b-4d8e-8163-f8a90ac7d0da",
     "date": "2025-02-21",
     "time": "12:17",
     "type": "income",
@@ -7220,6 +7942,7 @@
     "doc": null
   },
   {
+    "id": "f0372349-891c-4bee-9ecf-86caf57360ed",
     "date": "2025-02-21",
     "time": "11:28",
     "type": "income",
@@ -7230,6 +7953,7 @@
     "doc": null
   },
   {
+    "id": "1839891c-51f8-4f3b-98b0-d4eda1ee0a64",
     "date": "2025-02-21",
     "time": "10:58",
     "type": "income",
@@ -7240,6 +7964,7 @@
     "doc": null
   },
   {
+    "id": "ffdf1c0f-0508-4210-ab30-458a75bd0e29",
     "date": "2025-02-20",
     "time": "18:54",
     "type": "income",
@@ -7250,6 +7975,7 @@
     "doc": null
   },
   {
+    "id": "a3188d67-6b08-4570-a61a-f182712a94a8",
     "date": "2025-02-19",
     "time": "17:17",
     "type": "income",
@@ -7260,6 +7986,7 @@
     "doc": null
   },
   {
+    "id": "453465ba-02ba-4fb6-bebe-02f0d10c862a",
     "date": "2025-02-18",
     "time": "14:17",
     "type": "income",
@@ -7270,6 +7997,7 @@
     "doc": null
   },
   {
+    "id": "792a2cec-2c89-4dde-91bb-ead1f24d717d",
     "date": "2025-02-17",
     "time": "00:49",
     "type": "income",
@@ -7280,6 +8008,7 @@
     "doc": null
   },
   {
+    "id": "aade4ec5-5746-4eb9-94ac-3633d67fb577",
     "date": "2025-02-14",
     "time": "20:56",
     "type": "income",
@@ -7290,6 +8019,7 @@
     "doc": null
   },
   {
+    "id": "de2e74f7-8311-4aeb-b424-828f4c3f23e8",
     "date": "2025-02-14",
     "time": "18:21",
     "type": "income",
@@ -7300,6 +8030,7 @@
     "doc": null
   },
   {
+    "id": "516c3888-4acd-4c19-8ed6-ef4bbf981fff",
     "date": "2025-02-14",
     "time": "18:19",
     "type": "income",
@@ -7310,6 +8041,7 @@
     "doc": null
   },
   {
+    "id": "2c461019-4334-4b21-b927-25917bbe8c24",
     "date": "2025-02-14",
     "time": "16:06",
     "type": "income",
@@ -7320,6 +8052,7 @@
     "doc": null
   },
   {
+    "id": "9cdb7c17-079d-4463-88c2-7ac2e7aa5cde",
     "date": "2025-02-14",
     "time": "14:46",
     "type": "income",
@@ -7330,6 +8063,7 @@
     "doc": null
   },
   {
+    "id": "5d50b1c8-6842-482f-addc-1ef34d34038e",
     "date": "2025-02-14",
     "time": "14:26",
     "type": "income",
@@ -7340,6 +8074,7 @@
     "doc": null
   },
   {
+    "id": "9fe7cc9f-0137-412f-92c9-569749f208e9",
     "date": "2025-02-14",
     "time": "12:43",
     "type": "income",
@@ -7350,6 +8085,7 @@
     "doc": null
   },
   {
+    "id": "79aee15a-d030-426c-8811-59b512bae147",
     "date": "2025-02-07",
     "time": "14:41",
     "type": "income",
@@ -7360,6 +8096,7 @@
     "doc": null
   },
   {
+    "id": "dabaa512-7211-4f21-9491-7ce34092cc9d",
     "date": "2025-02-07",
     "time": "14:27",
     "type": "income",
@@ -7370,6 +8107,7 @@
     "doc": null
   },
   {
+    "id": "c61e01a8-1042-4f1d-8d9d-6d208b2df977",
     "date": "2025-02-07",
     "time": "13:47",
     "type": "income",
@@ -7380,6 +8118,7 @@
     "doc": null
   },
   {
+    "id": "08c37c85-bde0-46ba-8599-590a048e03ae",
     "date": "2025-02-07",
     "time": "12:29",
     "type": "income",
@@ -7390,6 +8129,7 @@
     "doc": null
   },
   {
+    "id": "65ae172e-038a-4fbf-b322-7f6751e649b0",
     "date": "2025-02-07",
     "time": "11:54",
     "type": "income",
@@ -7400,6 +8140,7 @@
     "doc": null
   },
   {
+    "id": "ce405314-4979-4d5d-8f6a-da63207e49ec",
     "date": "2025-02-07",
     "time": "10:39",
     "type": "income",
@@ -7410,6 +8151,7 @@
     "doc": null
   },
   {
+    "id": "6f18590c-d598-43c6-a8ae-fc96b8ad12f2",
     "date": "2025-02-07",
     "time": "10:35",
     "type": "income",
@@ -7420,6 +8162,7 @@
     "doc": null
   },
   {
+    "id": "e0919e82-03d8-494a-be9d-71e3d25efcc8",
     "date": "2025-02-07",
     "time": "10:29",
     "type": "income",
@@ -7430,6 +8173,7 @@
     "doc": null
   },
   {
+    "id": "1b950e94-19f3-42ef-bcbf-6f0becf80167",
     "date": "2025-02-07",
     "time": "10:22",
     "type": "income",
@@ -7440,6 +8184,7 @@
     "doc": null
   },
   {
+    "id": "aa4c264d-4d7a-40d6-9f81-d0824c99876e",
     "date": "2025-02-07",
     "time": "08:52",
     "type": "income",
@@ -7450,6 +8195,7 @@
     "doc": null
   },
   {
+    "id": "50b6e355-bbbb-4e23-8b57-719a75585837",
     "date": "2025-02-07",
     "time": "08:04",
     "type": "income",
@@ -7460,6 +8206,7 @@
     "doc": null
   },
   {
+    "id": "be329a2e-2fc1-4e8f-87ef-1852485efad8",
     "date": "2025-02-04",
     "time": "21:06",
     "type": "income",
@@ -7470,6 +8217,7 @@
     "doc": null
   },
   {
+    "id": "79b6eab7-0577-4ec6-8820-aee7595659f0",
     "date": "2025-01-30",
     "time": "06:53",
     "type": "income",
@@ -7480,6 +8228,7 @@
     "doc": null
   },
   {
+    "id": "8d4529d2-92d8-441c-a466-ece42633c13a",
     "date": "2025-01-23",
     "time": "16:31",
     "type": "income",
