@@ -1631,7 +1631,19 @@
       /* ===== Fluid Responsive: tablets / intermediate windows ===== */
       @media (min-width: 768px) and (max-width: 1279px) {
         html, body { overflow-x: clip; max-width: 100%; }
+        .container { padding-inline: clamp(20px, 4vw, 48px); }
+        .programs-grid, .stats-grid, .fin-stats-grid, .reports-toolbar, .why-grid, .footer-grid, .docs-grid {
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+        }
+        .programs-grid > *, .stats-grid > *, .fin-stats-grid > *, .reports-toolbar > *, .why-grid > *, .footer-grid > *, .docs-grid > *,
+        .fin-layout > *, .fin-chart-area, .table-wrap, .rep-table { min-width: 0; max-width: 100%; }
+        .reports-toolbar { display: grid; align-items: stretch; }
+        .reports-toolbar .filter-group { min-width: 0; width: 100%; }
+        .reports-toolbar .search-input { width: 100% !important; }
+      }
 
+      /* ===== Hero only: 768px–1439px (tablets / small laptops) ===== */
+      @media (min-width: 768px) and (max-width: 1439px) {
         #header {
           background: linear-gradient(180deg, rgba(10,15,18,0.88) 0%, rgba(10,15,18,0) 100%);
           border-bottom-color: transparent;
@@ -1645,44 +1657,60 @@
         .hero {
           margin-top: 0 !important;
           padding-top: 104px;
-          padding-bottom: 56px;
+          padding-bottom: 72px;
           min-height: 640px;
-          overflow: hidden;
+          overflow: visible !important;
+          position: relative;
         }
-        .hero .container { padding-inline: clamp(20px, 4vw, 48px); }
-        .hero-visual, .hero-image-wrap { inset: 0; }
-        .hero-image { object-position: right center; object-fit: cover; }
+        .hero .container { padding-inline: clamp(20px, 4vw, 48px); overflow: visible; }
+        .hero-grid { overflow: visible; align-items: center; }
+
+        .hero-visual, .hero-image-wrap { inset: 0; overflow: hidden; }
+        .hero-image {
+          object-position: right center !important;
+          object-fit: cover !important;
+          width: 100%; height: 100%;
+        }
         .hero-visual::after {
           background:
-            linear-gradient(90deg, #0a0f12 0%, rgba(10,15,18,0.94) 38%, rgba(10,15,18,0.45) 68%, rgba(10,15,18,0.85) 100%),
-            linear-gradient(180deg, rgba(10,15,18,0.18) 0%, rgba(10,15,18,0) 18%, rgba(10,15,18,0) 62%, #0a0f12 100%),
-            linear-gradient(270deg, #0a0f12 0%, rgba(10,15,18,0) 18%) !important;
+            linear-gradient(90deg, #0a0f12 0%, rgba(10,15,18,0.94) 36%, rgba(10,15,18,0.5) 62%, rgba(10,15,18,0.72) 100%),
+            linear-gradient(270deg, rgba(10,15,18,0.55) 0%, rgba(10,15,18,0) 20%) !important;
         }
-        .hero-text {
-          max-width: clamp(380px, 46vw, 540px);
-          position: relative;
+        /* Bottom transition gradient pinned to hero bottom edge */
+        .hero::after {
+          content: "";
+          position: absolute;
+          left: 0; right: 0; bottom: 0;
+          width: 100%;
+          height: clamp(120px, 18vw, 220px);
+          background: linear-gradient(to top, #0a0f12 0%, rgba(10,15,18,0.88) 28%, rgba(10,15,18,0.45) 58%, rgba(10,15,18,0) 100%);
+          pointer-events: none;
           z-index: 2;
         }
+
+        .hero-text {
+          max-width: clamp(440px, 54vw, 680px) !important;
+          width: 100%;
+          position: relative;
+          z-index: 3;
+          overflow: visible !important;
+        }
         .hero h1, .hero .hero-title-desktop {
-          font-size: clamp(32px, 4.4vw, 60px);
+          font-size: clamp(34px, 4.2vw, 56px) !important;
           line-height: 1.08;
+          max-width: 100%;
+          overflow: visible !important;
+          text-overflow: clip !important;
+          white-space: normal !important;
+          word-break: normal;
+          overflow-wrap: normal;
         }
         .hero p:not(.hero-sub-mobile) {
-          font-size: clamp(15px, 1.45vw, 18px);
-          max-width: 100%;
+          font-size: clamp(15px, 1.35vw, 18px);
+          max-width: min(100%, 560px);
         }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
         .hero-actions .btn-primary, .hero-actions .btn-outline { width: auto; flex: 0 0 auto; }
-
-        .container { padding-inline: clamp(20px, 4vw, 48px); }
-        .programs-grid, .stats-grid, .fin-stats-grid, .reports-toolbar, .why-grid, .footer-grid, .docs-grid {
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
-        }
-        .programs-grid > *, .stats-grid > *, .fin-stats-grid > *, .reports-toolbar > *, .why-grid > *, .footer-grid > *, .docs-grid > *,
-        .fin-layout > *, .fin-chart-area, .table-wrap, .rep-table { min-width: 0; max-width: 100%; }
-        .reports-toolbar { display: grid; align-items: stretch; }
-        .reports-toolbar .filter-group { min-width: 0; width: 100%; }
-        .reports-toolbar .search-input { width: 100% !important; }
       }
 
       /* ===== Landscape smartphone ===== */
