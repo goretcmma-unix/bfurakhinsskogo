@@ -1437,9 +1437,9 @@
       .donate-overlay.open .donate-modal { transform: translateY(0); transition: transform 0.28s cubic-bezier(0, 0, 0.2, 1); }
       .donate-modal-handle { display: none; width: 36px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 999px; margin: 4px auto 16px; flex-shrink: 0; }
       .donate-header { padding-right: 36px; margin-bottom: 18px; }
-      .donate-close { position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; border: none; border-radius: 50%; background: linear-gradient(180deg, #ff8a8a 0%, #f87171 100%); color: rgba(60,10,10,0.75); cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.2); }
-      .donate-close:active { transform: scale(0.95); }
-      .donate-close svg { width: 9px; height: 9px; stroke-width: 2; }
+      .donate-close { position: absolute; top: 14px; right: 14px; width: 14px; height: 14px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 50%; background: #FF5F57; color: #7A0600; cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+      .donate-close:active { filter: brightness(0.92); }
+      .donate-close svg { width: 8px; height: 8px; stroke-width: 1.6; display: block; }
       .donate-title { font-size: 18px; font-weight: 600; color: var(--text); margin: 0 0 4px; letter-spacing: -0.015em; line-height: 1.35; }
       .donate-sub { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
       .donate-section-label { font-size: 13px; font-weight: 500; color: var(--text-soft); margin-bottom: 8px; }
@@ -1587,9 +1587,9 @@
       .legal-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.28s cubic-bezier(0,0,0.2,1), visibility 0s linear 0s; }
       .legal-modal { width: 100%; max-width: 760px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: hidden; background: #121716; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; box-shadow: 0 20px 48px rgba(0,0,0,0.55); position: relative; display: flex; flex-direction: column; }
       .legal-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: #121716; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .legal-close { width: 24px; height: 24px; min-width: 24px; padding: 0; border: none; border-radius: 50%; background: linear-gradient(180deg, #ff8a8a 0%, #f87171 100%); color: rgba(60,10,10,0.75); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.2); flex-shrink: 0; }
-      .legal-close:active { transform: scale(0.95); }
-      .legal-close svg { width: 9px; height: 9px; stroke-width: 2; }
+      .legal-close { width: 14px; height: 14px; min-width: 14px; padding: 0; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 50%; background: #FF5F57; color: #7A0600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0; }
+      .legal-close:active { filter: brightness(0.92); }
+      .legal-close svg { width: 8px; height: 8px; stroke-width: 1.6; display: block; }
       .legal-modal h2 { font-size: 22px; line-height: 1.3; margin: 0; color: var(--text); }
       .legal-body { flex: 1 1 auto; min-height: 0; padding: 24px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
       .legal-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
@@ -1616,7 +1616,7 @@
           border-radius: 20px;
         }
         .legal-head { padding: 14px 16px; gap: 12px; }
-        .legal-close { width: 28px; height: 28px; min-width: 28px; padding: 0; }
+        .legal-close { width: 14px; height: 14px; min-width: 14px; padding: 0; }
         .legal-body { padding: 16px; }
         .legal-modal h2 { font-size: 17px; line-height: 1.25; }
         .legal-modal h3 { font-size: 14px; margin: 16px 0 6px; }
@@ -1961,7 +1961,7 @@
     <div class="donate-overlay" id="donateOverlay" aria-hidden="true">
       <div class="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
         <div class="donate-modal-handle" aria-hidden="true"></div>
-        <button type="button" class="donate-close" id="donateClose" aria-label="Закрыть"><svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        <button type="button" class="donate-close" id="donateClose" aria-label="Закрыть"><svg width="8" height="8" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         <div class="donate-header">
           <h2 class="donate-title" id="donateTitle">Пожертвование</h2>
           <p class="donate-sub" id="donateSub">Укажите сумму пожертвования</p>
@@ -2009,7 +2009,7 @@
       <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
         <div class="legal-head">
           <h2 id="legalTitle">Документ</h2>
-          <button type="button" class="legal-close" id="legalClose" aria-label="Закрыть"><svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+          <button type="button" class="legal-close" id="legalClose" aria-label="Закрыть"><svg width="8" height="8" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
         </div>
         <div class="legal-body" id="legalBody"></div>
       </div>
