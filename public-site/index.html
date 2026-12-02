@@ -1796,6 +1796,35 @@
         }
       }
 
+      @media (min-width: 768px) and (max-width: 900px) {
+        .hero-visual, .hero-image-wrap {
+          left: clamp(-360px, calc((100vw - 900px) * 0.8), -160px) !important;
+        }
+        .hero-image {
+          transform: scale(1.1);
+          transform-origin: left bottom;
+        }
+        .hero-text {
+          width: min(48%, 440px) !important;
+          max-width: min(48%, 440px) !important;
+          padding-right: 24px !important;
+        }
+        .hero h1,
+        .hero .hero-title-desktop {
+          font-size: clamp(32px, 4.6vw, 36px) !important;
+        }
+        .hero-actions {
+          flex-direction: column !important;
+          align-items: stretch !important;
+          gap: 12px !important;
+        }
+        .hero-actions .btn-primary,
+        .hero-actions .btn-outline {
+          width: 100% !important;
+          justify-content: center;
+        }
+      }
+
       /* ===== Landscape smartphone ===== */
       @media (orientation: landscape) and (max-height: 540px) {
         html, body { overflow-x: clip; max-width: 100%; }
