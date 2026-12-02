@@ -3794,7 +3794,8 @@ requestAnimationFrame(() => {
                 e.preventDefault();
                 const headerH = (document.querySelector('.header')?.offsetHeight || 72);
                 const top = id === '#about' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 12);
-                animateScrollTo(top);
+                // Нативный плавный скролл браузера (вместо RAF-анимации)
+                window.scrollTo({ top, left: 0, behavior: 'smooth' });
               }
               // «Годовой отчёт 2025» — переключить период отчёта на 2025
               if ((link.textContent || '').includes('2025') && (link.getAttribute('href')||'').includes('reports')) {
