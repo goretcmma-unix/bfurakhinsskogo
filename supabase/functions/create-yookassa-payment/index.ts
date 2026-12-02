@@ -79,7 +79,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
       if (!supabaseUrl || !serviceRoleKey) return json(req, { error: "server_misconfigured" }, 500);
       const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
-      const donorName = `${bankName} (СБП)`.slice(0, 200);
+      const donorName = bankName.slice(0, 200);
       const { error } = await supabase.from("yookassa_payments").update({ donor_name: donorName }).eq("payment_id", paymentId).in("status", ["pending", "waiting_for_capture"]);
       if (error) {
         console.error("[yookassa] set_bank failed", error.message);
