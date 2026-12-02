@@ -1761,6 +1761,16 @@
         }
       }
 
+      @media (min-width: 768px) and (max-width: 1050px) {
+        .hero-visual, .hero-image-wrap {
+          left: clamp(-250px, calc((100vw - 1050px) * 0.55), -70px) !important;
+        }
+        .hero-image {
+          transform: scale(1.05);
+          transform-origin: left bottom;
+        }
+      }
+
       /* ===== Landscape smartphone ===== */
       @media (orientation: landscape) and (max-height: 540px) {
         html, body { overflow-x: clip; max-width: 100%; }
