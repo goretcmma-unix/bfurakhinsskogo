@@ -221,153 +221,60 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ ok: true, ignored: "status", status: payment?.status ?? null, paid: payment?.paid ?? null });
     }
 
-    const rawDonor = cleanString(draft?.donor_name ?? payment?.metadata?.donor_name, 200);
+    const rawDonor = cleanString(payment?.metadata?.donor_name, 200);
     const donorName = (rawDonor && rawDonor !== "Частное лицо") ? rawDonor : "Перевод через СБП";
-    const comment = cleanString(draft?.comment ?? payment?.metadata?.comment, 1000);
-    const apiAmount = Number(payment?.amount?.value ?? 0);
-    const amount = apiAmount > 0 ? apiAmount : Number(draft?.amount ?? 0);
-    console.log("[yookassa] amounts: apiAmount=", apiAmount, "draft.amount=", draft?.amount, "final amount=", amount);
+    const comment = cleanString(payment?.metadata?.comment, 1000);
+    const amount = Number(payment?.amount?.value ?? 0);
     if (!Number.isFinite(amount) || amount <= 0) {
       console.error("[yookassa] invalid amount in verified payment", paymentId, payment?.amount);
       return json({ error: "invalid_amount" }, 502);
     }
-    if (draft?.amount != null && Number(draft.amount) !== Number(payment?.amount?.value)) {
-      console.warn("[yookassa] amount mismatch draft vs api (numeric)", { draft: Number(draft.amount), api: Number(payment?.amount?.value), paymentId });
-    }
-
-    // 1) Сначала гарантированно фиксируем платёж как оплаченный.
-    //    Публичные отчёты читают именно yookassa_payments, поэтому только после
-    //    успешной записи можно отвечать ЮKassa 200 OK.
-    const paidAt = payment.captured_at ?? payment.succeeded_at ?? new Date().toISOString();
-    const paymentPatch = {
+    const paidAt = normalizePaidAt(payment);
+    const draftId = (typeof draftRow?.id === "string" && draftRow.id) ? draftRow.id : paymentId;
+    const row = {
+      id: draftId,
+      payment_id: paymentId,
       status: "succeeded",
       paid: true,
       paid_at: paidAt,
       amount,
-      currency: "RUB",
+      currency: payment?.amount?.currency ?? draftRow?.currency ?? "RUB",
       donor_name: donorName,
-      comment,
+      comment: comment || draftRow?.comment || "",
+      description: draftRow?.description ?? "Благотворительное пожертвование на уставную деятельность",
+      confirmation_url: draftRow?.confirmation_url ?? payment?.confirmation?.confirmation_url ?? null,
+      payment_method: payment?.payment_method ?? null,
+      metadata: payment?.metadata ?? draftRow?.metadata ?? {},
       raw: payment,
     };
-    console.log("[yookassa] persisting paid payment:", {
-      payment_id: paymentId,
-      status: paymentPatch.status,
-      paid: paymentPatch.paid,
-      paid_at: paidAt,
-      amount,
-    });
-
-    let savedPaymentId: string | null = null;
-    let persistError: string | null = null;
-
-    if (draft) {
-      const { data, error } = await supabase
-        .from("yookassa_payments")
-        .update(paymentPatch)
-        .eq("payment_id", paymentId)
-        .select("id")
-        .maybeSingle();
-      if (error) persistError = error.message;
-      else if (!data?.id) persistError = "payment_row_not_updated";
-      else savedPaymentId = data.id;
-    } else {
-      const { data, error } = await supabase
-        .from("yookassa_payments")
-        .insert({
-          id: crypto.randomUUID(),
-          payment_id: paymentId,
-          ...paymentPatch,
-          description: "Благотворительное пожертвование на уставную деятельность",
-          confirmation_url: null,
-        })
-        .select("id")
-        .maybeSingle();
-      if (error) {
-        // Параллельный вебхук мог вставить строку раньше — повторяем как update.
-        const { data: retried, error: retryError } = await supabase
-          .from("yookassa_payments")
-          .update(paymentPatch)
-          .eq("payment_id", paymentId)
-          .select("id")
-          .maybeSingle();
-        if (retryError) persistError = retryError.message;
-        else if (!retried?.id) persistError = error.message;
-        else savedPaymentId = retried.id;
-      } else if (!data?.id) {
-        persistError = "payment_row_not_inserted";
-      } else {
-        savedPaymentId = data.id;
-      }
+    const opRes = await supabase.from("yookassa_payments").upsert(row, { onConflict: "payment_id" });
+    if (opRes.error) {
+      console.error("[yookassa] Supabase upsert error", opRes.error.message, opRes.error.details);
+      return json({ error: "db_error", details: opRes.error.message }, 500);
     }
-
-    if (persistError || !savedPaymentId) {
-      console.error("[yookassa] failed to persist paid payment:", persistError);
-      // 500 заставит ЮKassa повторить вебхук: без этой записи платёж не виден в отчётах.
-      return json({ error: "payment_persist_failed" }, 500);
-    }
-    console.log("[yookassa] payment marked as paid:", paymentId, "row:", savedPaymentId);
-
-    // 2) transaction и user_funds — необязательный шаг. Их отсутствие больше не
-    //    блокирует приём платежа: отчёты строятся из yookassa_payments.
-    let transactionId: string | null = draft?.transaction_id ?? null;
+    const savedPaymentId = paymentId;
+    let transactionId: string | null = draftRow?.transaction_id ?? null;
     try {
       const userId = await resolveFundUserId(supabase);
-      if (!userId) {
-        console.warn("[yookassa] no user_funds row for fund", FUND_ID, "- transaction insert skipped");
-      } else {
+      if (userId) {
         const bankTransactionId = `yookassa:${paymentId}`;
         const description = comment || "Благотворительное пожертвование через СБП";
-        const { data: inserted, error: insertError } = await supabase
-          .from("transactions")
-          .upsert({
-            fund_id: FUND_ID,
-            user_id: userId,
-            transaction_date: toMoscowWallClock(payment.created_at ?? payment.captured_at),
-            type: "income",
-            amount,
-            currency: "RUB",
-            description,
-            category_id: SBP_CATEGORY_ID,
-            sender_name: donorName,
-            source_type: "donation",
-            comment,
-            bank_transaction_id: bankTransactionId,
-            payment_method: "sbp",
-            data_source: "yookassa",
-            is_public: true,
-          }, { onConflict: "fund_id,bank_transaction_id", ignoreDuplicates: true })
-          .select("id")
-          .maybeSingle();
-
-        if (insertError) {
-          console.warn("[yookassa] transaction insert failed (non-fatal):", insertError.message);
-        } else {
-          transactionId = inserted?.id ?? null;
-        }
+        const { data: inserted } = await supabase.from("transactions").upsert({
+          fund_id: FUND_ID, user_id: userId,
+          transaction_date: toMoscowWallClock(payment.created_at ?? payment.captured_at),
+          type: "income", amount, currency: "RUB", description,
+          category_id: SBP_CATEGORY_ID, sender_name: donorName, source_type: "donation",
+          comment, bank_transaction_id: bankTransactionId, payment_method: "sbp",
+          data_source: "yookassa", is_public: true,
+        }, { onConflict: "fund_id,bank_transaction_id", ignoreDuplicates: true }).select("id").maybeSingle();
+        transactionId = inserted?.id ?? transactionId;
         if (!transactionId) {
-          const { data: existing } = await supabase
-            .from("transactions")
-            .select("id")
-            .eq("bank_transaction_id", bankTransactionId)
-            .maybeSingle();
+          const { data: existing } = await supabase.from("transactions").select("id").eq("bank_transaction_id", bankTransactionId).maybeSingle();
           transactionId = existing?.id ?? null;
         }
-        if (transactionId) {
-          const { error: linkError } = await supabase
-            .from("yookassa_payments")
-            .update({ transaction_id: transactionId })
-            .eq("payment_id", paymentId);
-          if (linkError) {
-            console.warn("[yookassa] payment/transaction link failed (non-fatal):", linkError.message);
-          }
-        }
+        if (transactionId) await supabase.from("yookassa_payments").update({ transaction_id: transactionId }).eq("payment_id", paymentId);
       }
-    } catch (txError) {
-      console.warn(
-        "[yookassa] transaction step failed (non-fatal):",
-        txError instanceof Error ? txError.message : String(txError),
-      );
-    }
+    } catch (e) { console.warn("[yookassa] transaction sync non-fatal", e); }
 
     return json({ ok: true, payment_id: paymentId, transaction_id: transactionId });
   } catch (error) {

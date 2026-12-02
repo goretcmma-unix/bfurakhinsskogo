@@ -70,23 +70,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json(req, { error: "invalid_json" }, 400);
     }
 
-    // Lightweight update: set donor_name to selected SBP bank before user completes payment
-    if (body?.action === "set_bank") {
-      const paymentId = cleanString(body?.payment_id, 120);
-      const bankName = cleanString(body?.bank_name, 80);
-      if (!paymentId || !bankName) return json(req, { error: "invalid_payload" }, 400);
-      const supabaseUrl = Deno.env.get("SUPABASE_URL");
-      const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-      if (!supabaseUrl || !serviceRoleKey) return json(req, { error: "server_misconfigured" }, 500);
-      const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
-      const donorName = bankName.slice(0, 200);
-      const { error } = await supabase.from("yookassa_payments").update({ donor_name: donorName }).eq("payment_id", paymentId).in("status", ["pending", "waiting_for_capture"]);
-      if (error) {
-        console.error("[yookassa] set_bank failed", error.message);
-        return json(req, { error: "update_failed" }, 500);
-      }
-      return json(req, { ok: true });
-    }
 
 
     const amount = Number(body?.amount);
@@ -143,24 +126,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    const { error: draftError } = await supabase.from("yookassa_payments").insert({
-      id: idempotenceKey,
-      payment_id: String(payment.id),
-      status: payment.status ?? "pending",
-      amount: Number(value),
-      currency: "RUB",
-      donor_name: donorName,
-      comment,
-      description: DESCRIPTION,
-      confirmation_url: confirmationData,
-      metadata: { donor_name: donorName, comment },
-      raw: payment,
-    });
-
-    if (draftError) {
-      console.error("[yookassa] draft insert failed", draftError.message);
-      return json(req, { error: "draft_save_failed" }, 500);
-    }
 
     return json(req, {
       payment_id: String(payment.id),
