@@ -1748,6 +1748,9 @@
       }
 
       @media (min-width: 768px) and (max-width: 1250px) {
+        .hero-visual, .hero-image-wrap {
+          left: clamp(-180px, calc((100vw - 1250px) * 0.35), 0px) !important;
+        }
         .hero-actions { flex-wrap: nowrap !important; gap: 10px !important; }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
