@@ -70,6 +70,25 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json(req, { error: "invalid_json" }, 400);
     }
 
+    // Lightweight update: set donor_name to selected SBP bank before user completes payment
+    if (body?.action === "set_bank") {
+      const paymentId = cleanString(body?.payment_id, 120);
+      const bankName = cleanString(body?.bank_name, 80);
+      if (!paymentId || !bankName) return json(req, { error: "invalid_payload" }, 400);
+      const supabaseUrl = Deno.env.get("SUPABASE_URL");
+      const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if (!supabaseUrl || !serviceRoleKey) return json(req, { error: "server_misconfigured" }, 500);
+      const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+      const donorName = `${bankName} (СБП)`.slice(0, 200);
+      const { error } = await supabase.from("yookassa_payments").update({ donor_name: donorName }).eq("payment_id", paymentId).in("status", ["pending", "waiting_for_capture"]);
+      if (error) {
+        console.error("[yookassa] set_bank failed", error.message);
+        return json(req, { error: "update_failed" }, 500);
+      }
+      return json(req, { ok: true });
+    }
+
+
     const amount = Number(body?.amount);
     if (!Number.isFinite(amount) || amount < 10 || amount > 1_000_000) {
       return json(req, { error: "invalid_amount" }, 400);

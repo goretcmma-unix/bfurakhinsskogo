@@ -3386,13 +3386,29 @@ requestAnimationFrame(() => {
             const letter = (b.bankName||'?').trim().charAt(0).toUpperCase();
             const logo = './assets/banks/' + b.schema + '.png';
             const fallback = '<span class="donate-sbp-bank-icon" style="width:28px;height:28px;border-radius:7px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#06100f;background:#40DED8;flex:0 0 28px">' + letter + '</span>';
-            return '<a class="donate-sbp-bank" href="' + b.schema + '://' + cleanHostAndPath + '">' +
+            return '<a class="donate-sbp-bank" data-bank-name="' + name + '" href="' + b.schema + '://' + cleanHostAndPath + '">' +
               '<img src="' + logo + '" alt="" width="28" height="28" style="border-radius:7px;object-fit:cover;flex-shrink:0;background:#fff" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\'">' +
               fallback + name + '</a>';
           }).join('');
+          listEl.querySelectorAll('a.donate-sbp-bank[data-bank-name]').forEach(a => {
+            a.addEventListener('click', () => { if (window.__sbpPaymentId) reportSbpBank(window.__sbpPaymentId, a.getAttribute('data-bank-name')); }, { passive: true });
+          });
+        }
+        console.log('UI version: sbp-banks-v3');
+
+        function reportSbpBank(paymentId, bankName) {
+          try {
+            fetch(YOOKASSA_FUNCTION_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', apikey: YOOKASSA_ANON_KEY, Authorization: 'Bearer ' + YOOKASSA_ANON_KEY },
+              body: JSON.stringify({ action: 'set_bank', payment_id: paymentId, bank_name: bankName }),
+              keepalive: true
+            }).catch(() => {});
+          } catch (e) {}
         }
         console.log('UI version: sbp-banks-v3');
         function showSbpScreen(amountRub, confirmationUrl, paymentId) {
+          window.__sbpPaymentId = paymentId;
           stopSbpPoll();
           // НСПК может вернуть http:// — принудительно переводим в https://,
           // иначе телефоны показывают предупреждение «Небезопасный сайт».

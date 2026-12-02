@@ -485,7 +485,7 @@ select
     nullif(y.description, ''),
     'Благотворительное пожертвование через СБП'
   ) as description,
-  coalesce(nullif(y.donor_name, ''), 'Частное лицо') as donor,
+  coalesce(nullif(y.donor_name, ''), 'Перевод через СБП') as donor,
   y.amount,
   null::text as doc,
   'missing'::text as document_status,

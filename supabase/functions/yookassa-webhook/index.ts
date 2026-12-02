@@ -221,10 +221,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ ok: true, ignored: "status", status: payment?.status ?? null, paid: payment?.paid ?? null });
     }
 
-    const donorName = cleanString(
-      draft?.donor_name ?? payment?.metadata?.donor_name,
-      200,
-    ) || "Частное лицо";
+    const rawDonor = cleanString(draft?.donor_name ?? payment?.metadata?.donor_name, 200);
+    const donorName = (rawDonor && rawDonor !== "Частное лицо") ? rawDonor : "Перевод через СБП";
     const comment = cleanString(draft?.comment ?? payment?.metadata?.comment, 1000);
     const apiAmount = Number(payment?.amount?.value ?? 0);
     const amount = apiAmount > 0 ? apiAmount : Number(draft?.amount ?? 0);
