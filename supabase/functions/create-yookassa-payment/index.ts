@@ -95,7 +95,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const value = amount.toFixed(2);
-    const donorName = cleanString(body?.donor_name, 80) || "Частное лицо";
+    const donorName = cleanString(body?.donor_name, 80) || "Перевод через СБП";
     const comment = cleanString(body?.comment, 200);
     const auth = basicAuth();
     const idempotenceKey = crypto.randomUUID();

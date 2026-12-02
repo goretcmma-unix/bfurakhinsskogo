@@ -2240,7 +2240,7 @@
           type: 'income',
           category: 'Благотворительные пожертвования',
           description: String(row?.comment || row?.description || 'Благотворительное пожертвование через СБП'),
-          donor: String(row?.donor_name || 'Частное лицо'),
+          donor: String(row?.donor_name || 'Перевод через СБП'),
           amount: Number(row?.amount) || 0,
           doc: '—'
         };
