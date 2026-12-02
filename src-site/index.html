@@ -1657,7 +1657,7 @@
         .hero {
           margin-top: 0 !important;
           padding: 0 !important;
-          min-height: clamp(560px, 72vh, 760px);
+          min-height: clamp(500px, 62vh, 680px);
           overflow: visible !important;
           position: relative !important;
           isolation: isolate;
@@ -1672,35 +1672,38 @@
         }
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
 
-        .hero-visual,
-        .hero-image-wrap {
+        /* Start photo below header; no top crop under header */
+        .hero-visual, .hero-image-wrap {
           position: absolute;
-          inset: 0;
+          top: 72px;
+          left: 0;
+          right: 0;
+          bottom: 0;
           overflow: hidden;
           z-index: 0;
         }
         .hero-image {
           object-fit: cover !important;
-          object-position: left bottom !important;
+          object-position: left center !important;
           width: 100%;
           height: 100%;
         }
 
-        /* Только справа налево под текст + мягкое растворение нижней кромки */
+        /* Right-to-left dissolve under text + soft bottom fade */
         .hero-visual::after {
           background:
             linear-gradient(270deg,
               #071310 0%,
               rgba(7,19,16,0.98) 20%,
-              rgba(7,19,16,0.82) 34%,
-              rgba(7,19,16,0.42) 50%,
-              rgba(7,19,16,0.12) 64%,
+              rgba(7,19,16,0.84) 34%,
+              rgba(7,19,16,0.46) 50%,
+              rgba(7,19,16,0.14) 64%,
               rgba(7,19,16,0) 76%) center / 100% 100% no-repeat,
             linear-gradient(to top,
               #071310 0%,
-              rgba(7,19,16,0.78) 6%,
-              rgba(7,19,16,0.28) 11%,
-              rgba(7,19,16,0) 15%) right bottom / 68% 100% no-repeat !important;
+              rgba(7,19,16,0.72) 45px,
+              rgba(7,19,16,0.28) 95px,
+              rgba(7,19,16,0) 150px) left bottom / 100% 150px no-repeat !important;
         }
 
         .hero::before,
@@ -1710,13 +1713,13 @@
 
         .hero-text {
           position: absolute !important;
-          top: clamp(96px, 9vw, 132px) !important;
+          top: clamp(104px, 9vw, 132px) !important;
           right: 0 !important;
           left: auto !important;
           bottom: auto !important;
           width: min(48%, 600px) !important;
           max-width: min(48%, 600px) !important;
-          padding: 0 clamp(20px, 4vw, 48px) 0 0 !important;
+          padding: 0 clamp(20px, 4vw, 48px) clamp(24px, 3vw, 40px) 0 !important;
           margin: 0 !important;
           box-sizing: border-box;
           z-index: 3 !important;
