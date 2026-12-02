@@ -1642,8 +1642,8 @@
         .reports-toolbar .search-input { width: 100% !important; }
       }
 
-      /* ===== Hero only: 768px–1439px (tablets / small laptops) ===== */
-      @media (min-width: 768px) and (max-width: 1439px) {
+      /* ===== Hero only: 768px–1436px (tablets / small laptops) ===== */
+      @media (min-width: 768px) and (max-width: 1436px) {
         #header {
           background: linear-gradient(180deg, rgba(10,15,18,0.88) 0%, rgba(10,15,18,0) 100%);
           border-bottom-color: transparent;
@@ -1656,47 +1656,81 @@
 
         .hero {
           margin-top: 0 !important;
-          padding-top: 104px;
-          padding-bottom: 72px;
-          min-height: 640px;
+          padding: 0 !important;
+          min-height: clamp(560px, 72vh, 760px);
           overflow: visible !important;
           position: relative;
+          isolation: isolate;
         }
-        .hero .container { padding-inline: clamp(20px, 4vw, 48px); overflow: visible; }
-        .hero-grid { overflow: visible; align-items: center; }
+        .hero .container {
+          padding-inline: clamp(20px, 4vw, 48px);
+          position: relative;
+          height: 100%;
+          min-height: inherit;
+          overflow: visible;
+        }
+        .hero-grid { position: static; overflow: visible; min-height: inherit; }
 
-        .hero-visual, .hero-image-wrap { inset: 0; overflow: hidden; }
+        .hero-visual, .hero-image-wrap { position: absolute; inset: 0; overflow: hidden; }
         .hero-image {
-          object-position: right center !important;
+          object-position: 72% center !important;
           object-fit: cover !important;
-          width: 100%; height: 100%;
+          width: 100%;
+          height: 100%;
         }
+        /* Side readability + bottom fade inside image area */
         .hero-visual::after {
           background:
-            linear-gradient(90deg, #0a0f12 0%, rgba(10,15,18,0.94) 36%, rgba(10,15,18,0.5) 62%, rgba(10,15,18,0.72) 100%),
-            linear-gradient(270deg, rgba(10,15,18,0.55) 0%, rgba(10,15,18,0) 20%) !important;
+            linear-gradient(90deg,
+              rgba(10,15,18,0.98) 0%,
+              rgba(10,15,18,0.92) 28%,
+              rgba(10,15,18,0.72) 44%,
+              rgba(10,15,18,0.38) 60%,
+              rgba(10,15,18,0.12) 74%,
+              rgba(10,15,18,0.24) 100%),
+            linear-gradient(to top,
+              #0a0f12 0%,
+              rgba(10,15,18,0.88) 10%,
+              rgba(10,15,18,0.52) 22%,
+              rgba(10,15,18,0.18) 34%,
+              rgba(10,15,18,0) 46%) !important;
         }
-        /* Bottom transition gradient pinned to hero bottom edge */
+        /* Extra boundary blend pinned to hero bottom edge */
         .hero::after {
-          content: "";
-          position: absolute;
-          left: 0; right: 0; bottom: 0;
-          width: 100%;
-          height: clamp(120px, 18vw, 220px);
-          background: linear-gradient(to top, #0a0f12 0%, rgba(10,15,18,0.88) 28%, rgba(10,15,18,0.45) 58%, rgba(10,15,18,0) 100%);
-          pointer-events: none;
-          z-index: 2;
+          content: "" !important;
+          position: absolute !important;
+          left: 0 !important;
+          right: 0 !important;
+          bottom: 0 !important;
+          top: auto !important;
+          width: 100% !important;
+          height: clamp(96px, 12vw, 160px) !important;
+          background: linear-gradient(to top, #0a0f12 0%, rgba(10,15,18,0.72) 38%, rgba(10,15,18,0) 100%) !important;
+          pointer-events: none !important;
+          z-index: 2 !important;
+          opacity: 1 !important;
+          mix-blend-mode: normal !important;
+          background-image: none;
         }
+        .hero::before { content: none !important; }
 
         .hero-text {
-          max-width: clamp(440px, 54vw, 680px) !important;
-          width: 100%;
-          position: relative;
-          z-index: 3;
+          position: absolute !important;
+          top: clamp(96px, 9vw, 132px) !important;
+          right: 0 !important;
+          left: auto !important;
+          bottom: auto !important;
+          width: min(48%, 600px) !important;
+          max-width: min(48%, 600px) !important;
+          padding: 0 clamp(20px, 3.5vw, 40px) 0 0 !important;
+          margin: 0 !important;
+          box-sizing: border-box;
+          z-index: 3 !important;
           overflow: visible !important;
+          text-align: left;
         }
         .hero h1, .hero .hero-title-desktop {
-          font-size: clamp(34px, 4.2vw, 56px) !important;
+          font-size: clamp(34px, 4.1vw, 56px) !important;
           line-height: 1.08;
           max-width: 100%;
           overflow: visible !important;
@@ -1706,8 +1740,9 @@
           overflow-wrap: normal;
         }
         .hero p:not(.hero-sub-mobile) {
-          font-size: clamp(15px, 1.35vw, 18px);
-          max-width: min(100%, 560px);
+          font-size: clamp(15px, 1.3vw, 18px);
+          max-width: min(100%, 35em);
+          margin-bottom: clamp(24px, 2.8vw, 36px);
         }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
         .hero-actions .btn-primary, .hero-actions .btn-outline { width: auto; flex: 0 0 auto; }
