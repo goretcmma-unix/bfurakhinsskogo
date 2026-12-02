@@ -18,6 +18,23 @@ import {
   type PublicTransaction
 } from './normalize'
 
+/**
+ * ИНН НКО «ЮМани» / ЮKassa. Входящие реестры от этого контрагента дублируют
+ * пожертвования, которые webhook уже записал в yookassa_payments, поэтому в
+ * банковскую выписку они не попадают.
+ */
+const YOOMONEY_INN = '7750005725'
+
+function isYoomoneyIncoming(t: PrivateTransaction): boolean {
+  if (t.direction !== 'incoming') return false
+  const inn = String(t.counterpartyInn ?? '').trim()
+  if (inn) return inn === YOOMONEY_INN
+  // Если банк не прислал ИНН — страхуемся по названию контрагента.
+  const name = String(t.counterpartyName ?? '').toLowerCase()
+  return name.includes('юмани') || name.includes('yoomoney') ||
+    name.includes('юkassa') || name.includes('юкасса')
+}
+
 export interface SyncFailedDate {
   date: string
   reason: string
@@ -265,6 +282,7 @@ export class SberSync {
   buildTransactionRows(transactions: PrivateTransaction[]): Array<Record<string, unknown>> {
     return transactions
       .filter((t) => t.direction !== 'unknown')
+      .filter((t) => !isYoomoneyIncoming(t))
       .map((t) => {
         const isIncome = t.direction === 'incoming'
         const full = (t.operationAtFull || '').trim()

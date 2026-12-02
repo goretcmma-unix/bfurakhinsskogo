@@ -41,4 +41,5 @@ supabase/functions/yookassa-webhook/*
 !supabase/migrations/
 supabase/migrations/*
 !supabase/migrations/20261129120000_yookassa_sbp.sql
+!supabase/migrations/20261202_yookassa_public_reports.sql
 supabase/.temp/

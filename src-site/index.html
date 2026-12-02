@@ -2123,6 +2123,13 @@
       let currentPage = 1;
       const pageSize = 25;
       let allTransactions = [];
+      let basePublicTransactions = [];
+      let liveYookassaTransactions = [];
+
+      // Публичные константы Supabase (anon-ключ и так отдаётся браузеру).
+      const SUPABASE_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co';
+      const YOOKASSA_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliZ3hmZXdiaGp2dGdka2x6aWhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzQxNDMsImV4cCI6MjEwOTgxMDE0M30.TNtI-728-qIjKxBGhVi0Ckrfug1ogL-t0hHtODTtfAA';
+      const YOOKASSA_FUNCTION_URL = SUPABASE_URL + '/functions/v1/create-yookassa-payment';
 
       function categoryFromDescription(description) {
         const raw = String(description || '').trim();
@@ -2159,6 +2166,8 @@
           category = canonicalDonationCategory(category);
           if (!isExpense) category = 'Благотворительные пожертвования';
           return {
+            id: t?.id || '',
+            payment_id: t?.payment_id || '',
             date: t?.date || '',
             time: t?.time || '',
             type: isExpense ? 'expense' : 'income',
@@ -2200,6 +2209,72 @@
         try { if (typeof updateChartData === 'function') updateChartData(currentPeriod); } catch (e) { console.warn('[public-site] updateChartData error:', e); }
       }
 
+      function applyCombinedTransactions() {
+        const base = Array.isArray(basePublicTransactions) ? basePublicTransactions : [];
+        const live = Array.isArray(liveYookassaTransactions) ? liveYookassaTransactions : [];
+        const seen = new Set();
+        const merged = [];
+        const add = (tx) => {
+          const key = tx?.id ? `id:${tx.id}` : (tx?.payment_id ? `pay:${tx.payment_id}` : '');
+          if (key) {
+            if (seen.has(key)) return;
+            seen.add(key);
+          }
+          merged.push(tx);
+        };
+        base.forEach(add);
+        live.forEach(add);
+        applyTransactions(merged);
+      }
+
+      function yookassaRowToTransaction(row) {
+        const parsed = Date.parse(String(row?.paid_at || row?.created_at || ''));
+        const ms = (Number.isFinite(parsed) ? parsed : Date.now()) + 3 * 3600000;
+        const local = new Date(ms);
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+          id: row?.id || '',
+          payment_id: row?.payment_id || '',
+          date: `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}`,
+          time: `${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}`,
+          type: 'income',
+          category: 'Благотворительные пожертвования',
+          description: String(row?.comment || row?.description || 'Благотворительное пожертвование через СБП'),
+          donor: String(row?.donor_name || 'Частное лицо'),
+          amount: Number(row?.amount) || 0,
+          doc: '—'
+        };
+      }
+
+      async function loadLiveYookassa() {
+        try {
+          const params = new URLSearchParams({
+            select: 'id,payment_id,amount,currency,donor_name,comment,description,paid_at,created_at',
+            paid: 'eq.true',
+            status: 'eq.succeeded',
+            order: 'paid_at.desc',
+            limit: '200'
+          });
+          const resp = await fetch(`${SUPABASE_URL}/rest/v1/yookassa_payments?${params.toString()}`, {
+            headers: {
+              apikey: YOOKASSA_ANON_KEY,
+              Authorization: `Bearer ${YOOKASSA_ANON_KEY}`,
+              Accept: 'application/json'
+            },
+            cache: 'no-store'
+          });
+          if (!resp.ok) return false;
+          const rows = await resp.json();
+          if (!Array.isArray(rows)) return false;
+          liveYookassaTransactions = rows.map(yookassaRowToTransaction);
+          applyCombinedTransactions();
+          return true;
+        } catch (e) {
+          console.warn('[public-site] live yookassa load failed:', e?.message || e);
+          return false;
+        }
+      }
+
       function readCachedPublicData() {
         try {
           const raw = localStorage.getItem(PUBLIC_CACHE_KEY);
@@ -2238,7 +2313,8 @@
         try {
           const localTxns = await loadLocalDataJson();
           if (localTxns && localTxns.length > 0) {
-            applyTransactions(localTxns);
+            basePublicTransactions = localTxns;
+            applyCombinedTransactions();
             writeCachedPublicData(localTxns);
             return true;
           }
@@ -2254,7 +2330,11 @@
       async function refreshPublicData(silent) {
         try {
           const ok = await loadPublicData({ background: !!silent });
-          if (!ok) return;
+          // Оплаченные платежи ЮKassa подмешиваем напрямую из Supabase:
+          // статический data.json обновляется по расписанию и может отставать.
+          await loadLiveYookassa();
+          const hasLive = Array.isArray(liveYookassaTransactions) && liveYookassaTransactions.length > 0;
+          if (!ok && !hasLive) return;
           if (typeof renderStats === 'function') renderStats();
           if (silent) {
             try { if (typeof updateChartData === 'function') updateChartData(currentPeriod); } catch (e) {}
@@ -2300,21 +2380,28 @@
         // 2) Загружаем данные только из same-origin data.json; при сбое — localStorage-кэш
         const localTxns = await loadLocalDataJson();
         if (localTxns && localTxns.length > 0) {
-          try { applyTransactions(localTxns); writeCachedPublicData(localTxns); } catch (e) { console.warn('[public-site] local data apply failed:', e); }
+          try { basePublicTransactions = localTxns; applyCombinedTransactions(); writeCachedPublicData(localTxns); } catch (e) { console.warn('[public-site] local data apply failed:', e); }
         } else {
           const cached = readCachedPublicData();
           if (cached) {
-            try { applyTransactions(cached); } catch (e) { console.warn('[public-site] cache apply failed:', e); }
+            try { basePublicTransactions = cached; applyCombinedTransactions(); } catch (e) { console.warn('[public-site] cache apply failed:', e); }
           }
         }
         try { if (typeof renderStats === 'function') renderStats(); } catch (e) { console.error(e); }
         try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
 
+        // Оплаченные платежи ЮKassa подтягиваем сразу, не дожидаясь обновления data.json.
+        void loadLiveYookassa().then((loaded) => {
+          if (!loaded) return;
+          try { if (typeof renderStats === 'function') renderStats(); } catch (e) { console.error(e); }
+          try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
+        });
+
         window.addEventListener('load', () => {
           try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
         });
 
-        // 3) Фоновое обновление только из data.json/localStorage
+        // 3) Фоновое обновление: data.json/localStorage + оплаченные ЮKassa
         setInterval(() => { void refreshPublicData(true); }, 15000);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') void refreshPublicData(true);
@@ -3173,9 +3260,6 @@ requestAnimationFrame(() => {
         const errorEl = document.getElementById('donateError');
         const sub = document.getElementById('donateSub');
         const formBody = document.getElementById('donateFormBody');
-        const YOOKASSA_FUNCTION_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co/functions/v1/create-yookassa-payment';
-        const YOOKASSA_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliZ3hmZXdiaGp2dGdka2x6aWhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzQxNDMsImV4cCI6MjEwOTgxMDE0M30.TNtI-728-qIjKxBGhVi0Ckrfug1ogL-t0hHtODTtfAA';
-        const SUPABASE_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co';
         if (!overlay) return;
 
         let donateBusy = false;

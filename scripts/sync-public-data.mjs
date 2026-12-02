@@ -16,7 +16,8 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
 }
 
 const endpoint = new URL('/rest/v1/public_transactions', SUPABASE_URL);
-endpoint.searchParams.set('select', 'date,time,type,category,description,donor,amount,doc');
+// id нужен сайту для дедупликации live-платежей ЮKassa с data.json.
+endpoint.searchParams.set('select', 'id,date,time,type,category,description,donor,amount,doc');
 // Вторичная сортировка по времени: без неё строки с одинаковой датой
 // возвращаются в случайном порядке и data.json шумит в каждом коммите.
 endpoint.searchParams.set('order', 'date.desc,time.desc');
@@ -56,6 +57,7 @@ const normalized = data.map((row) => {
   const sourceDescription = row?.description ?? '';
   const registryPayment = isRegistryPayment(sourceDescription);
   return {
+    id: row?.id ?? null,
     date: row?.date ?? '',
     time: row?.time ?? '',
     type: row?.type ?? '',

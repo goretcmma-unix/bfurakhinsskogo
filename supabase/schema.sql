@@ -401,22 +401,52 @@ grant select on public.monthly_stats to authenticated;
 -- ═══════════════════════════════════════════════════════════════
 drop view if exists public.public_stats;
 create view public.public_stats as
+with all_rows as (
+  select t.type, t.amount
+  from public.transactions t
+  where t.is_public = true
+    and coalesce(t.data_source, '') <> 'yookassa'
+
+  union all
+
+  select 'income'::text as type, y.amount
+  from public.yookassa_payments y
+  where y.paid = true
+    and y.status = 'succeeded'
+)
 select
   coalesce(sum(case when type = 'income'  then amount else 0 end), 0) as donations,
   coalesce(sum(case when type = 'expense' then amount else 0 end), 0) as expenses,
   coalesce(sum(case when type = 'income'  then amount else -amount end), 0) as balance,
   count(*) as operations
-from public.transactions
-where is_public = true;
+from all_rows;
 
 drop view if exists public.public_monthly;
 create view public.public_monthly as
+with all_rows as (
+  select t.transaction_date as happened_at, t.type, t.amount
+  from public.transactions t
+  where t.is_public = true
+    and coalesce(t.data_source, '') <> 'yookassa'
+
+  union all
+
+  select
+    coalesce(y.paid_at, y.created_at) as happened_at,
+    'income'::text as type,
+    y.amount
+  from public.yookassa_payments y
+  where y.paid = true
+    and y.status = 'succeeded'
+)
 select
-  to_char(date_trunc('month', transaction_date), 'YYYY-MM') as month,
+  to_char(
+    date_trunc('month', happened_at at time zone 'Europe/Moscow'),
+    'YYYY-MM'
+  ) as month,
   coalesce(sum(case when type = 'income'  then amount else 0 end), 0) as donations,
   coalesce(sum(case when type = 'expense' then amount else 0 end), 0) as expenses
-from public.transactions
-where is_public = true
+from all_rows
 group by 1
 order by 1;
 
@@ -438,7 +468,32 @@ select
   t.is_public
 from public.transactions t
 left join public.categories c on c.id = t.category_id
-where t.is_public = true;
+where t.is_public = true
+  and coalesce(t.data_source, '') <> 'yookassa'
+
+union all
+
+select
+  y.id,
+  to_char(coalesce(y.paid_at, y.created_at) at time zone 'Europe/Moscow', 'YYYY-MM-DD') as date,
+  to_char(coalesce(y.paid_at, y.created_at) at time zone 'Europe/Moscow', 'HH24:MI') as time,
+  'income'::text as type,
+  null::uuid as category_id,
+  'Благотворительные пожертвования'::text as category,
+  coalesce(
+    nullif(y.comment, ''),
+    nullif(y.description, ''),
+    'Благотворительное пожертвование через СБП'
+  ) as description,
+  coalesce(nullif(y.donor_name, ''), 'Частное лицо') as donor,
+  y.amount,
+  null::text as doc,
+  'missing'::text as document_status,
+  'sbp'::text as payment_method,
+  true as is_public
+from public.yookassa_payments y
+where y.paid = true
+  and y.status = 'succeeded';
 
 grant select on public.public_transactions to anon, authenticated;
 
