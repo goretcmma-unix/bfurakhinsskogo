@@ -1964,6 +1964,11 @@
         .hero-reports-mobile { font-size: 14px; color: var(--muted-strong); text-align: center; text-decoration: none; border: none; background: none; padding: 4px 0; display: block; width: 100%; max-width: 360px; transform: translateY(56px); }
         .hero-reports-mobile:hover { color: var(--text-soft); }
       }
+
+      /* ===== Hero: узкие большие телефоны (481px–660px) ===== */
+      @media (min-width: 481px) and (max-width: 660px) {
+        .hero-image { object-position: calc(20% + (660px - 100vw) * 0.9) top; }
+      }
     </style>
     <script>
       // Защита контента: блокируем выделение и копирование мышью/клавиатурой.
