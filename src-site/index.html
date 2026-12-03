@@ -1862,7 +1862,7 @@
 
       /* ===== Hero: large phones / small tablets (481px–767px) ===== */
       @media (min-width: 481px) and (max-width: 767px) {
-        .hero { padding: 20px 0 0; min-height: 75vh; min-height: 75svh; display: flex; align-items: stretch; background: #0A0D0D; }
+        .hero { padding: 20px 0 56px; min-height: 75vh; min-height: 75svh; display: flex; align-items: stretch; background: #0A0D0D; }
         .hero .container { position: relative; z-index: 1; width: 100%; height: 100%; padding: 0; }
         .hero-grid { position: relative; height: 100%; min-height: 100%; display: block; gap: 0; }
         .hero-visual {
@@ -1884,7 +1884,13 @@
           -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
           mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
         }
-        .hero-image { object-position: left top; transform: scale(1.28); transform-origin: left top; }
+        .hero-image {
+          object-position: left top;
+          transform: scale(1.28);
+          transform-origin: left top;
+          -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+          mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+        }
         /* Десктопные градиенты hero-visual::after (строки 341-352), применены к фото */
         .hero-visual::after {
           content: '';
@@ -1955,8 +1961,8 @@
         .hero-urgent-mobile-meta { font-size: 12px; color: var(--text-soft); }
         .hero-urgent-mobile-meta strong { color: var(--text); font-weight: 600; }
 
-        .hero-donate-mobile { width: 100%; max-width: 360px; justify-content: center; padding: 16px 24px; font-size: 16px; border-radius: 14px; }
-        .hero-reports-mobile { font-size: 14px; color: var(--muted-strong); text-align: center; text-decoration: none; border: none; background: none; padding: 4px 0; display: block; width: 100%; max-width: 360px; }
+        .hero-donate-mobile { width: 100%; max-width: 360px; justify-content: center; padding: 16px 24px; font-size: 16px; border-radius: 14px; transform: translateY(56px); }
+        .hero-reports-mobile { font-size: 14px; color: var(--muted-strong); text-align: center; text-decoration: none; border: none; background: none; padding: 4px 0; display: block; width: 100%; max-width: 360px; transform: translateY(56px); }
         .hero-reports-mobile:hover { color: var(--text-soft); }
       }
     </style>
