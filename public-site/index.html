@@ -776,6 +776,7 @@
 
       /* ===== HERO DESKTOP: фото на всю ширину, текст справа ===== */
       @media (min-width: 1025px) {
+        .hero { min-height: 680px; height: auto; }
         .hero-grid {
           position: static;
         }
@@ -1655,7 +1656,8 @@
         .hero {
           position: relative;
           padding: 0;
-          min-height: 100vh;
+          min-height: 680px;
+          height: auto;
           overflow: visible;
           scroll-margin-top: 92px;
           background: #061E1C;
@@ -1858,7 +1860,7 @@
              с запасом левее текстовой колонки (её левый край ~52–55vw).
              Сдвигаем содержимое внутри кадра, чтобы маска-градиент
              не уезжала вместе с фото и не гасила саму коробку. */
-          object-position: clamp(-900px, calc(47vw - 80vh - 40px), 0px) top !important;
+          object-position: clamp(-900px, calc(47vw - 40px), 0px) top !important;
           transform: none !important;
           -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
           mask-image: linear-gradient(to right, #000 62%, transparent 100%);
