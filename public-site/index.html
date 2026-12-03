@@ -1827,7 +1827,7 @@
         }
       }
 
-      /* ===== Hero: tablets 768–1200px — cover + сдвиг от высоты окна ===== */
+      /* ===== Hero: tablets 768–1200px — cover + жёсткий сдвиг от высоты окна ===== */
       @media (min-width: 768px) and (max-width: 1200px) {
         .hero-visual {
           left: 0 !important;
@@ -1850,8 +1850,12 @@
           max-width: none !important;
           max-height: none !important;
           object-fit: cover !important;
-          /* Чем больше высота окна (vh), тем сильнее кадр уходит влево. */
-          object-position: clamp(-800px, calc(50vw - 80vh), 0px) top !important;
+          /* Чем больше высота окна (vh), тем сильнее фото уходит влево.
+             Правый край коробки держится около (47vw - 40px), то есть
+             с запасом левее текстовой колонки (её левый край ~52–55vw).
+             Сдвигаем содержимое внутри кадра, чтобы маска-градиент
+             не уезжала вместе с фото и не гасила саму коробку. */
+          object-position: clamp(-900px, calc(47vw - 80vh - 40px), 0px) top !important;
           transform: none !important;
           -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
           mask-image: linear-gradient(to right, #000 62%, transparent 100%);
