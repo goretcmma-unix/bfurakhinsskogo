@@ -1967,7 +1967,10 @@
 
       /* ===== Hero: узкие большие телефоны (481px–660px) ===== */
       @media (min-width: 481px) and (max-width: 660px) {
-        .hero-image { object-position: calc(20% + (660px - 100vw) * 0.9) top; }
+        .hero-image {
+          margin-left: clamp(-70px, -10vw, -20px);
+          width: calc(100% + 70px);
+        }
       }
     </style>
     <script>
