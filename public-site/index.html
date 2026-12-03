@@ -776,7 +776,6 @@
 
       /* ===== HERO DESKTOP: фото на всю ширину, текст справа ===== */
       @media (min-width: 1025px) {
-        .hero { min-height: max(620px, 100vh); }
         .hero-grid {
           position: static;
         }
@@ -798,9 +797,9 @@
         }
         .hero-text {
           position: absolute;
-          top: clamp(88px, 12%, 120px);
+          top: 100px;
           right: 0;
-          bottom: clamp(40px, 8%, 80px);
+          bottom: 80px;
           z-index: 2;
           text-align: left;
           width: 44%;
@@ -808,9 +807,6 @@
           padding-right: 40px;
           box-sizing: border-box;
           overflow: visible;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
         }
       }
 
@@ -1659,7 +1655,7 @@
         .hero {
           position: relative;
           padding: 0;
-          min-height: max(620px, 100vh);
+          min-height: 100vh;
           overflow: visible;
           scroll-margin-top: 92px;
           background: #061E1C;
@@ -1710,21 +1706,18 @@
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
         .hero-text {
           position: absolute !important;
-          top: clamp(96px, 12%, 132px) !important;
+          top: clamp(104px, 9vw, 132px) !important;
           right: 0 !important;
           left: auto !important;
-          bottom: clamp(24px, 6%, 56px) !important;
+          bottom: auto !important;
           width: min(45%, 560px) !important;
           max-width: min(45%, 560px) !important;
-          padding: 0 clamp(20px, 4vw, 48px) 0 0 !important;
+          padding: 0 clamp(20px, 4vw, 48px) clamp(24px, 3vw, 40px) 0 !important;
           margin: 0 0 0 auto !important;
           box-sizing: border-box;
           z-index: 3 !important;
           overflow: visible !important;
           text-align: left;
-          display: flex !important;
-          flex-direction: column;
-          justify-content: center;
         }
         .hero h1,
         .hero .hero-title-desktop {
