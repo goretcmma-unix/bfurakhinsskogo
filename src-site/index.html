@@ -1790,9 +1790,9 @@
         }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
-          padding: 11px 14px !important;
-          font-size: 13px !important;
-          gap: 6px !important;
+          padding: 12px 18px !important;
+          font-size: 14px !important;
+          gap: 8px !important;
         }
       }
 
@@ -1816,13 +1816,16 @@
         .hero-actions {
           flex-direction: column !important;
           align-items: flex-start !important;
-          gap: 12px !important;
+          gap: 14px !important;
         }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
           width: auto !important;
-          min-width: 240px;
-          max-width: 260px;
+          min-width: 270px;
+          max-width: 320px;
+          padding: 15px 22px !important;
+          font-size: 16px !important;
+          gap: 9px !important;
           justify-content: center;
         }
       }
@@ -1859,6 +1862,15 @@
           transform: none !important;
           -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
           mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+        }
+        .hero h1,
+        .hero .hero-title-desktop {
+          font-size: clamp(40px, calc(4.2vw + 10px), 52px) !important;
+          line-height: 1.06;
+        }
+        .hero-actions .btn-primary,
+        .hero-actions .btn-outline {
+          line-height: 1.2 !important;
         }
       }
 
