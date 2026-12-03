@@ -1881,6 +1881,8 @@
           background: transparent;
           border-radius: 0;
           overflow: hidden;
+          -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
         }
         .hero-image-wrap::after {
           content: '';
@@ -1901,7 +1903,7 @@
           width: 100%;
           max-width: none;
           box-sizing: border-box;
-          padding: 0 0 180px;
+          padding: 0 0 160px;
           display: flex;
           flex-direction: column;
           min-height: calc(75vh - 20px);
@@ -1915,12 +1917,12 @@
         .hero-title-block-mobile {
           display: flex; flex-direction: column; align-items: flex-start;
           align-self: flex-end;
-          width: fit-content; max-width: 72%;
+          width: min-content; max-width: min-content;
           margin: -24px 24px 14px;
           transform: none;
         }
         .hero-title-mobile {
-          display: block; text-align: left; margin: 0; width: auto; max-width: 100%;
+          display: block; text-align: left; margin: 0; width: max-content; max-width: 100%;
           font-size: clamp(32px, 6.2vw, 40px); line-height: 1.08; font-weight: 800;
         }
         .hero-title-mobile .hero-title-white { color: var(--text); -webkit-text-fill-color: var(--text); background: none; }
@@ -1931,14 +1933,14 @@
         .hero p.hero-sub-mobile {
           display: block; font-size: clamp(14px, 2.6vw, 16px); color: var(--text-soft);
           margin: 8px 0 0; padding-left: 2px; line-height: 1.45;
-          white-space: normal; text-align: left; width: auto; max-width: 100%;
+          white-space: normal; text-align: left; width: 100%; max-width: 100%; box-sizing: border-box;
         }
 
         .hero-bottom-mobile {
           position: absolute;
           left: 0; right: 0; bottom: 0;
           display: flex; flex-direction: column; align-items: center; gap: 12px;
-          padding: 20px 24px 24px;
+          padding: 16px 24px 16px;
           background: linear-gradient(to top, #0A0D0D 0%, #0A0D0D 45%, rgba(10,13,13,0.85) 72%, rgba(10,13,13,0.35) 90%, transparent 100%);
         }
         .hero-urgent-mobile { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 360px; }
