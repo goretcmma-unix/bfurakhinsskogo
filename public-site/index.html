@@ -1804,7 +1804,7 @@
           left: clamp(-320px, calc((100vw - 950px) * 0.7), -120px) !important;
         }
         .hero-image-wrap {
-          transform: translateX(clamp(-180px, calc(30vw - 410px), -120px)) !important;
+          transform: translateX(clamp(-90px, calc(20vw - 280px), -70px)) !important;
         }
         .hero-image {
           transform: scale(1.08);
@@ -1815,9 +1815,48 @@
           max-width: 340px !important;
           padding-right: 24px !important;
         }
-        .hero h1,
-        .hero .hero-title-desktop {
-          font-size: clamp(28px, 3.8vw, 36px) !important;
+        .hero-title-desktop,
+        .hero p:not(.hero-sub-mobile) {
+          display: none !important;
+        }
+        .hero-title-block-mobile {
+          display: flex !important;
+          flex-direction: column;
+          align-items: flex-start;
+          width: fit-content;
+          max-width: 340px;
+          margin: -20px 0 14px;
+          transform: none !important;
+        }
+        .hero-title-mobile {
+          display: block;
+          text-align: left;
+          margin: 0;
+          font-size: clamp(36px, 4vw, 42px);
+          line-height: 1.08;
+          font-weight: 800;
+        }
+        .hero-title-mobile .hero-title-white {
+          color: var(--text);
+          -webkit-text-fill-color: var(--text);
+          background: none;
+        }
+        .hero-title-mobile .accent-line {
+          background: linear-gradient(135deg, var(--accent) 0%, #2FC4BC 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        .hero p.hero-sub-mobile {
+          display: block;
+          font-size: clamp(14px, 2vw, 16px);
+          color: var(--text-soft);
+          margin: 8px 0 0;
+          padding-left: 2px;
+          line-height: 1.4;
+          text-align: left;
+          width: 100%;
+          max-width: 100%;
         }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
