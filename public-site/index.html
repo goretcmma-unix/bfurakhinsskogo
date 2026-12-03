@@ -776,6 +776,7 @@
 
       /* ===== HERO DESKTOP: фото на всю ширину, текст справа ===== */
       @media (min-width: 1025px) {
+        .hero { min-height: 100vh; min-height: 100svh; }
         .hero-grid {
           position: static;
         }
@@ -797,9 +798,9 @@
         }
         .hero-text {
           position: absolute;
-          top: 100px;
+          top: clamp(88px, 10vh, 120px);
           right: 0;
-          bottom: 80px;
+          bottom: clamp(40px, 6vh, 80px);
           z-index: 2;
           text-align: left;
           width: 44%;
@@ -807,6 +808,9 @@
           padding-right: 40px;
           box-sizing: border-box;
           overflow: visible;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
         }
       }
 
@@ -1706,18 +1710,21 @@
         .hero-grid { position: static; overflow: visible; min-height: inherit; }
         .hero-text {
           position: absolute !important;
-          top: clamp(104px, 9vw, 132px) !important;
+          top: clamp(96px, 10vh, 132px) !important;
           right: 0 !important;
           left: auto !important;
-          bottom: auto !important;
+          bottom: clamp(24px, 4vh, 48px) !important;
           width: min(45%, 560px) !important;
           max-width: min(45%, 560px) !important;
-          padding: 0 clamp(20px, 4vw, 48px) clamp(24px, 3vw, 40px) 0 !important;
+          padding: 0 clamp(20px, 4vw, 48px) 0 0 !important;
           margin: 0 0 0 auto !important;
           box-sizing: border-box;
           z-index: 3 !important;
           overflow: visible !important;
           text-align: left;
+          display: flex !important;
+          flex-direction: column;
+          justify-content: center;
         }
         .hero h1,
         .hero .hero-title-desktop {
