@@ -1884,20 +1884,18 @@
           -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
           mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
         }
-        .hero-image-wrap::after {
+        .hero-image { object-position: left top; transform: scale(1.28); transform-origin: left top; }
+        /* Десктопные градиенты hero-visual::after (строки 341-352), применены к фото */
+        .hero-visual::after {
           content: '';
           position: absolute;
-          left: 0; right: 0; bottom: 0;
-          height: 80px;
-          z-index: 1;
+          inset: 0;
+          background:
+            linear-gradient(to right, rgba(11,13,13,0) 0%, rgba(11,13,13,0) 22%, rgba(11,13,13,0.03) 31%, rgba(11,13,13,0.06) 40%, rgba(11,13,13,0.13) 49%, rgba(11,13,13,0.22) 58%, rgba(11,13,13,0.37) 67%, rgba(11,13,13,0.55) 76%, rgba(11,13,13,0.72) 83%, rgba(11,13,13,0.88) 90%, rgba(11,13,13,0.96) 96%, var(--bg) 100%),
+            linear-gradient(to top, var(--bg) 0%, rgba(11,13,13,0.94) 3%, rgba(11,13,13,0.85) 7%, rgba(11,13,13,0.72) 14%, rgba(11,13,13,0.56) 20%, rgba(11,13,13,0.4) 26%, rgba(11,13,13,0.24) 31%, rgba(11,13,13,0.1) 35%, rgba(11,13,13,0) 38%);
           pointer-events: none;
-          background: linear-gradient(to bottom,
-            rgba(10,13,13,0) 0%,
-            rgba(10,13,13,0.6) 60%,
-            var(--bg) 100%);
+          z-index: 1;
         }
-        .hero-image { object-position: left top; transform: scale(1.28); transform-origin: left top; }
-        .hero-visual::after { background: none; }
 
         .hero-text {
           position: relative;
