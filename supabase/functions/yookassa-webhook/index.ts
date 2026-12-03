@@ -255,7 +255,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
       comment: comment || draft?.comment || "",
       description: draft?.description ?? "Благотворительное пожертвование на уставную деятельность",
       confirmation_url: draft?.confirmation_url ?? payment?.confirmation?.confirmation_url ?? null,
-      payment_method: payment?.payment_method ?? null,
       metadata: payment?.metadata ?? draft?.metadata ?? {},
       raw: payment,
     };
