@@ -1768,8 +1768,28 @@
           left: clamp(-250px, calc((100vw - 1050px) * 0.55), -70px) !important;
         }
         .hero-image {
+          object-position: clamp(-220px, calc(28vw - 310px), -40px) top !important;
           transform: scale(1.05);
           transform-origin: left bottom;
+        }
+        .hero-text {
+          width: min(44%, 520px) !important;
+          max-width: min(44%, 520px) !important;
+          padding-right: clamp(20px, 3.5vw, 40px) 0 clamp(20px, 3vw, 30px) 0 !important;
+        }
+        .hero h1,
+        .hero .hero-title-desktop {
+          font-size: clamp(30px, 4vw, 44px) !important;
+        }
+        .hero-actions {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
+        }
+        .hero-actions .btn-primary,
+        .hero-actions .btn-outline {
+          width: 240px !important;
+          flex: 0 0 auto !important;
         }
       }
 
