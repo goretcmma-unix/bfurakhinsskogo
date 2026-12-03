@@ -1888,10 +1888,13 @@
           content: '';
           position: absolute;
           left: 0; right: 0; bottom: 0;
-          height: 160px;
+          height: 80px;
           z-index: 1;
           pointer-events: none;
-          background: linear-gradient(to bottom, rgba(7,19,16,0) 0%, rgba(7,19,16,0.2) 30%, rgba(7,19,16,0.55) 60%, rgba(7,19,16,0.85) 82%, #071310 100%);
+          background: linear-gradient(to bottom,
+            rgba(10,13,13,0) 0%,
+            rgba(10,13,13,0.6) 60%,
+            var(--bg) 100%);
         }
         .hero-image { object-position: left top; transform: scale(1.28); transform-origin: left top; }
         .hero-visual::after { background: none; }
@@ -1903,7 +1906,7 @@
           width: 100%;
           max-width: none;
           box-sizing: border-box;
-          padding: 0 0 320px;
+          padding: 0 0 400px;
           display: flex;
           flex-direction: column;
           min-height: calc(75vh - 20px);
