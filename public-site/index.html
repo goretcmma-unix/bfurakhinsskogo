@@ -1811,14 +1811,15 @@
           transform-origin: left bottom;
         }
         .hero-text {
-          position: relative !important;
+          position: absolute !important;
           z-index: 3 !important;
+          right: 40px !important;
+          left: auto !important;
           width: min(44%, 460px) !important;
           max-width: 44% !important;
-          margin-left: auto !important;
           align-items: flex-start !important;
           text-align: left !important;
-          padding-right: 24px !important;
+          padding-right: 0 !important;
         }
         .hero-title-desktop,
         .hero p:not(.hero-sub-mobile) {
@@ -1830,7 +1831,7 @@
           align-items: flex-start;
           width: fit-content;
           max-width: 100%;
-          margin: -20px 0 14px;
+          margin: -20px 0 14px !important;
           transform: none !important;
         }
         .hero-title-mobile {
@@ -1863,6 +1864,11 @@
           white-space: normal;
           width: 100%;
           max-width: 100%;
+        }
+        .hero-badge {
+          display: inline-flex !important;
+          width: fit-content !important;
+          white-space: nowrap !important;
         }
         .hero-actions {
           flex-direction: column !important;
