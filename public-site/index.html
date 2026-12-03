@@ -1827,7 +1827,7 @@
         }
       }
 
-      /* ===== Hero: tablets 768–1200px — размер фото по ширине экрана ===== */
+      /* ===== Hero: tablets 768–1200px — cover + сдвиг от высоты окна ===== */
       @media (min-width: 768px) and (max-width: 1200px) {
         .hero-visual {
           left: 0 !important;
@@ -1845,16 +1845,16 @@
           overflow: hidden !important;
         }
         .hero-image {
-          width: 58vw !important;
-          height: auto !important;
+          width: 100% !important;
+          height: 100% !important;
           max-width: none !important;
           max-height: none !important;
-          object-fit: contain !important;
-          object-position: left top !important;
-          transform: translateX(-3vw) !important;
-          transform-origin: left top !important;
-          -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
-          mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+          object-fit: cover !important;
+          /* Чем больше высота окна (vh), тем сильнее кадр уходит влево. */
+          object-position: clamp(-800px, calc(50vw - 80vh), 0px) top !important;
+          transform: none !important;
+          -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 62%, transparent 100%);
         }
       }
 
