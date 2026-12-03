@@ -1803,18 +1803,21 @@
         .hero-visual, .hero-image-wrap {
           left: clamp(-320px, calc((100vw - 950px) * 0.7), -120px) !important;
         }
+        .hero-image-wrap {
+          transform: translateX(clamp(-180px, calc(30vw - 410px), -120px)) !important;
+        }
         .hero-image {
           transform: scale(1.08);
           transform-origin: left bottom;
         }
         .hero-text {
-          width: min(46%, 500px) !important;
-          max-width: min(46%, 500px) !important;
-          padding-right: clamp(24px, 3.5vw, 32px) !important;
+          width: min(46%, 340px) !important;
+          max-width: 340px !important;
+          padding-right: 24px !important;
         }
         .hero h1,
         .hero .hero-title-desktop {
-          font-size: clamp(30px, 4.4vw, 42px) !important;
+          font-size: clamp(28px, 3.8vw, 36px) !important;
         }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
