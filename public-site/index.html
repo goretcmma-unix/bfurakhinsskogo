@@ -1801,18 +1801,23 @@
 
       @media (min-width: 768px) and (max-width: 1100px) {
         .hero-visual, .hero-image-wrap {
-          left: clamp(-320px, calc((100vw - 950px) * 0.7), -120px) !important;
+          left: clamp(-320px, calc((100vw - 1100px) * 0.7), -120px) !important;
         }
         .hero-image-wrap {
-          transform: translateX(clamp(-90px, calc(20vw - 280px), -70px)) !important;
+          transform: translateX(clamp(-160px, calc(28vw - 360px), -40px)) !important;
         }
         .hero-image {
           transform: scale(1.08);
           transform-origin: left bottom;
         }
         .hero-text {
-          width: min(46%, 340px) !important;
-          max-width: 340px !important;
+          position: relative !important;
+          z-index: 3 !important;
+          width: min(44%, 460px) !important;
+          max-width: 44% !important;
+          margin-left: auto !important;
+          align-items: flex-start !important;
+          text-align: left !important;
           padding-right: 24px !important;
         }
         .hero-title-desktop,
@@ -1824,7 +1829,7 @@
           flex-direction: column;
           align-items: flex-start;
           width: fit-content;
-          max-width: 340px;
+          max-width: 100%;
           margin: -20px 0 14px;
           transform: none !important;
         }
@@ -1832,7 +1837,7 @@
           display: block;
           text-align: left;
           margin: 0;
-          font-size: clamp(36px, 4vw, 42px);
+          font-size: clamp(30px, 3.8vw, 44px);
           line-height: 1.08;
           font-weight: 800;
         }
@@ -1851,15 +1856,24 @@
           display: block;
           font-size: clamp(14px, 2vw, 16px);
           color: var(--text-soft);
-          margin: 8px 0 0;
+          margin: 8px 0 12px;
           padding-left: 2px;
           line-height: 1.4;
           text-align: left;
+          white-space: normal;
           width: 100%;
           max-width: 100%;
         }
+        .hero-actions {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 12px !important;
+          width: fit-content;
+        }
         .hero-actions .btn-primary,
         .hero-actions .btn-outline {
+          width: 230px !important;
+          flex: 0 0 auto !important;
           padding: 12px 18px !important;
           font-size: 14px !important;
           gap: 8px !important;
