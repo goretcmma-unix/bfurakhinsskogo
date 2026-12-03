@@ -1827,6 +1827,37 @@
         }
       }
 
+      /* ===== Hero: tablets 768–1200px — размер фото по ширине экрана ===== */
+      @media (min-width: 768px) and (max-width: 1200px) {
+        .hero-visual {
+          left: 0 !important;
+          right: 0 !important;
+          width: 100% !important;
+        }
+        .hero-image-wrap {
+          left: 0 !important;
+          top: 0 !important;
+          right: auto !important;
+          bottom: auto !important;
+          width: 100% !important;
+          max-width: none !important;
+          height: 100% !important;
+          overflow: hidden !important;
+        }
+        .hero-image {
+          width: 58vw !important;
+          height: auto !important;
+          max-width: none !important;
+          max-height: none !important;
+          object-fit: contain !important;
+          object-position: left top !important;
+          transform: translateX(-3vw) !important;
+          transform-origin: left top !important;
+          -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+        }
+      }
+
       /* ===== Landscape smartphone ===== */
       @media (orientation: landscape) and (max-height: 540px) {
         html, body { overflow-x: clip; max-width: 100%; }
