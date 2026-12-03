@@ -1,3 +1,4 @@
+# Builds src-site -> public-site and deploys it to GitHub Pages.
 name: Deploy static content to Pages
 
 on:
