@@ -88,6 +88,18 @@ function toMoscowWallClock(iso: string | undefined): string {
   return new Date(ms).toISOString().replace(/\.\d{3}Z$/, "+00:00");
 }
 
+function normalizePaidAt(payment: Record<string, any> | null | undefined): string | null {
+  const candidates = [payment?.captured_at, payment?.created_at, new Date().toISOString()];
+  for (const value of candidates) {
+    if (typeof value === "string" && value.trim()) {
+      const parsed = Date.parse(value);
+      if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+    }
+  }
+  return null;
+}
+
+
 /**
  * Владелец/активный участник фонда нужен только для необязательной записи в
  * transactions (там user_id NOT NULL). Если строки в user_funds нет — это не
@@ -230,7 +242,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ error: "invalid_amount" }, 502);
     }
     const paidAt = normalizePaidAt(payment);
-    const draftId = (typeof draftRow?.id === "string" && draftRow.id) ? draftRow.id : paymentId;
+    const draftId = (typeof draft?.id === "string" && draft.id) ? draft.id : paymentId;
     const row = {
       id: draftId,
       payment_id: paymentId,
@@ -238,13 +250,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
       paid: true,
       paid_at: paidAt,
       amount,
-      currency: payment?.amount?.currency ?? draftRow?.currency ?? "RUB",
+      currency: payment?.amount?.currency ?? draft?.currency ?? "RUB",
       donor_name: donorName,
-      comment: comment || draftRow?.comment || "",
-      description: draftRow?.description ?? "Благотворительное пожертвование на уставную деятельность",
-      confirmation_url: draftRow?.confirmation_url ?? payment?.confirmation?.confirmation_url ?? null,
+      comment: comment || draft?.comment || "",
+      description: draft?.description ?? "Благотворительное пожертвование на уставную деятельность",
+      confirmation_url: draft?.confirmation_url ?? payment?.confirmation?.confirmation_url ?? null,
       payment_method: payment?.payment_method ?? null,
-      metadata: payment?.metadata ?? draftRow?.metadata ?? {},
+      metadata: payment?.metadata ?? draft?.metadata ?? {},
       raw: payment,
     };
     const opRes = await supabase.from("yookassa_payments").upsert(row, { onConflict: "payment_id" });
@@ -253,7 +265,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return json({ error: "db_error", details: opRes.error.message }, 500);
     }
     const savedPaymentId = paymentId;
-    let transactionId: string | null = draftRow?.transaction_id ?? null;
+    let transactionId: string | null = draft?.transaction_id ?? null;
     try {
       const userId = await resolveFundUserId(supabase);
       if (userId) {
