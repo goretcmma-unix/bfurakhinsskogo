@@ -2022,52 +2022,6 @@
         .hero .hero-title-mobile { font-size: clamp(28px, 6vw, 38px); }
         .hero p.hero-sub-mobile { max-width: 200px; }
       }
-
-      /* ===== Hero: vertical squish protection (max-height: 700px) ===== */
-      @media (max-height: 700px) {
-        .hero {
-          min-height: max(420px, 100vh);
-          height: auto;
-        }
-        .hero .hero-badge {
-          margin-bottom: clamp(12px, 2vh, 20px) !important;
-        }
-        .hero h1,
-        .hero .hero-title-desktop,
-        .hero .hero-title-mobile {
-          font-size: clamp(28px, 6vmin, 56px) !important;
-          margin-bottom: clamp(16px, 3vh, 24px) !important;
-        }
-        .hero p.hero-sub-mobile {
-          margin-top: clamp(6px, 1.5vh, 12px) !important;
-          margin-bottom: clamp(12px, 2vh, 18px) !important;
-        }
-        .hero-text {
-          padding-bottom: clamp(24px, 4vh, 60px) !important;
-        }
-        .hero-actions,
-        .hero-bottom-mobile {
-          gap: clamp(6px, 1.5vh, 12px) !important;
-        }
-        .hero-donate-mobile,
-        .hero-reports-mobile {
-          padding: clamp(10px, 2vh, 16px) clamp(16px, 3vw, 24px) !important;
-          transform: translateY(clamp(0px, 2vh, 20px)) !important;
-        }
-      }
-
-      @media (max-height: 650px) {
-        .hero-image-wrap::after {
-          height: 12% !important;
-        }
-      }
-
-      @media (max-height: 420px) {
-        .hero {
-          min-height: 420px !important;
-          height: auto !important;
-        }
-      }
     </style>
     <script>
       // Защита контента: блокируем выделение и копирование мышью/клавиатурой.
