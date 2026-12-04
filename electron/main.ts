@@ -33,9 +33,8 @@ if (app.isPackaged && process.env.NODE_ENV === 'development') {
   app.exit(1)
 }
 
-// Sandbox every renderer process and never use the GPU.
+// Sandbox every renderer process.
 app.enableSandbox()
-app.disableHardwareAcceleration()
 
 const APP_ORIGIN_FILE = pathToFileURL(join(__dirname, '../renderer/index.html')).href
 

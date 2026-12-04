@@ -135,11 +135,12 @@ create index if not exists transactions_type_idx on public.transactions (type);
 create index if not exists transactions_category_id_idx on public.transactions (category_id);
 create index if not exists transactions_bank_txn_id_idx on public.transactions (bank_transaction_id);
 
--- Дедупликация банковских операций (Sber API и др.) по (fund_id, bank_transaction_id)
+-- Дедупликация банковских операций (Sber API и др.) по (fund_id, bank_transaction_id).
+-- Индекс намеренно НЕ частичный: иначе PostgREST не может вывести его
+-- в ON CONFLICT (fund_id, bank_transaction_id) и upsert падает с 42P10.
 drop index if exists public.transactions_sber_dedup_idx;
 create unique index if not exists transactions_sber_dedup_idx
-  on public.transactions (fund_id, bank_transaction_id)
-  where bank_transaction_id is not null;
+  on public.transactions (fund_id, bank_transaction_id);
 
 -- ═══════════════════════════════════════════════════════════════
 -- 5. ДОКУМЕНТЫ (documents)
@@ -281,12 +282,16 @@ create or replace function public.current_fund_id()
 returns uuid
 language sql
 stable
+security definer
+set search_path = public
 as $$
   select coalesce(
     (select fund_id from public.user_funds where user_id = auth.uid() and is_active = true limit 1),
     '00000000-0000-0000-0000-000000000001'::uuid
   );
 $$;
+
+grant execute on function public.current_fund_id() to anon, authenticated;
 
 -- Политики user_funds
 drop policy if exists "user_funds_auth_all" on public.user_funds;
@@ -351,7 +356,18 @@ from public.funds f
 left join public.transactions t on t.fund_id = f.id
 group by f.id, f.name;
 
-grant select on public.fund_summary to authenticated;
+-- Десктопное приложение читает дашборд через anon key (без логина).
+-- Даём read-only доступ, чтобы "установил, открыл, сразу видишь дашборд".
+grant usage on schema public to anon, authenticated;
+grant select on table public.funds to anon, authenticated;
+grant select on table public.categories to anon, authenticated;
+grant select on table public.bank_accounts to anon, authenticated;
+grant select on table public.transactions to anon, authenticated;
+grant select on table public.documents to anon, authenticated;
+grant select on table public.organization to anon, authenticated;
+grant select on table public.sber_sync_runs to anon, authenticated;
+grant select on table public.yookassa_payments to anon, authenticated;
+grant select on public.fund_summary to anon, authenticated;
 
 drop view if exists public.income_by_source;
 create view public.income_by_source as
