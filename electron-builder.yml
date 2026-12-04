@@ -27,6 +27,7 @@ mac:
   icon: resources/icon.png
   target:
     - dmg
+  artifactName: ${productName}-${version}-${arch}.${ext}
 linux:
   icon: resources/icon.png
   target:
