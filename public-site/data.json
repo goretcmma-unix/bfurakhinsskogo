@@ -5225,17 +5225,6 @@
     "doc": null
   },
   {
-    "id": "42c27c41-9c95-4c87-a1e3-6b48b7d8be94",
-    "date": "2025-09-26",
-    "time": "14:39",
-    "type": "income",
-    "category": "",
-    "description": "благотворительность;26/09/2025",
-    "donor": "ТАГИРОВ А. У.",
-    "amount": 50,
-    "doc": null
-  },
-  {
     "id": "11ad5e65-cb42-43e8-bfde-d85e3af17b42",
     "date": "2025-09-26",
     "time": "14:39",
@@ -5243,6 +5232,17 @@
     "category": "",
     "description": "благотворительность;26/09/2025",
     "donor": "РАБАДАНОВ Р. О.",
+    "amount": 50,
+    "doc": null
+  },
+  {
+    "id": "42c27c41-9c95-4c87-a1e3-6b48b7d8be94",
+    "date": "2025-09-26",
+    "time": "14:39",
+    "type": "income",
+    "category": "",
+    "description": "благотворительность;26/09/2025",
+    "donor": "ТАГИРОВ А. У.",
     "amount": 50,
     "doc": null
   },
@@ -7084,28 +7084,6 @@
     "doc": null
   },
   {
-    "id": "adfd5a45-a7f4-470f-b56c-89954b4ab476",
-    "date": "2025-04-21",
-    "time": "00:58",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;20/04/2025",
-    "donor": "ГАЙДАРОВА Г. С.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "id": "85c851d0-c4fb-4cf5-b8aa-b13df86bcaa8",
-    "date": "2025-04-21",
-    "time": "00:58",
-    "type": "income",
-    "category": "",
-    "description": "На дом пожар;20/04/2025",
-    "donor": "МАГОМЕДОВА Г. Х.",
-    "amount": 500,
-    "doc": null
-  },
-  {
     "id": "90b7dfe5-d5cd-408a-955c-4d19b6cdeffc",
     "date": "2025-04-21",
     "time": "00:58",
@@ -7125,6 +7103,28 @@
     "description": "Помощь;20/04/2025",
     "donor": "МИРЗАЕВ И. М.",
     "amount": 200,
+    "doc": null
+  },
+  {
+    "id": "adfd5a45-a7f4-470f-b56c-89954b4ab476",
+    "date": "2025-04-21",
+    "time": "00:58",
+    "type": "income",
+    "category": "",
+    "description": "Благотворительность;20/04/2025",
+    "donor": "ГАЙДАРОВА Г. С.",
+    "amount": 200,
+    "doc": null
+  },
+  {
+    "id": "85c851d0-c4fb-4cf5-b8aa-b13df86bcaa8",
+    "date": "2025-04-21",
+    "time": "00:58",
+    "type": "income",
+    "category": "",
+    "description": "На дом пожар;20/04/2025",
+    "donor": "МАГОМЕДОВА Г. Х.",
+    "amount": 500,
     "doc": null
   },
   {
