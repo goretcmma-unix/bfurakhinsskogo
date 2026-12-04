@@ -30,6 +30,9 @@ jobs:
         run: npm ci
 
       - name: Build renderer/main
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       # Собираем оба архитектуры: Intel (x64) и Apple Silicon (arm64).
@@ -67,6 +70,9 @@ jobs:
         run: npm ci
 
       - name: Build renderer/main
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Package Linux
