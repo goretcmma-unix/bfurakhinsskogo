@@ -37,12 +37,12 @@ jobs:
       - name: Package .dmg (x64)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --mac --x64
+        run: npx electron-builder --mac --x64 --publish never
 
       - name: Package .dmg (arm64)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --mac --arm64
+        run: npx electron-builder --mac --arm64 --publish never
 
       - name: Upload .dmg
         uses: actions/upload-artifact@v4
@@ -66,10 +66,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Linux packages
+      - name: Build renderer/main
+        run: npm run build
+
+      - name: Package Linux
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npm run build:linux
+        run: npx electron-builder --linux --publish never
 
       - name: Upload Linux packages
         uses: actions/upload-artifact@v4
