@@ -368,6 +368,9 @@ grant select on table public.organization to anon, authenticated;
 grant select on table public.sber_sync_runs to anon, authenticated;
 grant select on table public.yookassa_payments to anon, authenticated;
 grant select on public.fund_summary to anon, authenticated;
+-- Кнопка-«глазик» в десктопе скрывает/показывает операцию на публичном сайте.
+-- Разрешаем anon менять ТОЛЬКО колонку is_public (не остальные данные).
+grant update (is_public) on table public.transactions to anon, authenticated;
 
 drop view if exists public.income_by_source;
 create view public.income_by_source as
