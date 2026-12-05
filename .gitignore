@@ -54,3 +54,14 @@ supabase/functions/device-auth-init/*
 supabase/functions/device-auth-verify/*
 !supabase/functions/device-auth-verify/index.ts
 supabase/.temp/
+
+
+# Local build artifacts / presentations
+Fond/
+Fond_UrakhinskogoPrice.pdf
+Fond_Urakhinskogo_Presentation_2026.pdf
+Fond_Urakhinskogo_Presentation_2026_v2.pdf
+Fond_Urakhinskogo_Presentation_2026_v3.pdf
+Fond_Urakhinskogo_Presentation_2026_v4.pdf
+Fond_Urakhinskogo_Presentation_2026_v5.pdf
+Fond_Urakhinskogo_Presentation_2026_v6.pdf
