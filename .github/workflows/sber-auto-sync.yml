@@ -11,6 +11,10 @@ on:
 
 permissions:
   contents: write
+  # Needed to dispatch the Pages deploy workflow after a bot push. Pushes made
+  # with GITHUB_TOKEN do not trigger other workflows (e.g. static.yml), so the
+  # site would otherwise stay frozen at the last human commit.
+  actions: write
 
 concurrency:
   # Shared with sync-data.yml: only one of these workflows pushes at a time.
@@ -73,6 +77,7 @@ jobs:
         run: node scripts/sync-public-data.mjs
 
       - name: Commit and push updated data
+        id: push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -86,6 +91,12 @@ jobs:
             echo "No meaningful changes"
             exit 0
           fi
+          # Only a change to the published snapshot needs a Pages rebuild.
+          if git diff --cached --name-only | grep -qx 'public-site/data.json'; then
+            echo "data_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "data_changed=false" >> "$GITHUB_OUTPUT"
+          fi
           git commit -m "chore: sber auto-sync"
           for attempt in 1 2 3 4 5; do
             git fetch origin master
@@ -97,5 +108,12 @@ jobs:
             echo "Push attempt $attempt failed, retrying"
             sleep $((attempt * 5))
           done
+          echo "data_changed=false" >> "$GITHUB_OUTPUT"
           echo "WARNING: changes were not pushed; next run will retry"
           exit 0
+
+      - name: Trigger Pages deploy
+        if: steps.push.outputs.data_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run static.yml --ref master
