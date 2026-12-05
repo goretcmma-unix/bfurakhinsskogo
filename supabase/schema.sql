@@ -226,6 +226,9 @@ create table if not exists public.yookassa_payments (
   raw              jsonb,
   transaction_id   uuid references public.transactions(id) on delete set null,
   paid_at          timestamptz,
+  -- Скрытие операции в десктопе (глазик) или её удаление помечает платёж
+  -- непубличным: сайт читает public_transactions и больше не показывает его.
+  is_public        boolean not null default true,
   created_at       timestamptz not null default now(),
   updated_at       timestamptz not null default now()
 );
@@ -432,6 +435,11 @@ with all_rows as (
   from public.yookassa_payments y
   where y.paid = true
     and y.status = 'succeeded'
+    and y.is_public = true
+    and not exists (
+      select 1 from public.transactions t
+      where t.id = y.transaction_id and t.is_public = false
+    )
 )
 select
   coalesce(sum(case when type = 'income'  then amount else 0 end), 0) as donations,
@@ -457,6 +465,11 @@ with all_rows as (
   from public.yookassa_payments y
   where y.paid = true
     and y.status = 'succeeded'
+    and y.is_public = true
+    and not exists (
+      select 1 from public.transactions t
+      where t.id = y.transaction_id and t.is_public = false
+    )
 )
 select
   to_char(
@@ -512,7 +525,15 @@ select
   true as is_public
 from public.yookassa_payments y
 where y.paid = true
-  and y.status = 'succeeded';
+  and y.status = 'succeeded'
+  and y.is_public = true
+  -- Если связанная операция скрыта в десктопе, платёж тоже не публикуем.
+  and not exists (
+    select 1
+    from public.transactions t
+    where t.id = y.transaction_id
+      and t.is_public = false
+  );
 
 grant select on public.public_transactions to anon, authenticated;
 
@@ -558,6 +579,8 @@ grant execute on function public.delete_fund_transactions(uuid) to authenticated
 -- Удаление одной операции из десктопного приложения (anon-ключ без логина).
 -- SECURITY DEFINER + ограничение текущим фондом: удалить можно только строку
 -- своего фонда, и только по точному id.
+-- Связанный платёж ЮKassa помечаем непубличным: иначе public_transactions
+-- продолжит показывать его на сайте как отдельную строку.
 create or replace function public.delete_transaction(p_id uuid)
 returns void
 language plpgsql
@@ -565,6 +588,13 @@ security definer
 set search_path = public
 as $$
 begin
+  update public.yookassa_payments y
+     set is_public = false
+    from public.transactions t
+   where t.id = p_id
+     and t.fund_id = public.current_fund_id()
+     and y.transaction_id = t.id;
+
   delete from public.transactions t
    where t.id = p_id
      and t.fund_id = public.current_fund_id();
