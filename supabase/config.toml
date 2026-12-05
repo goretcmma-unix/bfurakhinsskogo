@@ -1,9 +1,17 @@
-project_id = "ybgxfewbhjvtgdklzihr"
+﻿project_id = "ybgxfewbhjvtgdklzihr"
 
 [functions.create-yookassa-payment]
 verify_jwt = true
 
 [functions.yookassa-webhook]
-# ЮKassa присылает уведомление без JWT — проверку пропускаем и доверяем только
-# повторному GET к API ЮKassa внутри функции.
+# Р®Kassa РїСЂРёСЃС‹Р»Р°РµС‚ СѓРІРµРґРѕРјР»РµРЅРёРµ Р±РµР· JWT — РїСЂРѕРІРµСЂРєСѓ РїСЂРѕРїСѓСЃРєР°РµРј Рё РґРѕРІРµСЂСЏРµРј С‚РѕР»СЊРєРѕ
+# РїРѕРІС‚РѕСЂРЅРѕРјСѓ GET Рє API Р®Kassa РІРЅСѓС‚СЂРё С„СѓРЅРєС†РёРё.
+verify_jwt = false
+
+[functions.device-auth-init]
+# Проверка устройства выполняется по device_id внутри функции.
+verify_jwt = false
+
+[functions.device-auth-verify]
+# Проверка PIN/сессии выполняется внутри функции.
 verify_jwt = false

@@ -77,6 +77,35 @@ Webhook сначала помечает платёж в `public.yookassa_payment
 - `category_id = СБП`
 - `payment_method = sbp`, `data_source = yookassa`
 - `bank_transaction_id = yookassa:<payment_id>` — защита от дублей
+- `user_id` — владелец/участник фонда, если он есть в `user_funds`;
+  иначе `NULL` (строка всё равно создаётся и видна в админке)
+
+### Имя банка отправителя
+
+Имя банка определяется на сервере по данным СБП из ЮKassa:
+`payment_method.payer_bank_details.bank_id` (идентификатор НСПК) ищется
+в справочнике `SBP_BANK_NAMES` внутри
+`supabase/functions/yookassa-webhook/index.ts` (сгенерирован из
+`src-site/assets/banks/c2bmembers.json`).
+
+Приоритет имени:
+
+1. банк, явно выбранный на сайте (если сохранился в черновике);
+2. банк плательщика из `payer_bank_details.bank_id` (например,
+   `100000000004` → «Т-Банк»);
+3. `metadata.donor_name`;
+4. запасной вариант «Перевод через СБП».
+
+Имя отправителя всегда сохраняется в верхнем регистре
+(«Т-БАНК», «СБЕРБАНК», «ПЕРЕВОД ЧЕРЕЗ СБП») — и в
+`yookassa_payments.donor_name`, и в `transactions.sender_name`.
+
+Это работает без отдельного запроса `set_bank` от фронтенда: банк берётся
+из ответа ЮKassa на `GET /v3/payments/{id}` при обработке вебхука.
+
+Перед деплоем примените `supabase/migrations/20261204_transactions_dedup_index.sql`:
+частичный уникальный индекс несовместим с `ON CONFLICT (fund_id, bank_transaction_id)`
+в PostgREST (ошибка `42P10`).
 
 Строки `transactions` с `data_source = 'yookassa'` исключены из публичных
 вьюх, чтобы не задвоить платёж: источником истины для ЮKassa остаётся

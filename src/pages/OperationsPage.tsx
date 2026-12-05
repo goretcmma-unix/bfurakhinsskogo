@@ -7,7 +7,7 @@ import { Select } from '@/components/ui/Select'
 import { Modal, Field, inputCls } from '@/components/ui/Modal'
 import DocumentManager from '@/components/ui/DocumentManager'
 import { parseFile, parseCsvText, autoMapHeaders, createImportPreview, downloadTemplate, mapRowToTransaction, type ParsedFile, type ImportColumnMapping, type ImportPreview, type ImportRow, IMPORTABLE_FIELDS, SOURCE_TYPE_OPTIONS, PAYMENT_METHOD_OPTIONS } from '@/lib/importUtils'
-import { getTransactions, createTransaction, updateTransaction, deleteTransaction, deleteAllTransactions, bulkCreateTransactions, getCategories, checkDuplicateTransactions } from '@/lib/dataService'
+import { getTransactions, createTransaction, deleteTransaction, deleteAllTransactions, bulkCreateTransactions, getCategories, checkDuplicateTransactions, setTransactionPublic } from '@/lib/dataService'
 import { supabase, getCurrentFundId } from '@/lib/supabase'
 import type { Transaction, TransactionFormData, DocumentStatus, Category, TxType } from '@/lib/types'
 
@@ -40,6 +40,23 @@ const emptyForm = (): TransactionFormData => ({
 function parseAmount(val: string): number {
   return Number(String(val).replace(/\s/g, '').replace(',', '.'))
 }
+
+/**
+ * Дешёвая подпись набора операций. Нужна, чтобы фоновое обновление каждые 15 с
+ * не перерисовывало таблицу, если данные не изменились.
+ */
+function rowsSignature(rows: Transaction[]): string {
+  let sig = `${rows.length}`
+  for (const r of rows) sig += `|${r.id},${r.updated_at || ''},${r.is_public ? 1 : 0}`
+  return sig
+}
+
+// Кэш на уровне модуля: при переключении вкладок раздел «Финансы» открывается
+// мгновенно из памяти, без повторной загрузки 754 строк и мигания спиннера.
+let cachedRows: Transaction[] | null = null
+let cachedTotal = 0
+let cachedCategories: Category[] | null = null
+let cacheAt = 0
 
 interface AddTabProps {
   addForm: TransactionFormData
@@ -350,8 +367,8 @@ const VirtualOpsTable = memo(function VirtualOpsTable({
                         )}
                       </td>
                       <td className="border-b border-border/40 px-2 py-3 text-center">
-                          <button type="button" onClick={(e) => { e.stopPropagation(); onTogglePublic(r.id, r.is_public) }} className={`relative inline-flex h-5 w-9 items-center rounded-full ${r.is_public ? 'bg-accent' : 'bg-border'}`} aria-checked={r.is_public} role="switch" aria-label="Показывать на публичной странице">
-                            <span className={`inline-block h-3 w-3 transform rounded-full bg-white ${r.is_public ? 'translate-x-5' : 'translate-x-1'}`} />
+                          <button type="button" onClick={(e) => { e.stopPropagation(); onTogglePublic(r.id, r.is_public) }} className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-150 ${r.is_public ? 'bg-accent' : 'bg-border'}`} aria-checked={r.is_public} role="switch" aria-label="Показывать на публичной странице">
+                            <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform duration-150 ease-out ${r.is_public ? 'translate-x-5' : 'translate-x-1'}`} />
                         </button>
                       </td>
                       <td className="border-b border-border/40 px-2 py-3 text-center">
@@ -447,8 +464,8 @@ const VirtualOpsTable = memo(function VirtualOpsTable({
 export default function OperationsPage({ initialTxType, setInitialTxType }: { initialTxType?: TxType | null; setInitialTxType?: (t: TxType) => void }) {
   const { t, currency, locale } = useApp()
   const [activeTab, setActiveTab] = useState<Tab>('list')
-  const [rows, setRows] = useState<Transaction[]>([])
-  const [loading, setLoading] = useState(true)
+  const [rows, setRows] = useState<Transaction[]>(() => cachedRows ?? [])
+  const [loading, setLoading] = useState(() => cachedRows === null)
   const [typeFilter, setTypeFilter] = useState<'all' | TxType>('all')
   const [categoryFilter, setCategoryFilter] = useState<string>('all')
   const [debouncedQ, setDebouncedQ] = useState('')
@@ -459,7 +476,7 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
 
   const [sortCol, setSortCol] = useState<keyof Transaction>('transaction_date')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
-  const [categories, setCategories] = useState<Category[]>([])
+  const [categories, setCategories] = useState<Category[]>(() => cachedCategories ?? [])
   const [selectedRow, setSelectedRow] = useState<Transaction | null>(null)
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(25)
@@ -503,7 +520,17 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const PREVIEW_ROW_LIMIT = 200
-  const [totalCount, setTotalCount] = useState(0)
+  const [totalCount, setTotalCount] = useState(() => cachedTotal)
+
+  // Держим модульный кэш в актуальном состоянии, чтобы возврат на вкладку был мгновенным.
+  useEffect(() => {
+    if (loading) return
+    cachedRows = rows
+    cachedTotal = totalCount
+  }, [rows, totalCount, loading])
+  useEffect(() => {
+    if (categories.length > 0) cachedCategories = categories
+  }, [categories])
 
   const categoryMap = useMemo(() => {
     const m = new Map<string, string>()
@@ -538,9 +565,14 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
     }
   }, [initialTxType])
 
-  // Load all data so search/filter works across all operations
-  const loadData = useCallback(async () => {
-    setLoading(true)
+  // Load all data so search/filter works across all operations.
+  // silent=true — фоновое обновление: без спиннера и без перерисовки, если данные не изменились.
+  const inFlightRef = useRef(false)
+  const loadData = useCallback(async (options?: { silent?: boolean }) => {
+    const silent = options?.silent === true
+    if (inFlightRef.current) return
+    inFlightRef.current = true
+    if (!silent) setLoading(true)
     try {
       const catsPromise = getCategories().catch((e) => { console.error('Failed to load categories:', e); return null })
       const all: Transaction[] = []
@@ -554,20 +586,41 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
         if (res.data.length === 0 || all.length >= total) break
         offset += res.data.length
       }
-      setRows(all)
-      setTotalCount(total || all.length)
+      const nextTotal = total || all.length
+      cachedRows = all
+      cachedTotal = nextTotal
+      cacheAt = Date.now()
+      setRows((prev) => (silent && rowsSignature(prev) === rowsSignature(all) ? prev : all))
+      setTotalCount((prev) => (prev === nextTotal ? prev : nextTotal))
       const catsRes = await catsPromise
-      if (catsRes) setCategories(catsRes as any)
+      if (catsRes) {
+        cachedCategories = catsRes as any as Category[]
+        setCategories((prev) => {
+          const next = catsRes as any as Category[]
+          if (!silent) return next
+          const same = prev.length === next.length && prev.every((c, i) =>
+            c.id === next[i].id && c.name === next[i].name && c.is_active === next[i].is_active
+          )
+          return same ? prev : next
+        })
+      }
     } catch (e) {
       console.error('Failed to load transactions:', e)
-      setRows([])
-      setTotalCount(0)
+      if (!silent) {
+        setRows([])
+        setTotalCount(0)
+      }
     } finally {
-      setLoading(false)
+      inFlightRef.current = false
+      if (!silent) setLoading(false)
     }
   }, [])
 
-  useEffect(() => { void loadData() }, [loadData])
+  useEffect(() => {
+    // Свежий кэш (например, вернулись на вкладку) — показываем сразу, сеть не дёргаем.
+    if (cachedRows !== null && Date.now() - cacheAt < 15000) return
+    void loadData({ silent: cachedRows !== null })
+  }, [loadData])
 
   const loadDataRef = useRef(loadData)
   useEffect(() => { loadDataRef.current = loadData }, [loadData])
@@ -586,7 +639,7 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
           .channel('operations-transactions')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'transactions', filter: `fund_id=eq.${fundId}` } as any, () => {
             if (debounce) clearTimeout(debounce)
-            debounce = setTimeout(() => { void loadDataRef.current() }, 400)
+            debounce = setTimeout(() => { void loadDataRef.current({ silent: true }) }, 400)
           })
           .subscribe()
       } catch {
@@ -595,10 +648,14 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
     })()
 
     const onVisible = () => {
-      if (document.visibilityState === 'visible') void loadDataRef.current()
+      if (document.visibilityState === 'visible') void loadDataRef.current({ silent: true })
     }
     document.addEventListener('visibilitychange', onVisible)
-    poll = setInterval(() => { void loadDataRef.current() }, 15000)
+    poll = setInterval(() => {
+      // Не дёргаем сеть в фоне и не наслаиваем запросы друг на друга.
+      if (document.visibilityState !== 'visible') return
+      void loadDataRef.current({ silent: true })
+    }, 15000)
 
     return () => {
       active = false
@@ -693,11 +750,14 @@ export default function OperationsPage({ initialTxType, setInitialTxType }: { in
   }
 
   const handleTogglePublic = useCallback(async (id: string, current: boolean) => {
+    const next = !current
+    // Оптимистично: переключатель реагирует мгновенно, сеть догоняет в фоне.
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, is_public: next } : r)))
     try {
-      await updateTransaction(id, { is_public: !current } as any)
-      setRows((prev) => prev.map((r) => r.id === id ? { ...r, is_public: !current } : r))
+      await setTransactionPublic(id, next)
     } catch (e) {
       console.error('Toggle public error:', e)
+      setRows((prev) => prev.map((r) => (r.id === id ? { ...r, is_public: current } : r)))
       const errorMessage = e instanceof Error ? e.message : 'Ошибка при изменении'
       alert(errorMessage)
     }
@@ -1301,7 +1361,7 @@ setImportMsg('Ошибка при чтении файла')
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.12 }}
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setSelectedRow(null)} />
+        className="absolute inset-0 bg-black/50" onClick={() => setSelectedRow(null)} />
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

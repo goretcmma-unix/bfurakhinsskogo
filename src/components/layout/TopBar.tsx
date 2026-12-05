@@ -17,7 +17,7 @@ export default function TopBar({ title }: { title: string }) {
   }, [])
 
   return (
-    <header className="flex h-16 shrink-0 items-center border-b border-border bg-bg/70 px-5 backdrop-blur-md shadow-sm">
+    <header className="flex h-16 shrink-0 items-center border-b border-border bg-bg/70 px-5 shadow-sm">
       <div className="flex-1 min-w-0 mr-3">
         <div className="text-[13px] font-medium text-muted">{t.foundation}</div>
         <div className="truncate text-lg font-semibold tracking-tight text-text">{title}</div>

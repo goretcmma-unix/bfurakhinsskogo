@@ -46,7 +46,7 @@ export default function Sidebar({
     <motion.aside
       animate={{ width: collapsed ? 76 : 232 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
-      className="relative flex h-full shrink-0 flex-col border-r border-border bg-sidebar/80 backdrop-blur-md shadow-xl"
+      className="relative flex h-full shrink-0 flex-col border-r border-border bg-sidebar/80 shadow-xl"
     >
       <div className="flex h-16 items-center gap-3 px-4">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent shadow-glow">

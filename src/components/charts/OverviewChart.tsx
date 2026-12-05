@@ -74,7 +74,7 @@ const CustomTooltip = ({ data, x, y, t, currency, locale, formatCurrency, width 
   
   return (
     <div
-      className="rounded-xl border border-white/10 bg-[#0b0f0e]/95 px-4 py-3 text-xs shadow-2xl backdrop-blur-sm border-l-4 border-accent pointer-events-none"
+      className="rounded-xl border border-white/10 bg-[#0b0f0e]/95 px-4 py-3 text-xs shadow-2xl border-l-4 border-accent pointer-events-none"
       style={{ left, top, position: 'absolute', width: tooltipWidth, zIndex: 50, pointerEvents: 'none' }}
     >
       <div className="mb-2 text-[11px] font-medium text-text">{data.label}</div>

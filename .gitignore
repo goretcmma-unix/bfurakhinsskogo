@@ -42,4 +42,15 @@ supabase/functions/yookassa-webhook/*
 supabase/migrations/*
 !supabase/migrations/20261129120000_yookassa_sbp.sql
 !supabase/migrations/20261202_yookassa_public_reports.sql
+!supabase/migrations/20261204_transactions_dedup_index.sql
+!supabase/migrations/20261205_device_activation.sql
+!supabase/functions/_shared/
+supabase/functions/_shared/*
+!supabase/functions/_shared/deviceAuth.ts
+!supabase/functions/device-auth-init/
+supabase/functions/device-auth-init/*
+!supabase/functions/device-auth-init/index.ts
+!supabase/functions/device-auth-verify/
+supabase/functions/device-auth-verify/*
+!supabase/functions/device-auth-verify/index.ts
 supabase/.temp/

@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+﻿import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -7,6 +7,31 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('Настройки базы не заданы. Укажите VITE_DB_URL и VITE_DB_ANON_KEY в .env');
 }
+
+let directorAuthHeaders: Record<string, string> = {};
+
+export function setDirectorAuthHeaders(headers: { 'X-Device-ID': string; 'X-Session-Token': string } | null) {
+  if (!headers?.['X-Device-ID'] || !headers?.['X-Session-Token']) {
+    directorAuthHeaders = {};
+    return;
+  }
+  directorAuthHeaders = {
+    'X-Device-ID': headers['X-Device-ID'],
+    'X-Session-Token': headers['X-Session-Token'],
+  };
+}
+
+export function getDirectorAuthHeaders(): Record<string, string> {
+  return { ...directorAuthHeaders };
+}
+
+const authedFetch: typeof fetch = (input, init) => {
+  const merged = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+  for (const [k, v] of Object.entries(directorAuthHeaders)) {
+    if (v) merged.set(k, v);
+  }
+  return fetch(input, { ...init, headers: merged });
+};
 
 export const supabase: SupabaseClient<Database> = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   auth: {
@@ -21,6 +46,7 @@ export const supabase: SupabaseClient<Database> = createClient<Database>(supabas
     headers: {
       'X-Client-Info': 'charity-finance-desktop',
     },
+    fetch: authedFetch,
   },
 });
 
@@ -50,7 +76,7 @@ export async function initDatabase(): Promise<void> {
         .from('funds')
         .insert({
           id: '00000000-0000-0000-0000-000000000001',
-          name: 'Фонд имени Абдуллахажи Урахинского',
+          name: 'Фонд имени Абдуллахаджи Урахинского',
           description: 'Прозрачная помощь тем, кто в ней нуждается.',
           is_active: true,
         })

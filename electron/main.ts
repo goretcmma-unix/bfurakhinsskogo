@@ -2,6 +2,8 @@ import { app, BrowserWindow, ipcMain, dialog, shell, session } from 'electron'
 import type { IpcMainInvokeEvent } from 'electron'
 import { join } from 'path'
 import { pathToFileURL } from 'url'
+import { execFileSync } from 'child_process'
+import { createHash } from 'crypto'
 import { SberApi, sberLog } from './sber-api'
 import { loadSberConfig, checkSberConfig } from './sber-api/config'
 
@@ -13,6 +15,70 @@ if (!isElectronRuntime) {
 }
 
 const isDev = !app.isPackaged && process.env.NODE_ENV !== 'production'
+
+type DirectorSession = { deviceId: string; sessionToken: string } | null
+let directorSession: DirectorSession = null
+let cachedDeviceId: string | null = null
+
+function getMachineGuid(): string {
+  if (process.platform === 'win32') {
+    const out = execFileSync('reg', [
+      'query',
+      'HKLM\\SOFTWARE\\Microsoft\\Cryptography',
+      '/v',
+      'MachineGuid',
+    ], { encoding: 'utf8', windowsHide: true })
+    const m = out.match(/MachineGuid\s+REG_SZ\s+([^\r\n]+)/i)
+    const guid = m?.[1]?.trim()
+    if (!guid) throw new Error('MachineGuid не найден в реестре Windows')
+    return guid
+  }
+
+  if (process.platform === 'darwin') {
+    const out = execFileSync('ioreg', ['-rd1', '-c', 'IOPlatformExpertDevice'], { encoding: 'utf8' })
+    const m = out.match(/"IOPlatformUUID"\s*=\s*"([^"]+)"/)
+    const uuid = m?.[1]?.trim()
+    if (!uuid) throw new Error('IOPlatformUUID не найден')
+    return uuid
+  }
+
+  throw new Error('Аппаратная привязка поддерживается только на Windows и macOS')
+}
+
+function getDeviceId(): string {
+  if (cachedDeviceId) return cachedDeviceId
+  const guid = getMachineGuid()
+  cachedDeviceId = createHash('sha256').update(guid, 'utf8').digest('hex')
+  return cachedDeviceId
+}
+
+function getSupabaseFunctionUrl(name: string): string {
+  const base = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || (import.meta as any).env?.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '')
+  if (!base) throw new Error('VITE_SUPABASE_URL не задан (main process не видит .env; нужен пересобранный билд)')
+  return `${base}/functions/v1/${name}`
+}
+
+function getSupabaseAnonKey(): string {
+  const key = (process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY || '').trim()
+  if (!key) throw new Error('VITE_SUPABASE_ANON_KEY не задан (main process не видит .env; нужен пересобранный билд)')
+  return key
+}
+
+async function callDeviceAuthFunction(name: 'device-auth-init' | 'device-auth-verify', body: Record<string, unknown>) {
+  const resp = await fetch(getSupabaseFunctionUrl(name), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': getSupabaseAnonKey(),
+      'Authorization': `Bearer ${getSupabaseAnonKey()}`,
+    },
+    body: JSON.stringify(body),
+  })
+  const text = await resp.text()
+  let data: any = null
+  try { data = text ? JSON.parse(text) : null } catch { data = { raw: text } }
+  return { ok: resp.ok, status: resp.status, data }
+}
 
 const DEBUG_FLAGS = ['--remote-debugging-port', '--remote-debugging-pipe', '--inspect', '--inspect-brk']
 
@@ -332,6 +398,65 @@ function startSberAutoSync(): void {
  * IPC для Sber API. Renderer может только: посмотреть состояние, задать токены
  * и запустить диагностику. Произвольный URL или токен наружу никогда не отдаётся.
  */
+function setupAuthIpc(): void {
+  ipcMain.handle('auth:autoInit', async (event) => {
+    if (!isTrustedSender(event)) return { ok: false, status: 'ERROR', error: 'untrusted sender' }
+    if (!allowRequest(`auth-init:${event.sender.id}`, 10, 60_000)) return { ok: false, status: 'ERROR', error: 'rate limit' }
+    try {
+      const deviceId = getDeviceId()
+      const res = await callDeviceAuthFunction('device-auth-init', { deviceId })
+      if (res.status === 403 || res.data?.status === 'DEVICE_DENIED') {
+        return { ok: false, status: 'DEVICE_DENIED', deviceId }
+      }
+      if (!res.ok) {
+        return { ok: false, status: 'ERROR', deviceId, error: res.data?.error || `HTTP ${res.status}` }
+      }
+      return {
+        ok: true,
+        status: 'DEVICE_VERIFIED',
+        deviceId,
+        deviceName: res.data?.deviceName ?? 'ПК директора',
+        pin: String(res.data?.pin ?? ''),
+      }
+    } catch (e: any) {
+      return { ok: false, status: 'ERROR', error: e?.message || 'Ошибка проверки устройства' }
+    }
+  })
+
+  ipcMain.handle('auth:autoVerify', async (event, pin: unknown) => {
+    if (!isTrustedSender(event)) return { ok: false, error: 'untrusted sender' }
+    if (!allowRequest(`auth-verify:${event.sender.id}`, 10, 60_000)) return { ok: false, error: 'rate limit' }
+    try {
+      const deviceId = getDeviceId()
+      const pinStr = typeof pin === 'string' ? pin.trim() : String(pin ?? '')
+      const res = await callDeviceAuthFunction('device-auth-verify', { deviceId, pin: pinStr })
+      if (!res.ok || !res.data?.sessionToken) {
+        directorSession = null
+        return { ok: false, error: res.data?.error || 'unauthorized' }
+      }
+      directorSession = { deviceId, sessionToken: String(res.data.sessionToken) }
+      return { ok: true }
+    } catch (e: any) {
+      directorSession = null
+      return { ok: false, error: e?.message || 'Ошибка проверки PIN' }
+    }
+  })
+
+  ipcMain.handle('auth:getHeaders', async (event) => {
+    if (!isTrustedSender(event)) return null
+    if (!directorSession) return null
+    return {
+      'X-Device-ID': directorSession.deviceId,
+      'X-Session-Token': directorSession.sessionToken,
+    }
+  })
+
+  ipcMain.handle('auth:getDeviceId', async (event) => {
+    if (!isTrustedSender(event)) return null
+    try { return getDeviceId() } catch { return null }
+  })
+}
+
 function setupSberIpc(): void {
   sberApi = new SberApi({
     userDataDir: app.getPath('userData'),
@@ -579,8 +704,20 @@ ipcMain.handle('sber:diagnose', async (event) => {
 
 app.whenReady().then(() => {
   setupSessionSecurity()
+  setupAuthIpc()
   setupSberIpc()
   startSberAutoSync()
+
+  // Диагностика рендеринга: нужна рендереру, чтобы на проблемных драйверах
+  // (программный композитинг / SwiftShader) отключить дорогие эффекты.
+  ipcMain.handle('app:gpu-status', async (event) => {
+    if (!isTrustedSender(event)) return null
+    try {
+      return app.getGPUFeatureStatus()
+    } catch {
+      return null
+    }
+  })
 
   ipcMain.handle('dialog:openFile', async (event) => {
     if (!isTrustedSender(event)) {

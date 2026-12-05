@@ -130,3 +130,16 @@ nav button.active {
   content-visibility: auto;
   contain-intrinsic-size: auto 45px;
 }
+
+/* ===== Запасной режим: Chromium ушёл в программный рендеринг =====
+   Убираем дорогие для CPU эффекты, чтобы скролл и смена вкладок оставались плавными. */
+.is-software-render [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.is-software-render .shadow-2xl,
+.is-software-render .shadow-xl,
+.is-software-render .shadow-card,
+.is-software-render .shadow-glow {
+  box-shadow: none !important;
+}

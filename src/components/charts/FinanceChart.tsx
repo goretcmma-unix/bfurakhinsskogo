@@ -156,7 +156,7 @@ export default function FinanceChart({ height = 420, currency = 'RUB', locale = 
     const d = payload[0]?.payload
     if (!d) return null
     return (
-      <div className="rounded-xl border border-white/10 bg-[#0b0f0e]/95 px-4 py-3 text-xs shadow-2xl backdrop-blur-md border-l-4 border-accent">
+      <div className="rounded-xl border border-white/10 bg-[#0b0f0e]/95 px-4 py-3 text-xs shadow-2xl border-l-4 border-accent">
         <div className="text-[10px] font-medium text-gray-400 mb-1">{formatDayShort(d.date)}</div>
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between gap-6 text-gray-300">
@@ -310,7 +310,7 @@ export default function FinanceChart({ height = 420, currency = 'RUB', locale = 
           </ResponsiveContainer>
         </div>
 
-        <div ref={overviewRef} className="absolute bottom-0 left-0 right-0 h-10 bg-[#0b0f0e]/80 border-t border-white/5 backdrop-blur-md p-1.5 flex items-end gap-2 z-20">
+        <div ref={overviewRef} className="absolute bottom-0 left-0 right-0 h-10 bg-[#0b0f0e]/80 border-t border-white/5 p-1.5 flex items-end gap-2 z-20">
           <div className="flex-1 relative overflow-hidden rounded-lg border border-white/10 bg-[#080c0b] h-6 w-full">
             <svg className="absolute inset-0 w-full h-full block" width="100%" height="100%" onMouseDown={handleBrushMouseDown} style={{ cursor: 'ew-resize' }}>
               <defs>

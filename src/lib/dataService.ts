@@ -175,6 +175,19 @@ export async function updateTransaction(id: string, data: Partial<TransactionFor
   } as Transaction;
 }
 
+/**
+ * Лёгкое переключение видимости операции на публичной странице.
+ * Намеренно без `.select()` и без join с категориями: ответ не нужен,
+ * а лишний payload/парсинг только добавляет задержку переключателю.
+ */
+export async function setTransactionPublic(id: string, isPublic: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('transactions')
+    .update({ is_public: isPublic })
+    .eq('id', id);
+  if (error) throw error;
+}
+
 export async function deleteTransaction(id: string): Promise<void> {
   // Десктоп работает через anon-ключ без логина, поэтому прямое DELETE на
   // таблицу запрещено. Удаляем через SECURITY DEFINER-функцию, которая
