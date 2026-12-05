@@ -176,7 +176,10 @@ export async function updateTransaction(id: string, data: Partial<TransactionFor
 }
 
 export async function deleteTransaction(id: string): Promise<void> {
-  const { error } = await supabase.from('transactions').delete().eq('id', id);
+  // Десктоп работает через anon-ключ без логина, поэтому прямое DELETE на
+  // таблицу запрещено. Удаляем через SECURITY DEFINER-функцию, которая
+  // ограничена текущим фондом и точным id.
+  const { error } = await (supabase as any).rpc('delete_transaction', { p_id: id });
   if (error) throw error;
 }
 

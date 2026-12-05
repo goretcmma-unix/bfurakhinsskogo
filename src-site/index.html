@@ -2762,6 +2762,37 @@
         };
       }
 
+      async function loadLivePublicTransactions() {
+        try {
+          const params = new URLSearchParams({
+            select: 'id,date,time,type,category,description,donor,amount,doc',
+            order: 'date.desc,time.desc',
+            limit: '5000'
+          });
+          const resp = await fetch(`${SUPABASE_URL}/rest/v1/public_transactions?${params.toString()}`, {
+            headers: {
+              apikey: YOOKASSA_ANON_KEY,
+              Authorization: `Bearer ${YOOKASSA_ANON_KEY}`,
+              Accept: 'application/json'
+            },
+            cache: 'no-store'
+          });
+          if (!resp.ok) return false;
+          const rows = await resp.json();
+          if (!Array.isArray(rows)) return false;
+          // Пустой массив — тоже валидный ответ (например, всё скрыто).
+          // public_transactions уже отфильтрован по is_public = true и не содержит
+          // удалённые строки, поэтому скрытие/удаление сразу видно на сайте.
+          basePublicTransactions = rows;
+          applyCombinedTransactions();
+          writeCachedPublicData(rows);
+          return true;
+        } catch (e) {
+          console.warn('[public-site] live public data load failed:', e?.message || e);
+          return false;
+        }
+      }
+
       async function loadLiveYookassa() {
         try {
           const params = new URLSearchParams({
@@ -2845,12 +2876,17 @@
 
       async function refreshPublicData(silent) {
         try {
-          const ok = await loadPublicData({ background: !!silent });
+          // Публичные данные читаем напрямую из Supabase, чтобы скрытие или
+          // удаление операции в приложении сразу отражалось на сайте.
+          // data.json используется только как резерв, если Supabase недоступен.
+          const livePublic = await loadLivePublicTransactions();
+          if (!livePublic) await loadPublicData({ background: true });
           // Оплаченные платежи ЮKassa подмешиваем напрямую из Supabase:
           // статический data.json обновляется по расписанию и может отставать.
           await loadLiveYookassa();
           const hasLive = Array.isArray(liveYookassaTransactions) && liveYookassaTransactions.length > 0;
-          if (!ok && !hasLive) return;
+          const hasPublic = Array.isArray(basePublicTransactions) && basePublicTransactions.length > 0;
+          if (!livePublic && !hasPublic && !hasLive) return;
           if (typeof renderStats === 'function') renderStats();
           if (silent) {
             try { if (typeof updateChartData === 'function') updateChartData(currentPeriod); } catch (e) {}
@@ -2906,19 +2942,22 @@
         try { if (typeof renderStats === 'function') renderStats(); } catch (e) { console.error(e); }
         try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
 
-        // Оплаченные платежи ЮKassa подтягиваем сразу, не дожидаясь обновления data.json.
-        void loadLiveYookassa().then((loaded) => {
-          if (!loaded) return;
+        // Живые публичные данные из Supabase — источник истины; data.json
+        // остаётся быстрым первым рендером и офлайн-кэшем.
+        void (async () => {
+          const livePublic = await loadLivePublicTransactions();
+          const liveYookassa = await loadLiveYookassa();
+          if (!livePublic && !liveYookassa) return;
           try { if (typeof renderStats === 'function') renderStats(); } catch (e) { console.error(e); }
           try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
-        });
+        })();
 
         window.addEventListener('load', () => {
           try { if (typeof filterAndRender === 'function') filterAndRender(currentPeriod); } catch (e) { console.error(e); }
         });
 
         // 3) Фоновое обновление: data.json/localStorage + оплаченные ЮKassa
-        setInterval(() => { void refreshPublicData(true); }, 15000);
+        setInterval(() => { void refreshPublicData(true); }, 10000);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') void refreshPublicData(true);
         });

@@ -554,3 +554,22 @@ end;
 $$;
 
 grant execute on function public.delete_fund_transactions(uuid) to authenticated;
+
+-- Удаление одной операции из десктопного приложения (anon-ключ без логина).
+-- SECURITY DEFINER + ограничение текущим фондом: удалить можно только строку
+-- своего фонда, и только по точному id.
+create or replace function public.delete_transaction(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.transactions t
+   where t.id = p_id
+     and t.fund_id = public.current_fund_id();
+end;
+$$;
+
+revoke all on function public.delete_transaction(uuid) from public;
+grant execute on function public.delete_transaction(uuid) to anon, authenticated;
