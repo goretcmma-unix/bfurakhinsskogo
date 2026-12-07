@@ -1,0 +1,1071 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Смета · Платформа учёта фонда</title>
+<link rel="stylesheet" href="fonts/fonts-static.css">
+<style>
+:root{
+  --bg:#070A0A; --panel:rgba(255,255,255,.045);
+  --line:rgba(216,178,90,.16); --line2:rgba(255,255,255,.075);
+  --gold:#D8B25A; --gold2:#EBD49B; --emerald:#3FAE86;
+  --text:#EDEFEC; --muted:#9AA5A0; --dim:#6C7873;
+  --display:'Oswald','Arial Narrow',sans-serif;
+  --body:'Onest','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiased}
+@page{size:1280px 720px;margin:0}
+.slide{
+  position:relative;width:1280px;height:720px;overflow:hidden;
+  background:
+    radial-gradient(900px 620px at 8% -18%, rgba(63,174,134,.13), transparent 62%),
+    radial-gradient(760px 520px at 106% 112%, rgba(216,178,90,.09), transparent 60%),
+    var(--bg);
+  page-break-after:always;break-after:page;
+}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(216,178,90,.45),transparent)}
+.pad{position:absolute;inset:0;padding:52px 64px 58px;display:flex;flex-direction:column}
+.serif{font-family:var(--display);font-weight:600;letter-spacing:.01em}
+h1,h2,h3,p,ul{margin:0}
+h1{font-family:var(--display);font-weight:600;font-size:66px;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:600;font-size:44px;line-height:1.06;letter-spacing:.005em;text-transform:uppercase;margin-top:6px}
+h3{font-size:16.5px;font-weight:600;line-height:1.28}
+.kicker{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.head{margin-bottom:24px;flex:0 0 auto}
+.head p{margin-top:9px;font-size:15px;color:var(--muted);max-width:980px;line-height:1.45}
+.body{flex:1;min-height:0}
+.lead{font-size:19px;line-height:1.5;color:var(--muted)}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.foot b{color:var(--gold);font-weight:600}
+.card{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.052),rgba(255,255,255,.014))}
+.card p{font-size:13.8px;line-height:1.5;color:var(--muted);margin-top:7px}
+.card .amount{font-family:var(--display);font-weight:600;font-size:27px;color:var(--gold);line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.17em;color:var(--dim);text-align:left;padding:0 0 10px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:13px 0;border-bottom:1px solid var(--line2);font-size:15px;vertical-align:top;line-height:1.35}
+.tbl td.amount{text-align:right;font-family:var(--display);font-weight:600;font-size:22px;color:var(--gold);white-space:nowrap;padding-left:18px}
+.tbl td small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px}
+.tbl tr.total td{border-bottom:none;padding-top:16px;font-size:16px}
+.tbl tr.total td.amount{font-size:30px}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(63,174,134,.35);color:#8FDDBF;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.lnk{color:#8FDDBF;border-bottom:1px solid rgba(63,174,134,.35);font-size:12px}
+.note{font-size:12.5px;color:var(--dim);line-height:1.5}
+.num{font-family:var(--display);font-weight:600;color:var(--gold)}
+.shot{border-radius:14px;border:1px solid rgba(255,255,255,.1);overflow:hidden;background:#000;position:relative}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.shot .cap{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);background:rgba(0,0,0,.45);padding:4px 8px;border-radius:6px}
+.check li{list-style:none;position:relative;padding-left:22px;margin-bottom:9px;font-size:14.5px;line-height:1.42;color:#D9DEDA}
+.check li::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:2px;background:var(--emerald);box-shadow:0 0 0 3px rgba(63,174,134,.14)}
+.cross li{list-style:none;position:relative;padding-left:22px;margin-bottom:9px;font-size:14.5px;line-height:1.42;color:var(--muted)}
+.cross li::before{content:"";position:absolute;left:1px;top:8px;width:10px;height:1.5px;background:#B4685E}
+#s14 .tbl td{padding:7px 0}
+#s14 .tbl td small{font-size:11.5px;line-height:1.3;margin-top:2px}
+#s14 .tbl td.amount{font-size:17px}
+#s14 .tbl th{padding-bottom:8px}
+.tbl.tight td{padding:8px 0}
+.tbl.tight td small{font-size:11px;line-height:1.3;margin-top:2px}
+.tbl.tight th{padding-bottom:8px}
+#s14 .head{margin-bottom:18px}
+.cover-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cover-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media screen{body{padding:20px 0}.slide{margin:0 auto 20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="cover-art" aria-hidden="true">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="presentation">
+      <defs>
+        <radialGradient id="cGlowE">
+          <stop offset="0" stop-color="#3FAE86" stop-opacity=".42"/>
+          <stop offset="45%" stop-color="#3FAE86" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#3FAE86" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="cGlowG">
+          <stop offset="0" stop-color="#D8B25A" stop-opacity=".30"/>
+          <stop offset="55%" stop-color="#D8B25A" stop-opacity=".09"/>
+          <stop offset="100%" stop-color="#D8B25A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cRule" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#D8B25A" stop-opacity="0"/>
+          <stop offset="12%" stop-color="#D8B25A" stop-opacity=".55"/>
+          <stop offset="88%" stop-color="#D8B25A" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#D8B25A" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="cFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".66" stop-color="#fff" stop-opacity="1"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="cMask"><rect width="1280" height="720" fill="url(#cFade)"/></mask>
+        <pattern id="cDots" width="30" height="30" patternUnits="userSpaceOnUse">
+          <circle cx="1.1" cy="1.1" r="1.1" fill="#D8B25A" fill-opacity=".40"/>
+        </pattern>
+      </defs>
+
+      <g mask="url(#cMask)">
+        <rect width="1280" height="720" fill="url(#cDots)" opacity=".45"/>
+        <ellipse cx="1220" cy="20" rx="470" ry="330" fill="url(#cGlowG)"/>
+        <ellipse cx="1100" cy="630" rx="580" ry="420" fill="url(#cGlowE)"/>
+
+        <g fill="none" stroke="#D8B25A">
+          <circle cx="1180" cy="356" r="196" stroke-opacity=".30"/>
+          <circle cx="1180" cy="356" r="300" stroke-opacity=".21"/>
+          <circle cx="1180" cy="356" r="406" stroke-opacity=".14"/>
+          <circle cx="1180" cy="356" r="512" stroke-opacity=".09"/>
+          <circle cx="1180" cy="356" r="626" stroke-opacity=".05"/>
+        </g>
+
+        <g fill="none" stroke="#D8B25A" stroke-opacity=".26">
+          <rect x="900" y="198" width="320" height="320"/>
+          <rect x="900" y="198" width="320" height="320" transform="rotate(45 1060 358)"/>
+        </g>
+        <circle cx="1060" cy="358" r="4.5" fill="#3FAE86" fill-opacity=".95"/>
+        <circle cx="1060" cy="358" r="13" fill="none" stroke="#3FAE86" stroke-opacity=".6"/>
+      </g>
+
+      <line x1="800" y1="84" x2="800" y2="636" stroke="url(#cRule)" stroke-width="1"/>
+      <line x1="793" y1="84" x2="807" y2="84" stroke="#D8B25A" stroke-opacity=".45"/>
+      <line x1="793" y1="636" x2="807" y2="636" stroke="#D8B25A" stroke-opacity=".45"/>
+    </svg>
+  </div>
+  <div class="pad" style="padding-right:520px">
+    <div class="kicker" style="max-width:560px">Благотворительный фонд имени<br>Абдуллахаджи Урахинского</div>
+    <h1 style="margin-top:26px;max-width:620px">Платформа учёта<br>и публичной<br>отчётности</h1>
+    <p class="lead" style="margin-top:18px;max-width:430px">Смета, состав работ и обоснование стоимости. Документ для директора фонда.</p>
+    <div style="margin-top:auto;display:flex;align-items:flex-end;gap:26px">
+      <div>
+        <div class="serif" style="font-size:58px;line-height:1;color:var(--gold)">210&nbsp;000&nbsp;₽</div>
+        <div class="note" style="margin-top:8px">фиксированная стоимость · без наценок и процентов</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="tag">Сайт</span><span class="tag">Админ-приложение</span><span class="tag">ЮKassa и СБП</span><span class="tag">Сбер</span>
+    </div>
+  </div>
+  <div class="foot"><span>06.12.2026 · смета и обоснование</span><span><b>01</b> / 21</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Ваши слова</div>
+      <h2>«Простенький сайт, где отчёты я добавляю сам»</h2>
+      <p>Именно эта фраза определяет объём. «Простенький» — про вид сайта, а не про количество работы. «Я сам буду добавлять» — это второй продукт: рабочее место, которое хранит, проверяет и публикует данные.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div style="border-left:3px solid var(--gold);padding:6px 0 6px 22px;font-family:var(--body);font-weight:500;font-size:25px;line-height:1.4;color:#E7E9E5;max-width:1060px">
+        «Нам хватает простенький сайт и чтобы там показывались отчёты, которые я сам буду добавлять».
+        <div style="font-family:var(--body);font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:10px">Директор фонда · постановка задачи</div>
+      </div>
+      <div class="grid4">
+        <div class="card">
+          <h3>1 · Публичный сайт</h3>
+          <p>Витрина фонда: дизайн, адаптив, миссия, проекты, реквизиты, SEO.</p>
+          <div class="amount" style="margin-top:14px">50&nbsp;000</div>
+        </div>
+        <div class="card" style="border-color:rgba(216,178,90,.42);background:linear-gradient(160deg,rgba(216,178,90,.1),rgba(255,255,255,.02))">
+          <h3>2 · «Добавляю сам»</h3>
+          <p>Рабочее место: база, вход, роли, операции, отчёты, импорт, публикация.</p>
+          <div class="amount" style="margin-top:14px">75&nbsp;000</div>
+        </div>
+        <div class="card">
+          <h3>3 · ЮKassa и СБП <span style="font-weight:500;color:var(--dim);font-size:10.5px;letter-spacing:.06em">опция</span></h3>
+          <p>Приём платежей, QR СБП, проверка webhook, сверка с учётом.</p>
+          <div class="amount" style="margin-top:14px">45&nbsp;000</div>
+        </div>
+        <div class="card">
+          <h3>4 · Сбер <span style="font-weight:500;color:var(--dim);font-size:10.5px;letter-spacing:.06em">опция</span></h3>
+          <p>OAuth, mTLS, выписки по счёту, автоматическая синхронизация.</p>
+          <div class="amount" style="margin-top:14px">40&nbsp;000</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:28px">
+        <div>
+          <div class="note" style="margin-bottom:6px">Как получается итог</div>
+          <div class="serif" style="font-size:19px;letter-spacing:.02em;color:#E7E9E5;white-space:nowrap">50&nbsp;000 + 75&nbsp;000 + 45&nbsp;000 + 40&nbsp;000 = <span style="color:var(--gold)">210&nbsp;000&nbsp;₽</span></div>
+        </div>
+        <div class="note" style="max-width:352px;text-align:right">Блоки 3–4 — платёжные каналы на 85&nbsp;000&nbsp;₽. Их можно не брать: тогда 50&nbsp;000 + 75&nbsp;000 = <b style="color:var(--gold)">125&nbsp;000&nbsp;₽</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Постановка задачи</span><span><b>02</b> / 21</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Вариант за 50&nbsp;000&nbsp;₽</div>
+      <h2>Что вы получите за 50&nbsp;000&nbsp;₽</h2>
+      <p>Рабочий сайт фонда — без обмана и без мелкого шрифта. Ниже весь состав и то, что в него не входит.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:16px;align-content:start">
+      <div class="card" style="padding:20px 22px">
+        <div class="tag" style="margin-bottom:12px">Входит</div>
+        <ul class="check" style="margin-bottom:0">
+          <li>Индивидуальный дизайн, тёмная тема</li>
+          <li>Адаптив: телефон, планшет, десктоп</li>
+          <li>Миссия, проекты, реквизиты, документы</li>
+          <li>Форма связи и заявки</li>
+          <li>SEO, метрика, sitemap, разметка</li>
+          <li>Домен, хостинг, выкладка</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:20px 22px">
+        <div class="tag" style="margin-bottom:12px;border-color:rgba(180,104,94,.4);color:#D8A39B">Не входит</div>
+        <ul class="cross" style="margin-bottom:0">
+          <li>Добавление и публикация отчётов</li>
+          <li>База операций и категорий</li>
+          <li>Вход, роли, журнал действий</li>
+          <li>Приём платежей ЮKassa и СБП</li>
+          <li>Выписки Сбера и сверка</li>
+          <li>Импорт Excel и дедупликация</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(216,178,90,.45);background:linear-gradient(160deg,rgba(216,178,90,.1),rgba(255,255,255,.02));padding:20px 22px;display:flex;flex-direction:column">
+        <div class="tag" style="margin-bottom:12px;border-color:rgba(216,178,90,.4);color:var(--gold2)">Как тогда менять отчёты</div>
+        <div style="font-size:15px;line-height:1.45;color:#E7E9E5">Вы присылаете таблицу — я правлю данные в коде, собираю и выкладываю сайт заново.</div>
+        <div class="note" style="margin-top:12px">Каждое обновление — отдельная задача и отдельная оплата. Срок — от одного дня.</div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted)">Это не хитрость: так работает сайт без административной части.</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;gap:24px">
+      <div style="font-size:14.5px;color:var(--muted);max-width:880px">50&nbsp;000&nbsp;₽ — <b style="color:var(--text)">честная цена витрины</b>. Но фраза «я сам буду добавлять отчёты» в эту цену не входит.</div>
+      <div class="serif" style="font-size:18px;color:var(--gold);white-space:nowrap">50&nbsp;000&nbsp;₽ · только сайт</div>
+    </div>
+  </div>
+  <div class="foot"><span>Вариант «только сайт»</span><span><b>03</b> / 21</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Почему не /admin</div>
+      <h2>Почему админка не внутри сайта</h2>
+      <p>Страница /admin на публичном домене дешевле на старте. Для фонда она опасна — и вот конкретно почему.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start">
+      <div class="card"><h3>1 · Вход видят все</h3><p>Логин на публичном домене открыт всему интернету: боты подбирают пароли круглосуточно. У приложения — отдельный контур и авторизация устройства.</p></div>
+      <div class="card"><h3>2 · Рядом деньги</h3><p>В браузере — сессия с доступом к платежам и данным. Одна украденная сессия или XSS отдаёт всё, что видит админ.</p></div>
+      <div class="card"><h3>3 · Персональные данные</h3><p>Данные благотворителей по 152-ФЗ. Чем меньше публичных точек входа, тем ниже риск утечки.</p></div>
+      <div class="card"><h3>4 · Это не страница, а система</h3><p>Импорт выписок, дедупликация, роли, журнал, 754 операции. Это 45 часов работы, а не «поставить плагин».</p></div>
+      <div class="card"><h3>5 · Офлайн</h3><p>Пропал интернет — приложение работает с кешем. Браузерная вкладка закрылась — данные не потеряны.</p></div>
+      <div class="card"><h3>6 · Стоимость владения</h3><p>CMS требует обновлений, плагинов и защиты. Каждое обновление — риск. Своё приложение не зависит от чужой платформы.</p></div>
+    </div>
+    <div style="margin-top:16px;border:1px solid rgba(216,178,90,.4);background:linear-gradient(160deg,rgba(216,178,90,.09),rgba(255,255,255,.015));border-radius:16px;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px">
+      <div style="font-size:14.5px;line-height:1.45;max-width:880px">Мы не стали делать /admin, чтобы однажды не объяснять фонду, как утекли данные доноров. <b>75&nbsp;000&nbsp;₽ — это цена отдельного защищённого контура</b>, а не наценка за «красивую админку».</div>
+      <div class="serif" style="font-size:17px;color:var(--gold);white-space:nowrap">отдельный контур</div>
+    </div>
+  </div>
+  <div class="foot"><span>Безопасность и 152-ФЗ</span><span><b>04</b> / 21</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Почему не CRM</div>
+      <h2>CRM не подошла фонду по логике</h2>
+      <p>Проверяли Битрикс24 и amoCRM. Дело не в подписке: CRM считает продажи, а фонд — поступления и отчёты.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-content:start">
+      <table class="tbl tight">
+        <thead><tr><th style="width:46%">Что нужно фонду</th><th>Что даёт CRM</th></tr></thead>
+        <tbody>
+          <tr><td><b>Учёт поступлений по категориям</b></td><td>Сделки и воронка продаж<small>Аналитика заточена под продажи</small></td></tr>
+          <tr><td><b>Публикация отчётов на сайт</b></td><td>Нет<small>Отдельная разработка за отдельные деньги</small></td></tr>
+          <tr><td><b>Импорт выписки Сбера</b></td><td>Нет<small>Ручная загрузка или платный коннектор</small></td></tr>
+          <tr><td><b>Целевые и нецелевые</b></td><td>Нет готовой модели<small>Только «сделка» и «сумма», остальное — настройка</small></td></tr>
+          <tr><td><b>Данные у фонда</b></td><td>Облако вендора<small>Тариф ограничивает доступ и выгрузку</small></td></tr>
+          <tr><td><b>Работа без подписки</b></td><td>Нет<small>Остановка оплаты — остановка доступа</small></td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card" style="padding:18px 20px">
+          <h3>Цена владения</h3>
+          <p>Подписка на каждого пользователя, каждый месяц, бессрочно. Доработка под фонд — по часам интегратора.</p>
+        </div>
+        <div class="card" style="padding:18px 20px">
+          <h3>Выход</h3>
+          <p>Уйти из CRM — значит перенести всё заново: другой формат данных, другая логика отчётов.</p>
+        </div>
+        <div class="card" style="border-color:rgba(216,178,90,.4);padding:18px 20px">
+          <div class="note">Сравнить тарифы</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><a class="lnk" href="https://www.bitrix24.ru/prices/">Битрикс24</a><a class="lnk" href="https://www.amocrm.ru/">amoCRM</a></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px">
+      <div style="font-size:14px;color:var(--muted);max-width:900px">75&nbsp;000&nbsp;₽ — это не «CRM с наценкой». Это другой продукт: учёт + публикация + сверка + офлайн + данные у фонда.</div>
+      <div class="serif" style="font-size:17px;color:var(--gold);white-space:nowrap">другая логика</div>
+    </div>
+  </div>
+  <div class="foot"><span>Почему не готовая CRM</span><span><b>05</b> / 21</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Почему не Excel и не конструктор</div>
+      <h2>Файл и шаблон не заменяют систему</h2>
+      <p>Оба варианта дешевле на старте. Оба упираются в одно: данные фонда живут вне контроля.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start">
+      <div class="card" style="padding:22px 24px">
+        <div class="tag" style="margin-bottom:10px;border-color:rgba(180,104,94,.4);color:#D8A39B">Excel</div>
+        <h3 style="font-size:18px">Файл вместо системы</h3>
+        <ul class="cross" style="margin-top:12px;margin-bottom:0">
+          <li>Копии расходятся: у каждого своя версия</li>
+          <li>Нет прав и журнала: кто изменил — неизвестно</li>
+          <li>Нет публикации: отчёт переносится руками</li>
+          <li>Нет сверки с банком и платежами</li>
+          <li>Утечка файла = утечка всех данных</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:22px 24px">
+        <div class="tag" style="margin-bottom:10px;border-color:rgba(180,104,94,.4);color:#D8A39B">Конструктор</div>
+        <h3 style="font-size:18px">Аренда витрины</h3>
+        <ul class="cross" style="margin-top:12px;margin-bottom:0">
+          <li>Шаблон, который есть у тысяч фондов</li>
+          <li>Нет своей базы и учёта денег</li>
+          <li>Платежи и сверка — вручную</li>
+          <li>Ограничения платформы и подписка</li>
+          <li>Переезд = потеря времени и данных</li>
+        </ul>
+        <div class="note" style="margin-top:10px">750–1&nbsp;250&nbsp;₽/мес — аренда, не владение</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;border:1px solid rgba(63,174,134,.35);background:linear-gradient(160deg,rgba(63,174,134,.1),rgba(255,255,255,.015));border-radius:16px;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px">
+      <div style="font-size:14.5px;line-height:1.45;max-width:880px">Excel и конструктор не «плохие». Они просто не про учёт денег фонда и не про публикацию отчётов. Поэтому 75&nbsp;000&nbsp;₽ — <b>за рабочее место</b>, а не за «красивую админку».</div>
+      <div class="serif" style="font-size:17px;color:#8FDDBF;white-space:nowrap">данные у фонда</div>
+    </div>
+  </div>
+  <div class="foot"><span>Почему не Excel и не конструктор</span><span><b>06</b> / 21</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Факт, а не обещание</div>
+      <h2>Всё это уже сделано и работает</h2>
+      <p>Ниже — не макет и не план. Действующий сайт, действующее приложение и публичный репозиторий с историей изменений. Смета — за эту работу, которую можно открыть и потрогать, а не за обещание её сделать.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:600px 1fr;gap:26px">
+      <div class="shot" style="height:430px">
+        <img src="assets/site-hero.jpg" alt="Публичный сайт фонда">
+        <div class="cap">fond-urakhinskogo.ru · публичный сайт</div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <ul class="check" style="flex:1">
+          <li><b>Публичный сайт</b> — домен, дизайн, адаптив, донат-форма, раздел отчётов.<br><span class="lnk">fond-urakhinskogo.ru</span></li>
+          <li><b>Учёт операций</b> — 754 операции, 98 категорий, фильтры, массовые действия.</li>
+          <li><b>Отчёты и аналитика</b> — дашборд, динамика по месяцам, категории, экспорт.</li>
+          <li><b>Платежи</b> — ЮKassa, СБП и Сбер: создание, подтверждение, сверка.</li>
+          <li><b>Импорт и дедупликация</b> — Excel/CSV и банковские выписки.</li>
+          <li><b>Роли и доступ</b> — авторизация устройства, права, журнал действий.</li>
+        </ul>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo">Код на GitHub</a>
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/tags">Версии сборок</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>431 коммит · 6 версий · Windows / macOS / Linux</span><span><b>07</b> / 21</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Смета</div>
+      <h2>210&nbsp;000&nbsp;₽ — четыре блока, без скрытых строк</h2>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1.55fr 1fr;gap:40px">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Блок</th><th>Что входит</th><th style="text-align:right">Стоимость</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Публичный сайт</b><br><span class="note">витрина фонда</span></td>
+              <td>Дизайн, страницы, адаптив, SEO и метрика<small>Показывает данные, но не создаёт их</small></td>
+              <td class="amount">50&nbsp;000</td>
+            </tr>
+            <tr>
+              <td><b>Админ-приложение</b><br><span class="note">рабочее место</span></td>
+              <td>База, операции, дашборд, отчёты, импорт, роли, публикация<small>Windows / macOS / Linux, офлайн-кеш</small></td>
+              <td class="amount">75&nbsp;000</td>
+            </tr>
+            <tr>
+              <td><b>ЮKassa + СБП</b><br><span class="note">опция · можно не брать</span></td>
+              <td>Создание платежа, QR СБП, webhook с проверкой, сверка<small>Плюс история платежей в учёте</small></td>
+              <td class="amount">45&nbsp;000</td>
+            </tr>
+            <tr>
+              <td><b>Сбер</b><br><span class="note">опция · можно не брать</span></td>
+              <td>OAuth, mTLS, выписки, нормализация, авто-синхронизация<small>Защищённое хранение токенов, AES-256-GCM</small></td>
+              <td class="amount">40&nbsp;000</td>
+            </tr>
+            <tr class="total">
+              <td><b>Итого</b></td>
+              <td class="note">Одна спецификация, один акт приёмки, цена не меняется</td>
+              <td class="amount">210&nbsp;000&nbsp;₽</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note" style="margin-top:12px">50&nbsp;000 + 75&nbsp;000 + 45&nbsp;000 + 40&nbsp;000 = <b style="color:var(--gold)">210&nbsp;000&nbsp;₽</b>. Без платёжных блоков — 125&nbsp;000&nbsp;₽.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <div class="note" style="margin-bottom:10px">Структура суммы</div>
+        <div style="display:flex;height:16px;border-radius:999px;overflow:hidden;border:1px solid var(--line2)">
+          <div style="width:23.8%;background:#3FAE86"></div>
+          <div style="width:35.7%;background:#D8B25A"></div>
+          <div style="width:21.4%;background:#5E8FB8"></div>
+          <div style="width:19.1%;background:#8C6FA8"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;font-size:12px;color:var(--muted)">
+          <div><span style="display:inline-block;width:8px;height:8px;background:#3FAE86;border-radius:2px;margin-right:7px"></span>Сайт · 24%</div>
+          <div><span style="display:inline-block;width:8px;height:8px;background:#D8B25A;border-radius:2px;margin-right:7px"></span>Админка · 36%</div>
+          <div><span style="display:inline-block;width:8px;height:8px;background:#5E8FB8;border-radius:2px;margin-right:7px"></span>ЮKassa · 21% · опция</div>
+          <div><span style="display:inline-block;width:8px;height:8px;background:#8C6FA8;border-radius:2px;margin-right:7px"></span>Сбер · 19% · опция</div>
+        </div>
+        <div class="card" style="margin-top:26px;padding:16px 18px">
+          <p style="margin:0;font-size:13px"><b style="color:var(--text)">Наценок нет.</b> Ни за рассрочку, ни за «срочность», ни за ведение. Сумма одинакова при любом графике платежей.</p>
+        </div>
+        <div class="note" style="margin-top:16px">Ориентир по рынку РФ: сопоставимый объём — 300&nbsp;000–480&nbsp;000&nbsp;₽. Мы называем 210&nbsp;000, потому что часть работы уже выполнена и не перепродаётся заново.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Смета</span><span><b>08</b> / 21</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Составы</div>
+      <h2>Три состава — три честные цены</h2>
+      <p>210&nbsp;000&nbsp;₽ — это полный состав, а не обязательный минимум. Ниже видно, что именно меняется вместе с ценой.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start">
+      <div class="card" style="padding:22px 24px;display:flex;flex-direction:column">
+        <div class="tag" style="margin-bottom:12px">Только сайт</div>
+        <div class="serif" style="font-size:40px;line-height:1;color:var(--text)">50&nbsp;000&nbsp;₽</div>
+        <h3 style="margin-top:10px">Витрина фонда</h3>
+        <p>Дизайн, страницы, адаптив, SEO. Отчёты вносит разработчик по заявке.</p>
+        <ul class="cross" style="margin-top:12px;margin-bottom:0">
+          <li>Нет базы и публикации</li>
+          <li>Нет входа и ролей</li>
+          <li>Нет приёма платежей</li>
+        </ul>
+        <div class="note" style="margin-top:auto;padding-top:12px">Задача «добавляю сам» не решена</div>
+      </div>
+      <div class="card" style="padding:22px 24px;border-color:rgba(216,178,90,.5);background:linear-gradient(160deg,rgba(216,178,90,.11),rgba(255,255,255,.02));display:flex;flex-direction:column">
+        <div class="tag" style="margin-bottom:12px;border-color:rgba(216,178,90,.45);color:var(--gold2)">Минимум для фонда</div>
+        <div class="serif" style="font-size:40px;line-height:1;color:var(--gold)">125&nbsp;000&nbsp;₽</div>
+        <h3 style="margin-top:10px">Сайт + рабочее место</h3>
+        <p>Всё из первого и база, вход, роли, отчёты, импорт, публикация, офлайн.</p>
+        <ul class="check" style="margin-top:12px;margin-bottom:0">
+          <li>Вы добавляете отчёты сами</li>
+          <li>Публикация в один клик</li>
+          <li>Данные в контуре фонда</li>
+        </ul>
+        <div class="note" style="margin-top:auto;padding-top:12px">Закрывает вашу фразу целиком</div>
+      </div>
+      <div class="card" style="padding:22px 24px;display:flex;flex-direction:column">
+        <div class="tag" style="margin-bottom:12px">Полный состав</div>
+        <div class="serif" style="font-size:40px;line-height:1;color:var(--text)">210&nbsp;000&nbsp;₽</div>
+        <h3 style="margin-top:10px">Всё вместе</h3>
+        <p>Всё из второго и приём платежей ЮKassa/СБП, выписки Сбера с автосверкой.</p>
+        <ul class="check" style="margin-top:12px;margin-bottom:0">
+          <li>Донаты прямо на сайте</li>
+          <li>Сверка с банком</li>
+          <li>Один акт на всё</li>
+        </ul>
+        <div class="note" style="margin-top:auto;padding-top:12px">Платежи — опция: без них 125&nbsp;000&nbsp;₽</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:13px;gap:24px">
+      <div>
+        <div class="note" style="margin-bottom:5px">Арифметика составов</div>
+        <div class="serif" style="font-size:18px;color:#E7E9E5;white-space:nowrap">50&nbsp;000 + 75&nbsp;000 = 125&nbsp;000 <span style="color:var(--dim)">·</span> 125&nbsp;000 + 45&nbsp;000 + 40&nbsp;000 = <span style="color:var(--gold)">210&nbsp;000&nbsp;₽</span></div>
+      </div>
+      <div class="note" style="max-width:360px;text-align:right">Дешевле 50&nbsp;000 — это уже не этот сайт: шаблон без базы, без ваших отчётов и без публикации.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Составы и цены</span><span><b>09</b> / 21</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Ваше встречное предложение</div>
+      <h2>100&nbsp;000&nbsp;₽ — разбираю по пунктам</h2>
+      <p>Спасибо за прямоту. В одном пункте вы правы, в двух — нет. Покажу, где именно.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:14px 22px;display:grid;grid-template-columns:248px 1fr;gap:22px;align-items:center">
+        <div><div class="tag" style="border-color:rgba(216,178,90,.45);color:var(--gold2)">Здесь вы правы</div><h3 style="margin-top:8px;font-size:16px">Форму выбрал я</h3></div>
+        <p style="margin:0">Вы просили «добавлять самому». Я сам решил, что это отдельное приложение, и не согласовал форму заранее. Это моя ошибка в процессе — но не в цене.</p>
+      </div>
+      <div class="card" style="padding:14px 22px;display:grid;grid-template-columns:248px 1fr;gap:22px;align-items:center">
+        <div><div class="tag" style="border-color:rgba(180,104,94,.4);color:#D8A39B">Не соглашусь</div><h3 style="margin-top:8px;font-size:16px">75&nbsp;000 придумал не я</h3></div>
+        <p style="margin:0">Цену определяет объём: база, вход, роли, импорт выписок, отчёты, публикация, офлайн. Это 45 часов работы — и есть 75&nbsp;000&nbsp;₽.</p>
+      </div>
+      <div class="card" style="padding:14px 22px;display:grid;grid-template-columns:248px 1fr;gap:22px;align-items:center">
+        <div><div class="tag" style="border-color:rgba(180,104,94,.4);color:#D8A39B">Не соглашусь</div><h3 style="margin-top:8px;font-size:16px">85&nbsp;000 — не «сверху»</h3></div>
+        <p style="margin:0">Это два отдельных канала: ЮKassa и СБП — 45&nbsp;000, Сбер — 40&nbsp;000. Каждый можно не брать. Без них состав стоит 125&nbsp;000&nbsp;₽.</p>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:1.12fr 1fr;gap:18px">
+      <div class="card" style="border-color:rgba(216,178,90,.45);padding:15px 20px">
+        <div class="note">Арифметика вашего предложения</div>
+        <div class="serif" style="font-size:17px;line-height:1.4;margin-top:6px;color:#E7E9E5">100&nbsp;000 = 50&nbsp;000 (сайт) + 50&nbsp;000 (рабочее место)</div>
+        <div style="font-size:13.5px;margin-top:8px;color:var(--muted)">Рабочее место стоит 75&nbsp;000&nbsp;₽ → до 100&nbsp;000 не хватает <b style="color:var(--gold)">25&nbsp;000&nbsp;₽</b>.</div>
+      </div>
+      <div class="card" style="padding:15px 20px">
+        <div class="note">Что можно сделать в этих рамках</div>
+        <ul class="check" style="margin-top:8px;margin-bottom:0;font-size:13.5px">
+          <li>125&nbsp;000 — сайт + рабочее место, без платежей</li>
+          <li>50&nbsp;000 сейчас + 75&nbsp;000 после запуска — тот же итог</li>
+          <li>210&nbsp;000 — полный состав с платежами</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px">Уступить могу только составом: убрать платежи — минус 85&nbsp;000. Уступить за счёт уже выполненной работы — значит продать её дешевле, чем она стоит.</div>
+  </div>
+  <div class="foot"><span>Ответ на 100&nbsp;000&nbsp;₽</span><span><b>10</b> / 21</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Блок 1 · 50&nbsp;000&nbsp;₽</div>
+      <h2>Сайт: витрина, которая показывает данные</h2>
+      <p>Это полноценный публичный сайт фонда. Но он читает подготовленные данные, а не создаёт их.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1.15fr 1fr;gap:26px">
+      <div class="card" style="padding:24px 26px">
+        <div class="tag" style="margin-bottom:14px">Входит</div>
+        <ul class="check">
+          <li>Индивидуальный дизайн под фонд, тёмная премиальная тема</li>
+          <li>Адаптив: телефон, планшет, десктоп</li>
+          <li>Миссия, проекты, реквизиты, контакты, документы</li>
+          <li>Страница отчётов: вывод опубликованных данных</li>
+          <li>SEO, метрика, sitemap, микроразметка</li>
+          <li>Защита от копирования и нежелательных изменений</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:22px 24px">
+          <div class="tag" style="margin-bottom:12px;border-color:rgba(180,104,94,.4);color:#D8A39B">Не входит</div>
+          <ul class="cross" style="margin-bottom:0">
+            <li>База данных, добавление и публикация отчётов (блок 2 · 75&nbsp;000)</li>
+            <li>Приём платежей: ЮKassa и СБП (блок 3 · 45&nbsp;000)</li>
+            <li>Выписки Сбера и автосверка (блок 4 · 40&nbsp;000)</li>
+            <li>CRM, рассылки, склад, бухгалтерия</li>
+            <li>Многоязычность и личные кабинеты благотворителей</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:rgba(216,178,90,.35);padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div class="serif" style="font-size:21px;line-height:1.35">Сайт — это витрина.<br>Он показывает то, что уже опубликовано.</div>
+          <p style="margin-top:10px">Чтобы «добавлять самому», нужен второй продукт — рабочее место с базой, входом, правами и публикацией. Оно в блоке 2 — 75&nbsp;000&nbsp;₽.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Публичная часть</span><span><b>11</b> / 21</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Блок 2 · 75&nbsp;000&nbsp;₽</div>
+      <h2>Админ-приложение: то самое «добавляю сам»</h2>
+      <p>Отдельное приложение для Windows, macOS и Linux. Не страница /admin внутри шаблона, а рабочее место с базой, ролями и публикацией.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:660px 1fr;gap:24px">
+      <div class="shot" style="height:404px">
+        <img src="assets/app-operations.png" alt="Операции в приложении">
+        <div class="cap">Реальное приложение · раздел «Операции»</div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <table class="tbl" style="margin-top:-6px">
+          <tbody>
+            <tr><td><b>Операции</b><small>754 записи, 98 категорий, фильтры, массовые действия</small></td></tr>
+            <tr><td><b>Дашборд</b><small>Остатки, динамика, структура поступлений</small></td></tr>
+            <tr><td><b>Отчёты</b><small>Периоды, категории, экспорт в Excel</small></td></tr>
+            <tr><td><b>Импорт</b><small>Excel/CSV, банковские выписки, дедупликация</small></td></tr>
+            <tr><td><b>Роли и доступ</b><small>Авторизация устройства, права, журнал действий</small></td></tr>
+            <tr><td><b>Публикация</b><small>Скрыть/показать операцию на сайте за один клик</small></td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/pages/OperationsPage.tsx">OperationsPage.tsx</a>
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/pages/ReportsPage.tsx">ReportsPage.tsx</a>
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/lib/importUtils.ts">importUtils.ts</a>
+          <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/supabase/schema.sql">Схема и RLS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Рабочее место директора</span><span><b>12</b> / 21</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Блоки 3–4 · 85&nbsp;000&nbsp;₽</div>
+      <h2>Платежи: два канала, полная сверка</h2>
+      <p>Интеграция — это не «подключить кнопку». Это создание платежа, подтверждение через API банка, запись в базу и защита от подмены.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;gap:16px">
+      <div class="grid2" style="gap:16px">
+        <div class="card" style="border-color:rgba(94,143,184,.4)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <h3 style="font-size:19px">ЮKassa + СБП</h3><div class="amount">45&nbsp;000</div>
+          </div>
+          <ul class="check" style="margin-top:14px">
+            <li>Создание платежа и возврат ссылки на оплату</li>
+            <li>QR-код СБП, выбор банка, статусы</li>
+            <li>Webhook: проверка платежа запросом в API, а не «на слово»</li>
+            <li>История платежей и сверка с операциями фонда</li>
+            <li>Тестовый и боевой режимы, защита от дублей</li>
+            <li>Возвраты и статусы платежей в учёте</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/docs/YOOKASSA_SBP.md">Документация</a>
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/supabase/functions/yookassa-webhook/index.ts">Webhook</a>
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/supabase/migrations/20261129120000_yookassa_sbp.sql">Миграция</a>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(140,111,168,.42)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <h3 style="font-size:19px">Сбер</h3><div class="amount">40&nbsp;000</div>
+          </div>
+          <ul class="check" style="margin-top:14px">
+            <li>OAuth-авторизация и обновление токенов</li>
+            <li>mTLS-соединение с сертификатом .p12</li>
+            <li>Загрузка выписок по счёту и транзакциям</li>
+            <li>Нормализация и автоматическая синхронизация</li>
+            <li>Токены в защищённом хранилище AES-256-GCM</li>
+            <li>Диагностика соединения прямо в приложении</li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/docs/SBER_INTEGRATION.md">Документация</a>
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/electron/sber-api/index.ts">Код интеграции</a>
+            <a class="lnk" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/.github/workflows/sber-auto-sync.yml">Авто-синхронизация</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div class="card" style="padding:14px 18px"><div class="note">Подтверждение</div><div style="font-size:14px;margin-top:4px">Сумма и статус сверяются напрямую с API</div></div>
+        <div class="card" style="padding:14px 18px"><div class="note">Дубли</div><div style="font-size:14px;margin-top:4px">Идемпотентность и уникальные индексы</div></div>
+        <div class="card" style="padding:14px 18px"><div class="note">Доступ</div><div style="font-size:14px;margin-top:4px">Секреты только на сервере и в защищённом хранилище</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:2px">
+        <div style="font-size:14px;color:var(--muted)">Два независимых канала: сбой одного не останавливает учёт поступлений.</div>
+        <div class="serif" style="font-size:19px;color:var(--gold);white-space:nowrap">45&nbsp;000 + 40&nbsp;000 = 85&nbsp;000&nbsp;₽</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Платёжные интеграции</span><span><b>13</b> / 21</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Рынок РФ · срез 06.12.2026</div>
+      <h2>Сколько это стоит на рынке РФ</h2>
+      <p>Не «мнение разработчика», а открытые прайсы и живые заказы. Ссылки кликабельны, цифры можно проверить.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;gap:0">
+      <table class="tbl">
+        <thead><tr><th style="width:31%">Что покупается</th><th style="width:20%">Цена</th><th>Что входит</th><th style="width:16%;text-align:right">Источник</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Сайт-визитка / лендинг на шаблоне</b></td>
+            <td><span class="num" style="font-size:18px">15&nbsp;000 – 50&nbsp;000&nbsp;₽</span></td>
+            <td>3–5 экранов, форма заявки, без собственной админки и учёта<small>Верхняя граница — это и есть 50&nbsp;000&nbsp;₽</small></td>
+            <td style="text-align:right"><a class="lnk" href="https://www.fl.ru/projects/category/saity/">FL.ru</a></td>
+          </tr>
+          <tr>
+            <td><b>Сайт на WordPress с типовой админкой</b></td>
+            <td><span class="num" style="font-size:18px">от 60&nbsp;000&nbsp;₽</span></td>
+            <td>Шаблон, стандартные роли, редактирование страниц<small>Без платёжной сверки, импорта и публикации отчётов</small></td>
+            <td style="text-align:right"><a class="lnk" href="https://www.fl.ru/projects/5531283/novyiy-sayt-teatra-publichnaya-chast-i-udobnaya-adminka.html">Заказ · 60&nbsp;000</a></td>
+          </tr>
+          <tr>
+            <td><b>Сайт на 1С-Битрикс</b></td>
+            <td><span class="num" style="font-size:18px">4&nbsp;970 – 67&nbsp;550&nbsp;₽</span></td>
+            <td>Только лицензия CMS. Внедрение, дизайн и интеграции — отдельно<small>Энтерпрайз — 1&nbsp;950&nbsp;000&nbsp;₽ за лицензию</small></td>
+            <td style="text-align:right"><a class="lnk" href="https://www.1c-bitrix.ru/buy/cms.php">1С-Битрикс</a></td>
+          </tr>
+          <tr>
+            <td><b>Сервис с интеграциями</b></td>
+            <td><span class="num" style="font-size:18px">100&nbsp;000 – 300&nbsp;000&nbsp;₽</span></td>
+            <td>Сайт + внешние сервисы, обмен данными, автоматизация<small>Живой заказ: сайт и сервис гарантийного обслуживания — 300&nbsp;000&nbsp;₽</small></td>
+            <td style="text-align:right"><a class="lnk" href="https://www.fl.ru/projects/5531381/sayt--servis-garantiynogo-obslujivaniya-s-pomoschyu-integratsiy.html">Заказ · 300&nbsp;000</a></td>
+          </tr>
+          <tr>
+            <td><b>Конструктор (Tilda и similar)</b></td>
+            <td><span class="num" style="font-size:18px">750 – 1&nbsp;250&nbsp;₽/мес</span></td>
+            <td>Аренда шаблона на чужой платформе<small>Нет своей базы, учёта денег и платёжной сверки</small></td>
+            <td style="text-align:right"><a class="lnk" href="https://www.tilda.cc/ru/pricing/">Tilda</a></td>
+          </tr>
+          <tr style="background:rgba(216,178,90,.055)">
+            <td><b style="color:var(--gold2)">Наша смета</b></td>
+            <td><span class="num" style="font-size:20px">210&nbsp;000&nbsp;₽</span></td>
+            <td>Сайт + своё приложение + ЮKassa/СБП + Сбер + перенос 754 операций</td>
+            <td style="text-align:right"><span class="note">этот документ</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px">
+        <div style="font-size:14.5px;color:var(--muted);max-width:900px">Вывод: 50&nbsp;000&nbsp;₽ — это <b style="color:var(--text)">визитка или шаблонный сайт</b>. Возможность самому добавлять данные начинается с 60&nbsp;000&nbsp;₽ на шаблоне и с 100&nbsp;000–300&nbsp;000&nbsp;₽, когда нужны интеграции.</div>
+        <div class="serif" style="font-size:17px;color:var(--gold);white-space:nowrap">50k ≠ CMS</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Сравнение с рынком</span><span><b>14</b> / 21</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Арифметика</div>
+      <h2>50&nbsp;000&nbsp;₽ — это 12–20 часов по рынку</h2>
+      <p>Средняя ставка разработки в РФ — 2&nbsp;500–4&nbsp;000&nbsp;₽/час. В нашей смете 210&nbsp;000&nbsp;₽ за ≈120 часов — это 1&nbsp;750&nbsp;₽/час, ниже рынка.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1.25fr 1fr;gap:34px">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:12px"><span>Блок</span><span>Часы</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Публичный сайт <span class="note">· 50&nbsp;000&nbsp;₽</span></span><span class="num">30 ч</span></div>
+            <div style="height:10px;background:rgba(255,255,255,.06);border-radius:999px;margin-top:6px"><div style="width:25%;height:100%;background:#3FAE86;border-radius:999px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Админ-приложение <span class="note">· 75&nbsp;000&nbsp;₽</span></span><span class="num">45 ч</span></div>
+            <div style="height:10px;background:rgba(255,255,255,.06);border-radius:999px;margin-top:6px"><div style="width:37.5%;height:100%;background:#D8B25A;border-radius:999px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>ЮKassa + СБП <span class="note">· 45&nbsp;000&nbsp;₽</span></span><span class="num">25 ч</span></div>
+            <div style="height:10px;background:rgba(255,255,255,.06);border-radius:999px;margin-top:6px"><div style="width:20.8%;height:100%;background:#5E8FB8;border-radius:999px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:14px"><span>Сбер <span class="note">· 40&nbsp;000&nbsp;₽</span></span><span class="num">20 ч</span></div>
+            <div style="height:10px;background:rgba(255,255,255,.06);border-radius:999px;margin-top:6px"><div style="width:16.7%;height:100%;background:#8C6FA8;border-radius:999px"></div></div>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:16px"><b>Итого</b><b class="num">120 ч</b></div>
+        </div>
+        <div class="note" style="margin-top:14px">Оценка включает дизайн, код, тесты, документацию и приёмку. Обучение и 30 дней гарантии в часы не входят, но уже включены в стоимость блоков.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <div class="card" style="padding:20px 22px">
+          <div class="note">Если считать по рынку</div>
+          <div class="serif" style="font-size:30px;color:var(--gold);margin-top:6px">300&nbsp;000 – 480&nbsp;000&nbsp;₽</div>
+          <p style="margin-top:4px">120 часов × 2&nbsp;500–4&nbsp;000&nbsp;₽/час</p>
+        </div>
+        <div class="card" style="padding:20px 22px">
+          <div class="note">Наша цена</div>
+          <div class="serif" style="font-size:30px;color:var(--text);margin-top:6px">210&nbsp;000&nbsp;₽</div>
+          <p style="margin-top:4px">≈1&nbsp;750&nbsp;₽/час. Ниже рынка, потому что не перепродаём уже сделанное.</p>
+        </div>
+        <div class="card" style="border-color:rgba(180,104,94,.35);padding:18px 22px">
+          <div class="note">Что можно сделать за 50&nbsp;000&nbsp;₽</div>
+          <div style="font-size:14.5px;margin-top:5px;color:var(--text)">Только визитку: 12–20 часов дизайна и вёрстки. Ни админки, ни платежей, ни базы.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Трудозатраты</span><span><b>15</b> / 21</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Честный ответ</div>
+      <h2>Почему точная цена не звучала сразу</h2>
+      <p>Потому что до брифа это было бы гадание. Мы поступили иначе: назвали диапазон, зафиксировали состав и только потом назвали точную сумму.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative">
+        <div style="padding:0 22px 0 0;border-right:1px solid var(--line2)">
+          <div class="num" style="font-size:34px">01</div>
+          <h3 style="margin-top:8px">Бриф</h3>
+          <p class="note" style="margin-top:6px">Что должно быть: сайт, отчёты, оплата, банк, роли. Ваши слова, не догадки.</p>
+        </div>
+        <div style="padding:0 22px;border-right:1px solid var(--line2)">
+          <div class="num" style="font-size:34px">02</div>
+          <h3 style="margin-top:8px">Диапазон</h3>
+          <p class="note" style="margin-top:6px">200&nbsp;000–215&nbsp;000&nbsp;₽. Сначала вилка, а не случайная цифра.</p>
+        </div>
+        <div style="padding:0 22px;border-right:1px solid var(--line2)">
+          <div class="num" style="font-size:34px">03</div>
+          <h3 style="margin-top:8px">Фиксация</h3>
+          <p class="note" style="margin-top:6px">Спецификация на 210&nbsp;000&nbsp;₽: состав, сроки, приёмка. Дальше цена не меняется.</p>
+        </div>
+        <div style="padding-left:22px">
+          <div class="num" style="font-size:34px">04</div>
+          <h3 style="margin-top:8px">Приёмка</h3>
+          <p class="note" style="margin-top:6px">Этапы, демонстрация, акт. Платите за принятый результат, а не за обещание.</p>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(216,178,90,.4);padding:22px 26px;display:flex;gap:28px;align-items:center">
+        <div class="serif" style="font-size:23px;line-height:1.35;max-width:640px">«Назвать точную цену кастомной системы до брифа — значит либо завысить, либо потом просить доплату. Мы не делаем ни того, ни другого».</div>
+        <div style="flex:1;border-left:1px solid var(--line2);padding-left:28px">
+          <div class="note">Что это даёт вам</div>
+          <div style="font-size:14px;margin-top:6px;line-height:1.5">Понятный объём, фиксированную сумму, отсутствие «сюрпризов» в процессе и право принять работу по факту.</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px">
+        <div class="note">Вилка 200&nbsp;000–215&nbsp;000&nbsp;₽ относилась к полному составу. 50&nbsp;000 и 125&nbsp;000 — другие составы, а не скидка.</div>
+        <div class="serif" style="font-size:17px;color:var(--gold)">фиксировано</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Прозрачность сметы</span><span><b>16</b> / 21</span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Оплата</div>
+      <h2>Три графика — одна цена</h2>
+      <p>210&nbsp;000&nbsp;₽ при любом варианте. Это не кредит и не банковская рассрочка: проценты не начисляются, сумма не растёт.</p>
+    </header>
+    <div class="body" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div class="grid3" style="gap:16px">
+        <div class="card" style="padding:24px 26px">
+          <div class="tag" style="margin-bottom:12px">Вариант 1</div>
+          <div class="serif" style="font-size:44px;line-height:1;color:var(--gold)">100%</div>
+          <div style="font-size:19px;margin-top:10px">210&nbsp;000&nbsp;₽ одним платежом</div>
+          <p>Старт сразу после поступления. Один акт по завершении.</p>
+          <div class="note" style="margin-top:10px">0% · без наценки</div>
+        </div>
+        <div class="card" style="padding:24px 26px;border-color:rgba(216,178,90,.42)">
+          <div class="tag" style="margin-bottom:12px">Вариант 2</div>
+          <div class="serif" style="font-size:44px;line-height:1;color:var(--gold)">2 × 105&nbsp;000</div>
+          <div style="font-size:19px;margin-top:10px">Два равных платежа</div>
+          <p>50% на старте, 50% после демонстрации и приёмки.</p>
+          <div class="note" style="margin-top:10px">0% · без наценки</div>
+        </div>
+        <div class="card" style="padding:24px 26px">
+          <div class="tag" style="margin-bottom:12px">Вариант 3</div>
+          <div class="serif" style="font-size:44px;line-height:1;color:var(--gold)">3 × 70&nbsp;000</div>
+          <div style="font-size:19px;margin-top:10px">Три этапа</div>
+          <p>Сайт · приложение · платежи. Акт после каждого этапа.</p>
+          <div class="note" style="margin-top:10px">0% · без наценки</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px">
+        <div class="card" style="padding:20px 24px">
+          <h3>Что важно знать</h3>
+          <ul class="check" style="margin-top:10px;margin-bottom:0">
+            <li>Скидок нет — и наценок тоже нет</li>
+            <li>График не влияет на сумму: 210&nbsp;000&nbsp;₽ в любом варианте</li>
+            <li>Можно платить по этапам, а не только вперёд за всё</li>
+            <li>Закрывающие документы: счёт, акт, спецификация</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:20px 24px;display:flex;flex-direction:column;justify-content:center">
+          <div class="note">Если нужен только сайт</div>
+          <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px"><div class="serif" style="font-size:34px;color:var(--text)">50&nbsp;000&nbsp;₽</div><div style="font-size:13px;color:var(--muted)">без админки, платежей и Сбера</div></div>
+          <p style="margin-top:8px">Вариант существует. Но добавлять отчёты самостоятельно в нём нельзя — их вносит разработчик.</p>
+          <p style="margin-top:6px">Для состава 125&nbsp;000&nbsp;₽: 50&nbsp;000 на старте + 75&nbsp;000 после запуска.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>График платежей</span><span><b>17</b> / 21</span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Передача</div>
+      <h2>Что вы получаете на руки</h2>
+      <p>Не «доступ к чужому аккаунту», а собственные активы фонда и полный комплект документов.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-content:start">
+      <div class="card" style="padding:22px 24px"><h3>Исходный код</h3><p>Репозиторий фонда на GitHub. История изменений, возможность привлечь другого разработчика.</p></div>
+      <div class="card" style="padding:22px 24px"><h3>Домен и хостинг</h3><p>Домен, сайт и база Supabase передаются фонду. Никакой зависимости от исполнителя.</p></div>
+      <div class="card" style="padding:22px 24px"><h3>Платёжные кабинеты</h3><p>ЮKassa и Сбер — ваши реквизиты и ваши договоры. Мы только настраиваем интеграцию.</p></div>
+      <div class="card" style="padding:22px 24px"><h3>Документы</h3><p>Спецификация, акт приёмки, инструкция. Права переходят после полной оплаты.</p></div>
+      <div class="card" style="padding:22px 24px"><h3>Обучение</h3><p>1 час демонстрации и письменная инструкция: как добавить отчёт, скрыть операцию, выгрузить данные.</p></div>
+      <div class="card" style="padding:22px 24px"><h3>Гарантия</h3><p>30 дней на исправление ошибок, допущенных при разработке. Бесплатно и без споров.</p></div>
+    </div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="note" style="max-width:820px">Отдельно фиксируем: персональные данные благотворителей не передаются третьим лицам, доступ к ним ограничен ролями и журналируется.</div>
+      <div class="serif" style="font-size:16px;color:var(--gold);white-space:nowrap">30 дней гарантии</div>
+    </div>
+  </div>
+  <div class="foot"><span>Передача результата</span><span><b>18</b> / 21</span></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" id="s19">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Право и шариат</div>
+      <h2>Прозрачно по закону и по шариату</h2>
+      <p>Обе рамки совпадают в одном: нет скрытых условий, нет процентов, есть понятный предмет и цена.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card" style="padding:22px 26px">
+        <div class="tag" style="margin-bottom:12px">Российское право</div>
+        <ul class="check" style="margin-bottom:0">
+          <li><b>Договор подряда / оказания услуг</b> — гл. 37 и 39 ГК РФ</li>
+          <li><b>Спецификация</b> — предмет, объём, сроки, цена</li>
+          <li><b>Акт приёмки</b> — подтверждение результата</li>
+          <li><b>152-ФЗ</b> — персональные данные и конфиденциальность</li>
+          <li><b>54-ФЗ</b> — чеки при онлайн-платежах</li>
+          <li><b>Исключительные права</b> — переходят фонду после оплаты</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:22px 26px;border-color:rgba(63,174,134,.35)">
+        <div class="tag" style="margin-bottom:12px">Шариат</div>
+        <ul class="check" style="margin-bottom:0">
+          <li><b>Нет риба</b> — 0% за рассрочку и любой график</li>
+          <li><b>Нет гарара</b> — предмет и цена определены заранее</li>
+          <li><b>Нет майсира</b> — нет спекулятивной или случайной части</li>
+          <li><b>Нет обмана</b> — полная смета и открытый список работ</li>
+          <li><b>Оплата за труд и результат</b> — не «деньги за деньги»</li>
+          <li><b>Прозрачность</b> — акт, спецификация, доступ к коду</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px">
+      <div class="note" style="max-width:930px">Окончательное религиозное заключение по конкретной сделке остаётся за квалифицированным специалистом. Со своей стороны гарантируем: процентных условий, скрытых платежей и неопределённости в договоре нет.</div>
+      <div class="serif" style="font-size:16px;color:var(--gold);white-space:nowrap">0% · фикс · акт</div>
+    </div>
+  </div>
+  <div class="foot"><span>Соответствие требованиям</span><span><b>19</b> / 21</span></div>
+</section>
+
+<!-- 20 -->
+<section class="slide" id="s20">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">Доказательства</div>
+      <h2>Каждый модуль закреплён ссылкой</h2>
+      <p>Публичный репозиторий, живые документы и история изменений. Можно открыть и проверить в любой момент.</p>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;align-content:start">
+      <a class="card" style="padding:12px 16px;display:block" href="https://fond-urakhinskogo.ru/">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Публичный сайт</h3><span class="note">live</span></div>
+        <div class="note" style="margin-top:3px">fond-urakhinskogo.ru · работает</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/pages/OperationsPage.tsx">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Операции и публикация</h3><span class="note">код</span></div>
+        <div class="note" style="margin-top:3px">src/pages/OperationsPage.tsx</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/pages/DashboardPage.tsx">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Дашборд</h3><span class="note">код</span></div>
+        <div class="note" style="margin-top:3px">src/pages/DashboardPage.tsx</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/pages/ReportsPage.tsx">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Отчёты</h3><span class="note">код</span></div>
+        <div class="note" style="margin-top:3px">src/pages/ReportsPage.tsx</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/src/lib/importUtils.ts">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Импорт и дедупликация</h3><span class="note">код</span></div>
+        <div class="note" style="margin-top:3px">src/lib/importUtils.ts</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/docs/YOOKASSA_SBP.md">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">ЮKassa и СБП</h3><span class="note">документ</span></div>
+        <div class="note" style="margin-top:3px">docs/YOOKASSA_SBP.md + webhook + миграция</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/docs/SBER_INTEGRATION.md">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Сбер</h3><span class="note">документ</span></div>
+        <div class="note" style="margin-top:3px">docs/SBER_INTEGRATION.md + electron/sber-api</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/blob/master/supabase/migrations/20261205_device_activation.sql">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Права и защита</h3><span class="note">SQL</span></div>
+        <div class="note" style="margin-top:3px">RLS-политики, роли, авторизация устройства</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/commits/master">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">История работы</h3><span class="note">431</span></div>
+        <div class="note" style="margin-top:3px">Коммиты и даты — видно, что работа велась</div>
+      </a>
+      <a class="card" style="padding:12px 16px;display:block" href="https://github.com/goretcmma-unix/bfurakhinsskogo/tags">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="font-size:14.5px">Сборки</h3><span class="note">v0.1.5</span></div>
+        <div class="note" style="margin-top:3px">Windows, macOS, Linux — CI GitHub Actions</div>
+      </a>
+    </div>
+    <div style="position:absolute;left:64px;right:64px;bottom:54px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px">
+      <div style="font-size:14px;color:var(--muted)">Любую ссылку можно открыть и проверить прямо сейчас: код, документы, история, сборки.</div>
+      <div class="serif" style="font-size:17px;color:var(--gold);white-space:nowrap">431 коммит · 754 операции · 6 версий</div>
+    </div>
+  </div>
+  <div class="foot"><span>Проверяемые доказательства</span><span><b>20</b> / 21</span></div>
+</section>
+
+<!-- 21 -->
+<section class="slide" id="s21">
+  <div class="pad">
+    <header class="head">
+      <div class="kicker">0 вопросов к сумме</div>
+      <h2>Шесть вопросов — шесть ответов</h2>
+    </header>
+    <div class="body" style="display:grid;grid-template-columns:1.25fr 1fr;gap:34px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start">
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Почему не 50&nbsp;000?</div><div class="note" style="margin-top:3px;font-size:11.5px">50&nbsp;000 — витрина без базы. «Добавляю сам» — второй продукт.</div><div class="note" style="margin-top:5px;font-size:10px">слайды 3 и 9</div></div>
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Почему не /admin?</div><div class="note" style="margin-top:3px;font-size:11.5px">Публичный вход рядом с деньгами и данными доноров.</div><div class="note" style="margin-top:5px;font-size:10px">слайд 4</div></div>
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Почему не CRM?</div><div class="note" style="margin-top:3px;font-size:11.5px">CRM считает продажи, а не поступления. Данные у вендора.</div><div class="note" style="margin-top:5px;font-size:10px">слайд 5</div></div>
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Почему 210, а не 100?</div><div class="note" style="margin-top:3px;font-size:11.5px">100&nbsp;000 = сайт + половина рабочего места. Не хватает 25&nbsp;000.</div><div class="note" style="margin-top:5px;font-size:10px">слайд 10</div></div>
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Цена ещё изменится?</div><div class="note" style="margin-top:3px;font-size:11.5px">Нет. Спецификация фиксирует 210&nbsp;000&nbsp;₽. Вилка была 200–215.</div><div class="note" style="margin-top:5px;font-size:10px">слайд 16</div></div>
+        <div class="card" style="padding:11px 14px"><div style="font-size:13.5px;font-weight:600">Что если не понравится?</div><div class="note" style="margin-top:3px;font-size:11.5px">Поэтапная приёмка: платите за принятый этап.</div><div class="note" style="margin-top:5px;font-size:10px">слайды 17 и 18</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="card" style="border-color:rgba(216,178,90,.42);padding:24px 26px;flex:1;display:flex;flex-direction:column">
+          <div class="kicker" style="color:var(--gold2)">Следующий шаг</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;gap:12px"><div class="num" style="font-size:20px;width:26px">1</div><div style="font-size:14.5px">Согласовать состав: 50 / 125 / 210</div></div>
+            <div style="display:flex;gap:12px"><div class="num" style="font-size:20px;width:26px">2</div><div style="font-size:14.5px">Выбрать график: 100% / 2×105 / 3×70</div></div>
+            <div style="display:flex;gap:12px"><div class="num" style="font-size:20px;width:26px">3</div><div style="font-size:14.5px">Счёт и старт в течение одного дня</div></div>
+            <div style="display:flex;gap:12px"><div class="num" style="font-size:20px;width:26px">4</div><div style="font-size:14.5px">Демонстрация, акт, передача доступов</div></div>
+          </div>
+          <div style="margin-top:auto;border-top:1px solid var(--line2);padding-top:14px">
+            <div class="note">Подписи сторон</div>
+            <div style="display:flex;gap:18px;margin-top:16px">
+              <div style="flex:1"><div style="border-bottom:1px solid rgba(255,255,255,.22);height:22px"></div><div class="note" style="margin-top:4px">Директор фонда</div></div>
+              <div style="flex:1"><div style="border-bottom:1px solid rgba(255,255,255,.22);height:22px"></div><div class="note" style="margin-top:4px">Исполнитель</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:12px" class="note">Благотворительный фонд имени Абдуллахаджи Урахинского · fond-urakhinskogo.ru</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Итог</span><span><b>21</b> / 21</span></div>
+</section>
+
+</body>
+</html>
+
