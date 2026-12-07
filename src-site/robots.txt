@@ -1,4 +1,4 @@
-﻿# robots.txt для https://fond-urakhinskogo.ru/
+# robots.txt для https://fond-urakhinskogo.ru/
 # Все поисковые роботы допущены. Иконки, изображения, JS и CSS не закрыты:
 # без них невозможен корректный обход и рендеринг страницы.
 
