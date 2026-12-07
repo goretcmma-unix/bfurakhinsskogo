@@ -9,7 +9,8 @@
 | `src-site/CNAME` | привязка GitHub Pages к домену `fond-urakhinskogo.ru` |
 | `src-site/favicon.svg` | квадратная валидная SVG-иконка |
 | `src-site/favicon.ico` | многоразмерный ICO: 16, 32, 48, 64, 128, 256 px |
-| `scripts/gen-favicons.py` | генератор всех иконок из `android-chrome-512x512.png` |
+| `scripts/assets/logo-master.png` | исходный логотип на прозрачном фоне (1600 px, без отступов) |
+| `scripts/gen-favicons.py` | генератор всех иконок из `scripts/assets/logo-master.png` |
 | `deploy/apache/.htaccess` | настройки для Apache (при переезде с GitHub Pages) |
 | `deploy/nginx/fond-urakhinskogo.ru.conf` | настройки для nginx |
 
@@ -32,6 +33,18 @@
 py scripts/gen-favicons.py   # только если менялся логотип/иконки
 npm run build:site           # src-site -> public-site
 ```
+
+### Правила иконок
+
+* логотип занимает 74 % холста: отступы ~13 % сверху/снизу и ~15 % по бокам;
+* `favicon.ico`, `favicon.svg`, PNG для поисковиков, браузеров и Android —
+  на прозрачном фоне;
+* `apple-touch-icon.png` и `apple-touch-icon-180x180.png` — на сплошном белом
+  фоне, потому что iOS и macOS рисуют прозрачность чёрным;
+* размер значка и отступы у Apple-иконок те же, что у остальных.
+
+Новый исходник: положить логотип без фона и без полей в
+`scripts/assets/logo-master.png` (не меньше 512 px) и запустить генератор.
 
 ## Проверка после деплоя
 
