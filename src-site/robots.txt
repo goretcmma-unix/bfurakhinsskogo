@@ -1,6 +1,17 @@
-﻿User-agent: *
+﻿# robots.txt для https://fond-urakhinskogo.ru/
+# Все поисковые роботы допущены. Иконки, изображения, JS и CSS не закрыты:
+# без них невозможен корректный обход и рендеринг страницы.
+
+User-agent: *
 Allow: /
-Disallow: /assets/
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Директива Host устарела (Яндекс не использует её с 2018 года),
+# поэтому больше не указываем её. Главное зеркало задаётся в Вебмастере.
 
 Sitemap: https://fond-urakhinskogo.ru/sitemap.xml
-Host: https://fond-urakhinskogo.ru

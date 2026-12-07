@@ -25,7 +25,6 @@
     <link rel="preload" as="image" type="image/webp" href="ohero_volounter_desktop.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/svg+xml" href="fondlogotip.svg" fetchpriority="high">
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ybgxfewbhjvtgdklzihr.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
@@ -50,16 +49,26 @@
     <meta name="twitter:description" content="Благотворительный фонд имени Абдуллахаджи Урахинского — прозрачная статистика пожертвований и расходов">
     <meta name="twitter:image" content="https://fond-urakhinskogo.ru/original_kpreviewtg.png">
     <meta name="twitter:site" content="@fundcharity">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png">
-    <link rel="icon" href="favicon-96x96.png" sizes="96x96" type="image/png">
-    <link rel="icon" href="android-chrome-192x192.png" sizes="192x192" type="image/png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png">
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#40DED8">
-    <meta name="msapplication-TileColor" content="#40DED8">
-    <meta name="msapplication-TileImage" content="android-chrome-512x512.png">
+    <!--
+      Иконки сайта (favicon / Yandex / Google / PWA).
+      Пути только абсолютные, а sizes точно совпадают с реальными размерами файлов.
+      favicon.ico содержит 16, 32, 48, 64, 128 и 256 px (Яндексу нужен размер >= 120 px).
+    -->
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon.svg" sizes="any" type="image/svg+xml">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-120x120.png" sizes="120x120" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-144x144.png" sizes="144x144" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/android-chrome-192x192.png" sizes="192x192" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-96x96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="https://fond-urakhinskogo.ru/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon">
+    <link rel="apple-touch-icon" href="https://fond-urakhinskogo.ru/apple-touch-icon-180x180.png" sizes="180x180">
+    <link rel="mask-icon" href="https://fond-urakhinskogo.ru/safari-pinned-tab.svg" color="#40DED8">
+    <link rel="manifest" href="https://fond-urakhinskogo.ru/site.webmanifest">
+    <meta name="msapplication-config" content="https://fond-urakhinskogo.ru/browserconfig.xml">
+    <meta name="msapplication-TileColor" content="#0A0D0D">
+    <meta name="msapplication-TileImage" content="https://fond-urakhinskogo.ru/android-chrome-512x512.png">
     <link rel="stylesheet" href="./vendor/fonts.css">
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }

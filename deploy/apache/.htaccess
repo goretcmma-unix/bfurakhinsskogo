@@ -1,0 +1,58 @@
+# ============================================================================
+# .htaccess для https://fond-urakhinskogo.ru/
+# Apache 2.4. Класть в корень сайта (рядом с index.html), если сайт
+# переедет с GitHub Pages на обычный хостинг.
+#
+# ВАЖНО: GitHub Pages этот файл игнорирует — там нет .htaccess.
+# ============================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. http -> https (без цепочки лишних редиректов)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://fond-urakhinskogo.ru%{REQUEST_URI} [L,R=301]
+
+  # 2. www -> без www (главное зеркало — https://fond-urakhinskogo.ru)
+  RewriteCond %{HTTP_HOST} ^www\.fond-urakhinskogo\.ru$ [NC]
+  RewriteRule ^ https://fond-urakhinskogo.ru%{REQUEST_URI} [L,R=301]
+
+  # 3. /index.html -> / (убираем дубль главной)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [L,R=301]
+</IfModule>
+
+# Корректные MIME-типы для иконок, манифеста и карты сайта
+<IfModule mod_mime.c>
+  AddType image/x-icon .ico
+  AddType image/vnd.microsoft.icon .ico
+  AddType image/svg+xml .svg .svgz
+  AddType image/png .png
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+  AddType application/xml .xml
+  AddType text/plain .txt
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Никаких глобальных X-Robots-Tag: noindex быть не должно.
+  Header always unset X-Robots-Tag
+  Header set X-Content-Type-Options "nosniff"
+
+  # Иконки кешируем недолго, чтобы обновление favicon быстро подхватилось.
+  <FilesMatch "\.(ico|png|svg|webmanifest)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+# Не отдавать листинги каталогов
+<IfModule mod_autoindex.c>
+  IndexIgnore *
+</IfModule>
