@@ -100,7 +100,7 @@
         --shadow-lg: 0 24px 64px rgba(0,0,0,0.45);
       }
       html, body { overscroll-behavior: none; }
-      html { scrollbar-width: none; -ms-overflow-style: none; background-color: #0A0D0D; }
+      html { scrollbar-width: none; -ms-overflow-style: none; background-color: #0A0D0D; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       html::-webkit-scrollbar { width: 0; height: 0; display: none; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
@@ -2145,6 +2145,47 @@
         .hero .hero-title-mobile { font-size: clamp(28px, 6vw, 38px); }
         .hero p.hero-sub-mobile { max-width: 200px; }
       }
+
+      /* ===== Hero: жёсткая привязка к видимой высоте (узкие телефоны) =====
+         --hero-vh выставляет скрипт ниже по visualViewport, поэтому при
+         уменьшении окна фон, заголовок, подзаголовок и кнопки сохраняют
+         взаимное расположение и не наезжают друг на друга. */
+      @media (max-width: 767px) {
+        /* На телефоне «Срочный сбор» живёт только в нижнем блоке.
+           Десктопная копия в потоке сдвигала контейнер вниз на 40px. */
+        .hero-text > .hero-urgent { display: none !important; }
+      }
+      @media (max-width: 480px) {
+        .hero {
+          height: calc(100vh - 60px);
+          height: calc(var(--hero-vh, 100svh) - 60px);
+          min-height: calc(100vh - 60px);
+          min-height: calc(var(--hero-vh, 100svh) - 60px);
+          max-height: calc(100vh - 60px);
+          max-height: calc(var(--hero-vh, 100svh) - 60px);
+          padding: 0;
+          overflow: hidden;
+        }
+        .hero .container,
+        .hero-grid,
+        .hero-text {
+          height: 100%;
+          min-height: 0;
+          max-height: 100%;
+        }
+        .hero-visual,
+        .hero-image-wrap {
+          height: 100%;
+          min-height: 0;
+        }
+        .hero-image-wrap {
+          top: 0;
+          bottom: 0;
+        }
+        .hero-bottom-mobile {
+          padding-bottom: max(16px, env(safe-area-inset-bottom));
+        }
+      }
     </style>
     <script>
       // Защита контента: блокируем выделение и копирование мышью/клавиатурой.
@@ -2182,6 +2223,32 @@
           }
           return false;
         }
+      })();
+
+      // Держим высоту Hero привязанной к реально видимой области экрана.
+      // Раньше на телефонах с плавающим адресным баром/встроенным браузером
+      // 100svh считался неверно, и нижняя кнопка уезжала за край. Теперь
+      // высоту задаёт visualViewport; слишком малые значения (клавиатура)
+      // игнорируем, чтобы Hero не сжимался при вводе текста.
+      (function () {
+        var root = document.documentElement;
+        var raf = 0;
+        function apply() {
+          raf = 0;
+          var vv = window.visualViewport;
+          var h = Math.min(window.innerHeight || 0, vv && vv.height ? vv.height : Infinity);
+          if (!h || h < 400) return;
+          root.style.setProperty('--hero-vh', Math.round(h) + 'px');
+        }
+        function schedule() {
+          if (raf) return;
+          if (window.requestAnimationFrame) raf = window.requestAnimationFrame(apply);
+          else raf = setTimeout(apply, 50);
+        }
+        apply();
+        window.addEventListener('resize', schedule);
+        window.addEventListener('orientationchange', schedule);
+        if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule);
       })();
     </script>
   </head>
