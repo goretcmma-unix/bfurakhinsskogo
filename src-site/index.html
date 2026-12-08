@@ -765,27 +765,6 @@
            слишком тяжёлым. Кнопки остаются прижатыми к нижней кромке. */
         .hero-image-wrap { bottom: 40px; }
       }
-      @media (max-width: 480px) and (max-aspect-ratio: 55 / 100) {
-        /* Длинные телефоны (Infinix Note 30 и т.п.): cover во всю высоту
-           слишком приближает волонтёра. Укорачиваем только картинку,
-           подложка того же изумрудного цвета не даёт чёрной дыры снизу. */
-        .hero-image-wrap { background: #001615; }
-        .hero-image {
-          /* Ограничиваем высоту картинки, чтобы волонтёр на длинном экране
-             был такого же размера, как на iPhone 7, а не вытягивался cover. */
-          height: calc(100% - 72px);
-          height: min(calc(100% - 72px), 560px);
-          bottom: auto;
-          object-position: 24% top;
-        }
-        /* Фейд начинается выше кромки укороченного фото, поэтому переход
-           к изумрудной подложке не виден как резкая линия. */
-        .hero-image-wrap::after { height: 140px; }
-        /* Без блока «Срочный сбор» остаётся только две кнопки — поднимаем их
-           ближе к кромке фото. Когда сбор есть, кнопки остаются у низа Hero. */
-        :root[data-urgent="false"] .hero-bottom-mobile { bottom: 48px; }
-      }
-
       /* ===== HERO DESKTOP: фото на всю ширину, текст справа ===== */
       @media (min-width: 1025px) {
         .hero { min-height: 680px; height: auto; }
@@ -2113,16 +2092,20 @@
         .hero p.hero-sub-mobile { max-width: 200px; }
       }
 
-      /* ===== Hero: жёсткая привязка к видимой высоте (узкие телефоны) =====
-         --hero-vh выставляет скрипт ниже по visualViewport, поэтому при
-         уменьшении окна фон, заголовок, подзаголовок и кнопки сохраняют
-         взаимное расположение и не наезжают друг на друга. */
+      /* ===== Hero: фиксированный первый экран (телефоны) =====
+         Высота не зависит от высоты окна: при любом размере окна фон,
+         заголовок, подзаголовок и кнопки остаются на своих местах.
+         Если окно ниже 600px — появляется обычная прокрутка страницы. */
       @media (max-width: 767px) {
+        .hero {
+          height: 600px;
+          min-height: 600px;
+        }
         /* На телефоне «Срочный сбор» живёт только в нижнем блоке.
            Десктопная копия в потоке сдвигала контейнер вниз на 40px. */
         .hero-text > .hero-urgent { display: none !important; }
-        /* Внутренние слои растягиваем на всю высоту Hero, чтобы при
-           низком окне нижний блок оставался у нижней кромки блока. */
+        /* Внутренние слои растягиваем на всю высоту Hero, чтобы нижний
+           блок всегда оставался у нижней кромки блока. */
         .hero .container,
         .hero-grid,
         .hero-text {
@@ -2132,8 +2115,6 @@
       }
       @media (max-width: 480px) {
         .hero {
-          height: calc(100vh - 60px);
-          height: calc(var(--hero-vh, 100svh) - 60px);
           padding: 0;
           overflow: hidden;
         }
@@ -2149,13 +2130,6 @@
         .hero-bottom-mobile {
           padding-bottom: max(16px, env(safe-area-inset-bottom));
         }
-      }
-      /* Первый экран никогда не сжимается ниже 600px: если окно ниже,
-         блок сохраняет размеры, а страница просто прокручивается.
-         Фон, заголовок и кнопки при этом не сдвигаются и не обрезаются.
-         На планшетах и десктопе уже действует своя высота 680px. */
-      @media (max-width: 767px) {
-        .hero { min-height: 600px; }
       }
     </style>
     <script>
@@ -2194,32 +2168,6 @@
           }
           return false;
         }
-      })();
-
-      // Держим высоту Hero привязанной к реально видимой области экрана.
-      // Раньше на телефонах с плавающим адресным баром/встроенным браузером
-      // 100svh считался неверно, и нижняя кнопка уезжала за край. Теперь
-      // высоту задаёт visualViewport; слишком малые значения (клавиатура)
-      // игнорируем, чтобы Hero не сжимался при вводе текста.
-      (function () {
-        var root = document.documentElement;
-        var raf = 0;
-        function apply() {
-          raf = 0;
-          var vv = window.visualViewport;
-          var h = Math.min(window.innerHeight || 0, vv && vv.height ? vv.height : Infinity);
-          if (!h || h < 400) return;
-          root.style.setProperty('--hero-vh', Math.round(h) + 'px');
-        }
-        function schedule() {
-          if (raf) return;
-          if (window.requestAnimationFrame) raf = window.requestAnimationFrame(apply);
-          else raf = setTimeout(apply, 50);
-        }
-        apply();
-        window.addEventListener('resize', schedule);
-        window.addEventListener('orientationchange', schedule);
-        if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule);
       })();
     </script>
   </head>
