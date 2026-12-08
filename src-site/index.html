@@ -1997,39 +1997,6 @@
         }
       }
 
-      /* ===== Landscape smartphone ===== */
-      @media (orientation: landscape) and (max-width: 767px) and (max-height: 540px) {
-        html, body { overflow-x: clip; max-width: 100%; }
-        #header {
-          background: linear-gradient(180deg, rgba(10,15,18,0.88) 0%, rgba(10,15,18,0) 100%);
-          border-bottom-color: transparent;
-        }
-        #header.scrolled { background: #0a0f12; border-bottom-color: rgba(37,45,43,0.55); }
-
-        .hero {
-          margin-top: 0 !important;
-          padding-top: 72px !important;
-          padding-bottom: 28px !important;
-          min-height: auto !important;
-          overflow: hidden;
-        }
-        .hero-visual, .hero-image-wrap { inset: 0; }
-        .hero-image { object-position: right center !important; object-fit: contain !important; }
-        .hero-visual::after {
-          background:
-            linear-gradient(90deg, #0a0f12 0%, rgba(10,15,18,0.94) 34%, rgba(10,15,18,0.45) 60%, rgba(10,15,18,0.12) 100%),
-            linear-gradient(180deg, rgba(10,15,18,0.12) 0%, rgba(10,15,18,0) 24%, rgba(10,15,18,0) 70%, #0a0f12 100%) !important;
-        }
-        .hero-text { max-width: 56% !important; position: relative; z-index: 2; }
-        .hero h1, .hero .hero-title-desktop {
-          font-size: clamp(24px, 3.6vw, 34px) !important;
-          line-height: 1.08;
-        }
-        .hero p:not(.hero-sub-mobile) { font-size: 14px; margin-bottom: 18px; }
-        .hero-actions { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 12px !important; }
-        .hero-actions .btn-primary, .hero-actions .btn-outline { width: auto !important; padding: 12px 18px !important; font-size: 14px !important; }
-      }
-
       /* ===== Hero: large phones / small tablets (481px–767px) ===== */
       @media (min-width: 481px) and (max-width: 767px) {
         .hero { padding: 20px 0 56px; min-height: 75vh; min-height: 75svh; display: flex; align-items: stretch; background: #0A0D0D; }
@@ -2154,24 +2121,21 @@
         /* На телефоне «Срочный сбор» живёт только в нижнем блоке.
            Десктопная копия в потоке сдвигала контейнер вниз на 40px. */
         .hero-text > .hero-urgent { display: none !important; }
-      }
-      @media (max-width: 480px) {
-        .hero {
-          height: calc(100vh - 60px);
-          height: calc(var(--hero-vh, 100svh) - 60px);
-          min-height: calc(100vh - 60px);
-          min-height: calc(var(--hero-vh, 100svh) - 60px);
-          max-height: calc(100vh - 60px);
-          max-height: calc(var(--hero-vh, 100svh) - 60px);
-          padding: 0;
-          overflow: hidden;
-        }
+        /* Внутренние слои растягиваем на всю высоту Hero, чтобы при
+           низком окне нижний блок оставался у нижней кромки блока. */
         .hero .container,
         .hero-grid,
         .hero-text {
           height: 100%;
           min-height: 0;
-          max-height: 100%;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero {
+          height: calc(100vh - 60px);
+          height: calc(var(--hero-vh, 100svh) - 60px);
+          padding: 0;
+          overflow: hidden;
         }
         .hero-visual,
         .hero-image-wrap {
@@ -2185,6 +2149,13 @@
         .hero-bottom-mobile {
           padding-bottom: max(16px, env(safe-area-inset-bottom));
         }
+      }
+      /* Первый экран никогда не сжимается ниже 600px: если окно ниже,
+         блок сохраняет размеры, а страница просто прокручивается.
+         Фон, заголовок и кнопки при этом не сдвигаются и не обрезаются.
+         На планшетах и десктопе уже действует своя высота 680px. */
+      @media (max-width: 767px) {
+        .hero { min-height: 600px; }
       }
     </style>
     <script>
