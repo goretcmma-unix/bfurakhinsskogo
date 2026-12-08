@@ -2681,9 +2681,26 @@
         if (low.includes('благотворительн') || low.includes('пожертвован') || low === 'пожертвование') return 'Благотворительные пожертвования';
         return v;
       }
+      // Технические назначения платежа (реестры Сбера и т.п.) на сайт не выводим.
+      const TECHNICAL_DESCRIPTION_MARKERS = ['ПРИНЯТЫМ ПЛАТЕЖАМ', 'ЭЛ.РЕЕСТР', 'РЕЕСТР', 'В Т.Ч.УСЛ.БАНКА', 'EPS', '.TXT'];
+      const MAX_PUBLIC_DESCRIPTION_LENGTH = 80;
+      function isTechnicalDescription(value) {
+        const text = String(value || '').trim();
+        if (!text) return false;
+        if (text.length > MAX_PUBLIC_DESCRIPTION_LENGTH) return true;
+        const upper = text.toUpperCase();
+        return TECHNICAL_DESCRIPTION_MARKERS.some(marker => upper.includes(marker));
+      }
+      function normalizeDonor(value) {
+        const text = String(value || '').trim();
+        if (!text || text === '—') return '—';
+        return text.toUpperCase();
+      }
+
       function normalizeTransactions(txns) {
         return (Array.isArray(txns) ? txns : []).map(t => {
-          const description = t?.description || '';
+          const sourceDescription = t?.description || '';
+          const description = isTechnicalDescription(sourceDescription) ? '' : sourceDescription;
           const sourceCategory = String(t?.category || '').trim();
           const categoryAuto = !sourceCategory || sourceCategory === '—' || sourceCategory === '-';
           const isExpense = t?.type === 'expense';
@@ -2699,7 +2716,7 @@
             category,
             categoryAuto: isExpense ? categoryAuto : false,
             description,
-            donor: t?.donor || '—',
+            donor: normalizeDonor(t?.donor),
             amount: Number(t?.amount) || 0,
             doc: t?.doc || '—'
           };

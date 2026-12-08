@@ -329,7 +329,12 @@ export { sberLog, SBER_SCOPES, checkSberConfig, loadSberConfig }
 export { sberRequest } from './httpClient'
 export type { SberConfig }
 export type { PublicTransaction, PrivateTransaction } from './normalize'
-export { normalizeTransactions, sumIncomingByCurrency } from './normalize'
+export {
+  normalizeTransactions,
+  sumIncomingByCurrency,
+  isTechnicalDescription,
+  MAX_PUBLIC_DESCRIPTION_LENGTH
+} from './normalize'
 export { parseExpiryDate, coerceTtlSeconds, getBankOffsetMinutes } from './oauth'
 export { enumerateDates } from './statements'
 export { computeSyncWindow } from './syncRunner'

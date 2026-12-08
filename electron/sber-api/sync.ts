@@ -14,6 +14,7 @@ import {
   normalizeTransactions,
   dedupeByExternalId,
   sumIncomingByCurrency,
+  isTechnicalDescription,
   type PrivateTransaction,
   type PublicTransaction
 } from './normalize'
@@ -287,12 +288,18 @@ export class SberSync {
         const isIncome = t.direction === 'incoming'
         const full = (t.operationAtFull || '').trim()
         const transactionDate = /\d{1,2}:\d{2}/.test(full) ? full : t.operationDate
+        const purpose = String(t.purpose ?? '').trim()
+        // Служебные реестры и слишком длинные назначения в публичную таблицу
+        // не пишем — ячейка «описание» остаётся пустой.
+        const description = isTechnicalDescription(purpose)
+          ? ''
+          : (purpose || (isIncome ? 'Поступление (Sber API)' : 'Списание (Sber API)'))
         return {
           transaction_date: transactionDate,
           type: isIncome ? 'income' : 'expense',
           amount: t.amountMinor / 100,
           currency: t.currency,
-          description: t.purpose ?? (isIncome ? 'Поступление (Sber API)' : 'Списание (Sber API)'),
+          description,
           category_id: null,
           sender_name: isIncome ? t.counterpartyName : null,
           sender_bank: isIncome ? t.counterpartyBank : null,

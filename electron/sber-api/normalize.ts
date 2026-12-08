@@ -209,6 +209,26 @@ function isRegistryPayment(rawName: string | null, purpose: string | null): bool
   return REGISTRY_MARKERS.some((marker) => text.includes(marker))
 }
 
+/**
+ * Технические назначения платежа (реестры Сбера, имена файлов выгрузки и т.п.).
+ * Такие описания не публикуем: в таблице на сайте остаётся пустая ячейка.
+ */
+const TECHNICAL_DESCRIPTION_MARKERS = [
+  'ПРИНЯТЫМ ПЛАТЕЖАМ', 'ЭЛ.РЕЕСТР', 'РЕЕСТР', 'В Т.Ч.УСЛ.БАНКА', 'EPS', '.TXT'
+]
+
+/** Максимальная длина описания, которое ещё показываем публично. */
+export const MAX_PUBLIC_DESCRIPTION_LENGTH = 80
+
+/** true — описание техническое (служебное или слишком длинное) и не публикуется. */
+export function isTechnicalDescription(value: string | null | undefined): boolean {
+  const text = String(value ?? '').trim()
+  if (!text) return false
+  if (text.length > MAX_PUBLIC_DESCRIPTION_LENGTH) return true
+  const upper = text.toUpperCase()
+  return TECHNICAL_DESCRIPTION_MARKERS.some((marker) => upper.includes(marker))
+}
+
 const DONOR_STOPWORDS = new Set([
   'ЧАСТНОЕ','ЛИЦО','ФИЗ','ПЕРЕВОД','СРЕДСТВ','ОПЛАТА','ПОЖЕРТВОВАНИЕ',
   'САДАКА','САДАКЪА','ДОНАТ','ПЛАТЕЖ','ПЛАТЁЖ','БЕЗНАЛИЧНЫЙ','КАРТА',
@@ -496,9 +516,15 @@ export function normalizeTransaction(
     : ['counterpartyInn', 'payeeInn', 'inn']
 
   const rawCounterpartyName = asString(pick(input, nameKeys))
-  const counterpartyName = isIncoming
+  const resolvedCounterpartyName = isIncoming
     ? resolveDonorName(rawCounterpartyName, purpose, direction)
     : (sanitizeFioCandidate(rawCounterpartyName) ?? rawCounterpartyName ?? null)
+  // Требование публичного отчёта: отправитель всегда ЗАГЛАВНЫМИ.
+  // Приводим здесь, а не в отдельной ветке, чтобы правило действовало
+  // и для входящих, и для исходящих, и для «Сбербанк»/«Частное лицо».
+  const counterpartyName = resolvedCounterpartyName
+    ? resolvedCounterpartyName.toLocaleUpperCase('ru-RU')
+    : null
   const counterpartyAccount = asString(pick(input, accountKeys))
   const counterpartyBank = asString(pick(input, bankKeys))
   const counterpartyInn = asString(pick(input, innKeys))

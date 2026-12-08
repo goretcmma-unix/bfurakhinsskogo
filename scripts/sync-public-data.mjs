@@ -48,9 +48,24 @@ const REGISTRY_MARKERS = [
   'ПО ПРИНЯТЫМ ПЛАТЕЖАМ', 'ЭЛ.РЕЕСТР', 'EPS', 'В Т.Ч.УСЛ.БАНКА',
 ];
 
+// Технические назначения и слишком длинные тексты тоже не публикуем:
+// ячейка «описание» остаётся пустой.
+const TECHNICAL_DESCRIPTION_MARKERS = [
+  'ПРИНЯТЫМ ПЛАТЕЖАМ', 'ЭЛ.РЕЕСТР', 'РЕЕСТР', 'В Т.Ч.УСЛ.БАНКА', 'EPS', '.TXT',
+];
+const MAX_PUBLIC_DESCRIPTION_LENGTH = 80;
+
 function isRegistryPayment(description) {
   const text = String(description ?? '').toUpperCase();
   return REGISTRY_MARKERS.some((marker) => text.includes(marker));
+}
+
+function isTechnicalDescription(description) {
+  const text = String(description ?? '').trim();
+  if (!text) return false;
+  if (text.length > MAX_PUBLIC_DESCRIPTION_LENGTH) return true;
+  const upper = text.toUpperCase();
+  return TECHNICAL_DESCRIPTION_MARKERS.some((marker) => upper.includes(marker));
 }
 
 const normalized = data.map((row) => {
@@ -64,7 +79,7 @@ const normalized = data.map((row) => {
     category: registryPayment
       ? 'Благотворительное пожертвование'
       : (row?.category ?? ''),
-    description: registryPayment ? '' : sourceDescription,
+    description: isTechnicalDescription(sourceDescription) ? '' : sourceDescription,
     donor: String(row?.donor ?? '').toLocaleUpperCase('ru-RU'),
     amount: Number(row?.amount ?? 0),
     doc: row?.doc ?? null,

@@ -13,7 +13,13 @@ import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const { normalizeTransactions, sumIncomingByCurrency, computeSyncWindow } = require(join(root, 'out', 'main', 'sber-api', 'index.js'))
+const {
+  normalizeTransactions,
+  sumIncomingByCurrency,
+  computeSyncWindow,
+  isTechnicalDescription,
+  MAX_PUBLIC_DESCRIPTION_LENGTH
+} = require(join(root, 'out', 'main', 'sber-api', 'index.js'))
 
 const ops = [
   {
@@ -121,7 +127,7 @@ const donorCases = [
       payerName: 'ПРИНЯТЫМ П. С.',
       purpose: 'ПО ПРИНЯТЫМ ПЛАТЕЖАМ С 26/11/2026 ПО 26/11/2026 НА ОБЩУЮ СУММУ 50.00,В Т.Ч.УСЛ.БАНКА:0.35,В КОЛ-ВЕ 1,СОГЛАСНО ЭЛ.РЕЕСТРУ'
     },
-    expected: 'Сбербанк'
+    expected: 'СБЕРБАНК'
   },
   {
     label: 'Организация без ФИО не превращается в имя',
@@ -129,7 +135,7 @@ const donorCases = [
       id: 'NAME-5', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
       payerName: 'ООО Ромашка', purpose: 'Оплата услуг'
     },
-    expected: 'Частное лицо'
+    expected: 'ЧАСТНОЕ ЛИЦО'
   },
   {
     label: 'Служебный текст в // не превращается в ФИО',
@@ -137,7 +143,15 @@ const donorCases = [
       id: 'NAME-6', date: '2026-11-27', amount: 100, currency: 'RUB', direction: 'credit',
       payerName: 'ПАО Сбербанк//БЕЗНАЛИЧНЫЙ ПЛАТЕЖ//123456//', purpose: 'А;27/11/2026'
     },
-    expected: 'Частное лицо'
+    expected: 'ЧАСТНОЕ ЛИЦО'
+  },
+  {
+    label: 'Исходящая организация тоже приводится к UPPERCASE',
+    op: {
+      id: 'NAME-7', date: '2026-12-07', amount: -99.3, currency: 'RUB', direction: 'debit',
+      counterpartyName: 'ООО Ромашка', purpose: 'Оплата услуг'
+    },
+    expected: 'ООО РОМАШКА'
   }
 ]
 
@@ -146,6 +160,22 @@ for (const { label, op, expected } of donorCases) {
   const actual = out.private[0]?.counterpartyName ?? null
   check(label, actual === expected, `ожидалось ${JSON.stringify(expected)}, получено ${JSON.stringify(actual)}`)
 }
+
+// --- Регрессия: технические и слишком длинные описания не публикуются ---
+check(
+  'Служебный реестр распознаётся как техническое описание',
+  isTechnicalDescription('ПО ПРИНЯТЫМ ПЛАТЕЖАМ С 04/12/2026 ПО 04/12/2026 НА ОБЩУЮ СУММУ 50.00,В Т.Ч.УСЛ.БАНКА:0.35,СОГЛАСНО ЭЛ.РЕЕСТРУ')
+)
+check('Имя файла .txt распознаётся как техническое описание', isTechnicalDescription('ЭЛ.РЕЕСТР EPS 20261207.txt'))
+check('Слово РЕЕСТР распознаётся как техническое описание', isTechnicalDescription('Выгрузка реестра за 07.12.2026'))
+check(
+  `Описание длиннее ${MAX_PUBLIC_DESCRIPTION_LENGTH} символов скрывается`,
+  isTechnicalDescription('а'.repeat(MAX_PUBLIC_DESCRIPTION_LENGTH + 1))
+)
+check(
+  `Обычное описание до ${MAX_PUBLIC_DESCRIPTION_LENGTH} символов остаётся`,
+  !isTechnicalDescription('Пожертвование на уставную деятельность')
+)
 
 // --- Регрессия: окно синка должно уметь возвращаться назад ---
 // Раньше после сдвига курсора прогон смотрел только «вчера–сегодня», поэтому
