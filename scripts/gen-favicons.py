@@ -6,10 +6,10 @@ background, tightly cropped. It is rendered once from src/images/fondlogotip.svg
 (1600 px tall) so this script only needs Pillow.
 
 Rules encoded here:
-  * browser-tab assets (favicon.svg, ICO 16/32) keep the mark almost full-bleed
+  * browser-tab assets (ICO 16/32 frames) keep the mark almost full-bleed
     (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
-  * search / Android assets (ICO 120/48, favicon-48/120/144/180/192/512) reserve
-    a 14 % safe margin (SEARCH_LOGO_RATIO) for the circular crop in search;
+  * search / Android assets (favicon.svg, ICO 120/48, favicon-48/120/144/180/192/512)
+    reserve a 14 % safe margin (SEARCH_LOGO_RATIO) for the circular crop in search;
   * everything is transparent except the Apple touch icon, which gets a solid
     white plate (iOS paints transparency black).
 
@@ -181,7 +181,7 @@ def main() -> None:
         SRC / "favicon.svg",
         "#40DED8",
         "Благотворительный фонд Урахинского",
-        ratio=TAB_LOGO_RATIO,
+        ratio=SEARCH_LOGO_RATIO,
     )
     write_svg(
         SRC / "safari-pinned-tab.svg",
