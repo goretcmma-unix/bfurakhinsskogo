@@ -26,10 +26,10 @@ SRC = ROOT / "src-site"
 MASTER = ROOT / "scripts" / "assets" / "logo-master.png"
 SOURCE_SVG = ROOT / "src" / "images" / "fondlogotip.svg"
 
-# 64 % of the canvas -> 18 % padding on every side. The logo is a round
-# emblem, so this keeps it from touching the circular favicon crop used by
-# search results and keeps the mark recognizable at 16 px.
-LOGO_RATIO = 0.64
+# 80 % of the canvas -> 10 % padding on every side. This is the usual
+# production balance: the mark stays large and legible in a 16 px browser tab,
+# yet keeps a visible margin inside the circular crop used by search results.
+LOGO_RATIO = 0.80
 WHITE = (255, 255, 255, 255)
 
 # Canonical reference set. Google wants a square icon whose side is a multiple
