@@ -6,8 +6,8 @@ background, tightly cropped. It is rendered once from src/images/fondlogotip.svg
 (1600 px tall) so this script only needs Pillow.
 
 Rules encoded here:
-  * browser-tab assets (ICO 16/32 frames) keep the mark almost full-bleed
-    (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
+  * browser-tab assets (favicon-16/32.png, ICO 16/32 frames) keep the mark almost
+    full-bleed (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
   * search / Android assets (favicon.svg, ICO 120/48, favicon-48/120/144/180/192/512)
     reserve a 14 % safe margin (SEARCH_LOGO_RATIO) for the circular crop in search;
   * everything is transparent except the Apple touch icon, which gets a solid
@@ -36,6 +36,14 @@ TAB_LOGO_RATIO = 0.98
 # Search engines draw the icon in a circle, so keep a 14 % margin per side.
 SEARCH_LOGO_RATIO = 0.72
 WHITE = (255, 255, 255, 255)
+
+# Explicit browser-tab PNGs. Browsers take these before the ICO, and Yandex
+# uses the 16x16 slot in the SERP, so they must exist as real files instead of
+# only as ICO frames. Full-bleed, transparent (TAB_LOGO_RATIO in main()).
+TAB_PNGS = {
+    "favicon-16.png": 16,
+    "favicon-32.png": 32,
+}
 
 # Canonical reference set. Google wants a square icon whose side is a multiple
 # of 48 (48/144/192); Yandex wants an exact 120x120 PNG plus SVG when possible.
@@ -160,6 +168,11 @@ def main() -> None:
     master = Image.open(MASTER).convert("RGBA")
     if master.width < 512 or master.height < 512:
         raise SystemExit(f"{MASTER} must be at least 512 px, got {master.size}")
+
+    for name, size in TAB_PNGS.items():
+        icon = render_icon(master, size, TAB_LOGO_RATIO)
+        icon.save(SRC / name, format="PNG", optimize=True)
+        print(f"wrote src-site/{name} ({size}x{size}, transparent, full-bleed)")
 
     for name, size in TRANSPARENT_PNGS.items():
         icon = render_icon(master, size, SEARCH_LOGO_RATIO)

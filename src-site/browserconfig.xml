@@ -2,10 +2,10 @@
 <browserconfig>
   <msapplication>
     <tile>
-      <square70x70logo src="https://fond-urakhinskogo.ru/favicon-192.png?v=6"/>
-      <square150x150logo src="https://fond-urakhinskogo.ru/favicon-192.png?v=6"/>
-      <square310x310logo src="https://fond-urakhinskogo.ru/favicon-512.png?v=6"/>
-      <wide310x150logo src="https://fond-urakhinskogo.ru/favicon-512.png?v=6"/>
+      <square70x70logo src="https://fond-urakhinskogo.ru/favicon-192.png?v=7"/>
+      <square150x150logo src="https://fond-urakhinskogo.ru/favicon-192.png?v=7"/>
+      <square310x310logo src="https://fond-urakhinskogo.ru/favicon-512.png?v=7"/>
+      <wide310x150logo src="https://fond-urakhinskogo.ru/favicon-512.png?v=7"/>
       <TileColor>#0A0D0D</TileColor>
     </tile>
   </msapplication>
