@@ -6,9 +6,12 @@ background, tightly cropped. It is rendered once from src/images/fondlogotip.svg
 (1600 px tall) so this script only needs Pillow.
 
 Rules encoded here:
-  * the mark occupies LOGO_RATIO of the canvas, i.e. 13-15 % padding per side;
-  * search engines / browsers / Android get a transparent background;
-  * Apple touch icons get a solid white background (iOS paints transparency black).
+  * browser-tab assets (favicon.svg, ICO 16/32) keep the mark almost full-bleed
+    (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
+  * search / Android assets (ICO 120/48, favicon-48/120/144/180/192/512) reserve
+    a 14 % safe margin (SEARCH_LOGO_RATIO) for the circular crop in search;
+  * everything is transparent except the Apple touch icon, which gets a solid
+    white plate (iOS paints transparency black).
 
 Requires Pillow:  py -m pip install Pillow
 Run from the repository root:  py scripts/gen-favicons.py
@@ -16,7 +19,9 @@ Run from the repository root:  py scripts/gen-favicons.py
 
 from __future__ import annotations
 
+import io
 import re
+import struct
 from pathlib import Path
 
 from PIL import Image
@@ -26,10 +31,10 @@ SRC = ROOT / "src-site"
 MASTER = ROOT / "scripts" / "assets" / "logo-master.png"
 SOURCE_SVG = ROOT / "src" / "images" / "fondlogotip.svg"
 
-# 80 % of the canvas -> 10 % padding on every side. This is the usual
-# production balance: the mark stays large and legible in a 16 px browser tab,
-# yet keeps a visible margin inside the circular crop used by search results.
-LOGO_RATIO = 0.80
+# Browser tab: mark is almost full-bleed so it stays big even at 16x16.
+TAB_LOGO_RATIO = 0.98
+# Search engines draw the icon in a circle, so keep a 14 % margin per side.
+SEARCH_LOGO_RATIO = 0.72
 WHITE = (255, 255, 255, 255)
 
 # Canonical reference set. Google wants a square icon whose side is a multiple
@@ -51,7 +56,13 @@ APPLE_PNGS = {
 
 # Yandex reads /favicon.ico and accepts exactly 16x16, 32x32 or 120x120.
 # 120 px goes first so naive parsers pick the size Yandex recommends.
-ICO_SIZES = [(120, 120), (48, 48), (32, 32), (16, 16)]
+# 16/32 are tab-sized (almost full-bleed); 120/48 are search-sized (14 % margin).
+ICO_FRAMES = [
+    (120, SEARCH_LOGO_RATIO),
+    (48, SEARCH_LOGO_RATIO),
+    (32, TAB_LOGO_RATIO),
+    (16, TAB_LOGO_RATIO),
+]
 
 # Artboard of the source logo; used to build a square, padded SVG viewBox.
 ARTBOARD_WIDTH = 527.11
@@ -59,9 +70,14 @@ ARTBOARD_HEIGHT = 554.99
 SQUARE = max(ARTBOARD_WIDTH, ARTBOARD_HEIGHT)
 
 
-def render_icon(master: Image.Image, size: int, background: tuple[int, int, int, int] | None = None) -> Image.Image:
-    """Scale the mark to LOGO_RATIO of the canvas and center it."""
-    height = max(1, round(size * LOGO_RATIO))
+def render_icon(
+    master: Image.Image,
+    size: int,
+    ratio: float,
+    background: tuple[int, int, int, int] | None = None,
+) -> Image.Image:
+    """Scale the mark to `ratio` of the canvas height and center it."""
+    height = max(1, round(size * ratio))
     width = max(1, round(height * master.width / master.height))
     mark = master.resize((width, height), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (size, size), background or (0, 0, 0, 0))
@@ -88,10 +104,10 @@ def read_logo_elements() -> str:
     return "\n".join(cleaned)
 
 
-def write_svg(path: Path, color: str, title: str) -> None:
+def write_svg(path: Path, color: str, title: str, ratio: float) -> None:
     """Square SVG with the same padding as the raster icons, transparent."""
     elements = read_logo_elements()
-    scale = LOGO_RATIO
+    scale = ratio
     tx = (SQUARE - ARTBOARD_WIDTH * scale) / 2
     ty = (SQUARE - ARTBOARD_HEIGHT * scale) / 2
     svg = (
@@ -108,23 +124,36 @@ def write_svg(path: Path, color: str, title: str) -> None:
     print("wrote", path.relative_to(ROOT))
 
 
-def put_ico_frame_first(path: Path, first: int) -> None:
-    """Rewrite ICO directory so the `first` px frame is entry #0.
+def build_ico(path: Path, master: Image.Image, frames: list[tuple[int, float]]) -> None:
+    """Write a multi-resolution .ico where every frame has its own logo scale.
 
-    Pillow stores ICO frames in ascending order. Yandex and naive parsers read
-    the first frame, so the 120 px frame must come first. Rewriting only the
-    16-byte directory entries keeps the image data offsets valid.
+    Pillow cannot render one .ico with different content per frame, so each
+    frame is rendered and encoded separately, then the directory is stitched
+    by hand. The output keeps the order of `frames` (120 px first for Yandex)
+    and rewrites every entry's data offset to the new layout.
     """
-    data = bytearray(path.read_bytes())
-    count = int.from_bytes(data[4:6], "little")
-    header = data[:6]
-    entries = [bytes(data[6 + i * 16 : 6 + (i + 1) * 16]) for i in range(count)]
+    entries: list[bytes] = []
+    blobs: list[bytes] = []
+    offset = 6 + 16 * len(frames)
 
-    def entry_size(entry: bytes) -> int:
-        return 256 if entry[0] == 0 else entry[0]
+    for size, ratio in frames:
+        icon = render_icon(master, size, ratio)
+        buffer = io.BytesIO()
+        icon.save(buffer, format="ICO", sizes=[(size, size)])
+        data = buffer.getvalue()
+        if int.from_bytes(data[4:6], "little") != 1:
+            raise SystemExit(f"unexpected ICO payload for {size}px frame")
 
-    entries.sort(key=lambda entry: 0 if entry_size(entry) == first else 1)
-    path.write_bytes(header + b"".join(entries) + data[6 + count * 16 :])
+        entry = bytearray(data[6:22])
+        blob = data[22:]
+        entry[8:12] = struct.pack("<I", len(blob))   # bytes in resource
+        entry[12:16] = struct.pack("<I", offset)     # absolute data offset
+        entries.append(bytes(entry))
+        blobs.append(blob)
+        offset += len(blob)
+
+    header = struct.pack("<HHH", 0, 1, len(frames))
+    path.write_bytes(header + b"".join(entries) + b"".join(blobs))
 
 
 def main() -> None:
@@ -133,31 +162,32 @@ def main() -> None:
         raise SystemExit(f"{MASTER} must be at least 512 px, got {master.size}")
 
     for name, size in TRANSPARENT_PNGS.items():
-        icon = render_icon(master, size)
+        icon = render_icon(master, size, SEARCH_LOGO_RATIO)
         icon.save(SRC / name, format="PNG", optimize=True)
-        print(f"wrote src-site/{name} ({size}x{size}, transparent)")
+        print(f"wrote src-site/{name} ({size}x{size}, transparent, 14% padding)")
 
     for name, size in APPLE_PNGS.items():
-        icon = render_icon(master, size, background=WHITE).convert("RGB")
+        icon = render_icon(master, size, SEARCH_LOGO_RATIO, background=WHITE).convert("RGB")
         icon.save(SRC / name, format="PNG", optimize=True)
-        print(f"wrote src-site/{name} ({size}x{size}, white)")
+        print(f"wrote src-site/{name} ({size}x{size}, white, 14% padding)")
 
-    # A multi-resolution .ico built from the padded 512 px canvas.
-    icon = render_icon(master, 512)
+    # Tab frames (16/32) are almost full-bleed, while the 120/48 frames keep
+    # the search-safe margin. 120 px stays the first frame for Yandex.
     ico_path = SRC / "favicon.ico"
-    icon.save(ico_path, format="ICO", sizes=ICO_SIZES)
-    put_ico_frame_first(ico_path, first=120)
-    print("wrote src-site/favicon.ico", [f"{w}x{h}" for w, h in ICO_SIZES], "(120 first)")
+    build_ico(ico_path, master, ICO_FRAMES)
+    print("wrote src-site/favicon.ico", [f"{size}x{size}" for size, _ in ICO_FRAMES], "(120 first)")
 
     write_svg(
         SRC / "favicon.svg",
         "#40DED8",
         "Благотворительный фонд Урахинского",
+        ratio=TAB_LOGO_RATIO,
     )
     write_svg(
         SRC / "safari-pinned-tab.svg",
         "#000000",
         "Фонд Урахинского",
+        ratio=TAB_LOGO_RATIO,
     )
 
 
