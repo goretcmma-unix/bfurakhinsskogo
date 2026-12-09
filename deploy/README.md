@@ -8,7 +8,14 @@
 | `src-site/sitemap.xml` | исходник карты сайта |
 | `src-site/CNAME` | привязка GitHub Pages к домену `fond-urakhinskogo.ru` |
 | `src-site/favicon.svg` | квадратная валидная SVG-иконка |
-| `src-site/favicon.ico` | многоразмерный ICO: 16, 32, 48, 64, 128, 256 px |
+| `src-site/favicon.ico` | многоразмерный ICO: 120, 48, 32, 16 px (120 первым кадром) |
+| `src-site/favicon-48.png` | 48×48 для Google и браузеров |
+| `src-site/favicon-120.png` | 120×120 — прямой PNG для Яндекса |
+| `src-site/favicon-144.png` | 144×144 для Google и плиток Windows |
+| `src-site/favicon-180.png` | 180×180 для Apple Touch Icon (белая подложка) |
+| `src-site/favicon-192.png` | 192×192 для Google и Android |
+| `src-site/favicon-512.png` | 512×512 для manifest / PWA |
+| `src-site/yandex-logo-190x190.png` | логотип для карточки Яндекс.Бизнеса/Карт (не favicon) |
 | `scripts/assets/logo-master.png` | исходный логотип на прозрачном фоне (1600 px, без отступов) |
 | `scripts/gen-favicons.py` | генератор всех иконок из `scripts/assets/logo-master.png` |
 | `deploy/apache/.htaccess` | настройки для Apache (при переезде с GitHub Pages) |
@@ -36,12 +43,12 @@ npm run build:site           # src-site -> public-site
 
 ### Правила иконок
 
-* логотип занимает 74 % холста: отступы ~13 % сверху/снизу и ~15 % по бокам;
-* `favicon.ico`, `favicon.svg`, PNG для поисковиков, браузеров и Android —
-  на прозрачном фоне;
-* `apple-touch-icon.png` и `apple-touch-icon-180x180.png` — на сплошном белом
-  фоне, потому что iOS и macOS рисуют прозрачность чёрным;
-* размер значка и отступы у Apple-иконок те же, что у остальных.
+* логотип занимает 64 % холста: прозрачные отступы по 18 % с каждой стороны,
+  чтобы круглая эмблема не упиралась в края и в круглую обрезку поисковой выдачи;
+* `favicon.ico`, `favicon.svg`, `favicon-48/120/144/192/512.png` — на прозрачном фоне;
+* `favicon-180.png` — на сплошном белом фоне, потому что iOS и macOS рисуют
+  прозрачность чёрным;
+* размер значка и отступы у Apple-иконки те же, что у остальных.
 
 Новый исходник: положить логотип без фона и без полей в
 `scripts/assets/logo-master.png` (не меньше 512 px) и запустить генератор.

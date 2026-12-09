@@ -26,32 +26,32 @@ SRC = ROOT / "src-site"
 MASTER = ROOT / "scripts" / "assets" / "logo-master.png"
 SOURCE_SVG = ROOT / "src" / "images" / "fondlogotip.svg"
 
-# 74 % of the canvas -> 13 % padding top/bottom and ~15 % on the sides.
-LOGO_RATIO = 0.74
+# 64 % of the canvas -> 18 % padding on every side. The logo is a round
+# emblem, so this keeps it from touching the circular favicon crop used by
+# search results and keeps the mark recognizable at 16 px.
+LOGO_RATIO = 0.64
 WHITE = (255, 255, 255, 255)
 
-# Google requires a square icon with a side that is a multiple of 48.
-# Yandex requires at least 120x120. Browsers use 16/32/48.
+# Canonical reference set. Google wants a square icon whose side is a multiple
+# of 48 (48/144/192); Yandex wants an exact 120x120 PNG plus SVG when possible.
 TRANSPARENT_PNGS = {
-    "favicon-16x16.png": 16,
-    "favicon-32x32.png": 32,
-    "favicon-48x48.png": 48,
-    "favicon-96x96.png": 96,
-    "favicon-120x120.png": 120,
-    "favicon-144x144.png": 144,
-    "android-chrome-192x192.png": 192,
-    "android-chrome-512x512.png": 512,
+    "favicon-48.png": 48,    # Google, browsers
+    "favicon-120.png": 120,  # Yandex (direct PNG)
+    "favicon-144.png": 144,  # Google, Windows tiles
+    "favicon-192.png": 192,  # Google, Android/PWA
+    "favicon-512.png": 512,  # Android/PWA manifest
+    # Yandex Business / Yandex Maps organisation card: logo at least 190x190.
+    "yandex-logo-190x190.png": 190,
 }
 
-# iOS and macOS render transparency as black, so these get a white plate.
+# iOS and macOS render transparency as black, so the Apple icon gets a white plate.
 APPLE_PNGS = {
-    "apple-touch-icon-180x180.png": 180,
-    "apple-touch-icon.png": 180,
+    "favicon-180.png": 180,
 }
 
-# 16/32/48 are the classic browser set; 64/128/256 keep Yandex happy (it wants
-# at least 120 px and reads /favicon.ico). Largest frame first for naive parsers.
-ICO_SIZES = [(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (16, 16)]
+# Yandex reads /favicon.ico and accepts exactly 16x16, 32x32 or 120x120.
+# 120 px goes first so naive parsers pick the size Yandex recommends.
+ICO_SIZES = [(120, 120), (48, 48), (32, 32), (16, 16)]
 
 # Artboard of the source logo; used to build a square, padded SVG viewBox.
 ARTBOARD_WIDTH = 527.11
@@ -108,6 +108,25 @@ def write_svg(path: Path, color: str, title: str) -> None:
     print("wrote", path.relative_to(ROOT))
 
 
+def put_ico_frame_first(path: Path, first: int) -> None:
+    """Rewrite ICO directory so the `first` px frame is entry #0.
+
+    Pillow stores ICO frames in ascending order. Yandex and naive parsers read
+    the first frame, so the 120 px frame must come first. Rewriting only the
+    16-byte directory entries keeps the image data offsets valid.
+    """
+    data = bytearray(path.read_bytes())
+    count = int.from_bytes(data[4:6], "little")
+    header = data[:6]
+    entries = [bytes(data[6 + i * 16 : 6 + (i + 1) * 16]) for i in range(count)]
+
+    def entry_size(entry: bytes) -> int:
+        return 256 if entry[0] == 0 else entry[0]
+
+    entries.sort(key=lambda entry: 0 if entry_size(entry) == first else 1)
+    path.write_bytes(header + b"".join(entries) + data[6 + count * 16 :])
+
+
 def main() -> None:
     master = Image.open(MASTER).convert("RGBA")
     if master.width < 512 or master.height < 512:
@@ -125,8 +144,10 @@ def main() -> None:
 
     # A multi-resolution .ico built from the padded 512 px canvas.
     icon = render_icon(master, 512)
-    icon.save(SRC / "favicon.ico", format="ICO", sizes=ICO_SIZES)
-    print("wrote src-site/favicon.ico", [f"{w}x{h}" for w, h in ICO_SIZES])
+    ico_path = SRC / "favicon.ico"
+    icon.save(ico_path, format="ICO", sizes=ICO_SIZES)
+    put_ico_frame_first(ico_path, first=120)
+    print("wrote src-site/favicon.ico", [f"{w}x{h}" for w, h in ICO_SIZES], "(120 first)")
 
     write_svg(
         SRC / "favicon.svg",
