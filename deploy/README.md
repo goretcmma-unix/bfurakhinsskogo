@@ -59,6 +59,23 @@ npm run build:site           # src-site -> public-site
 Новый исходник: положить логотип без фона и без полей в
 `scripts/assets/logo-master.png` (не меньше 512 px) и запустить генератор.
 
+### Цвет системных панелей Android
+
+Статус-панель и нижняя панель навигации в мобильном Chrome / Chrome Custom Tabs
+красятся в тёмный цвет шапки `#0A0D0D`, чтобы не выделяться на фоне сайта:
+
+* `--header-bg: #0A0D0D` — единый цвет шапки (desktop, mobile, `scrolled`);
+* `<meta name="theme-color">` и `<meta name="msapplication-navbutton-color">` —
+  `#0A0D0D`;
+* `theme_color` / `background_color` в `site.webmanifest` и `TileColor` в
+  `browserconfig.xml` — `#0A0D0D`;
+* `background-color` у `html` / `body` и `color-scheme: dark` — тот же тёмный
+  фон, поэтому overscroll сверху и снизу не показывает другой цвет.
+
+Если панели остаются бирюзовыми, значит браузер/PWA держит в кэше старый
+манифест (когда-то в нём был `theme_color: #40E0D0`). Нужен хард-рефреш
+(`Ctrl+F5`) или переустановка PWA после смены `?v=` у ссылки на манифест.
+
 ## Проверка после деплоя
 
 ```bash
