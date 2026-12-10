@@ -81,8 +81,18 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const donorName = cleanString(body?.donor_name, 80) || "Перевод через СБП";
     const comment = cleanString(body?.comment, 200);
     const auth = basicAuth();
-    const idempotenceKey = crypto.randomUUID();
+    // Клиент присылает ключ, чтобы авто-повтор запроса не создал второй платёж.
+    const requestedKey = cleanString(body?.idempotency_key, 64);
+    const idempotenceKey = /^[A-Za-z0-9._:-]{8,64}$/.test(requestedKey)
+      ? requestedKey
+      : crypto.randomUUID();
 
+    // ЮKassa иногда отвечает долго. Ограничиваем ожидание, чтобы мобильный
+    // браузер не висел на «Создаём платёж…» бесконечно.
+    const providerController = new AbortController();
+    const providerTimer = setTimeout(() => {
+      try { providerController.abort(); } catch { /* ignore */ }
+    }, 15000);
     const providerResponse = await fetch(YOOKASSA_PAYMENTS_URL, {
       method: "POST",
       headers: {
@@ -98,7 +108,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
         description: DESCRIPTION,
         metadata: { donor_name: donorName, comment },
       }),
-    });
+      signal: providerController.signal,
+    }).finally(() => clearTimeout(providerTimer));
 
     if (!providerResponse.ok) {
       const text = await providerResponse.text().catch(() => "");
@@ -126,6 +137,28 @@ Deno.serve(async (req: Request): Promise<Response> => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
+    // Черновик платежа: фронт опрашивает эту строку, а по таблице видно,
+    // дошёл ли запрос до сервера на конкретном устройстве. Ошибка записи
+    // не должна ломать оплату — webhook всё равно создаст строку.
+    const draft = {
+      payment_id: String(payment.id),
+      status: String(payment.status ?? "pending"),
+      paid: false,
+      amount,
+      currency: "RUB",
+      donor_name: donorName,
+      comment,
+      description: DESCRIPTION,
+      confirmation_url: confirmationData,
+      metadata: { donor_name: donorName, comment },
+      raw: payment,
+    };
+    const { error: draftError } = await supabase
+      .from("yookassa_payments")
+      .upsert(draft, { onConflict: "payment_id" });
+    if (draftError) {
+      console.warn("[yookassa] draft upsert failed (non-fatal):", draftError.message);
+    }
 
     return json(req, {
       payment_id: String(payment.id),

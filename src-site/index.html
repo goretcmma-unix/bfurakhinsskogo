@@ -65,6 +65,9 @@
     <meta name="msapplication-config" content="https://fond-urakhinskogo.ru/browserconfig.xml?v=8">
     <meta name="msapplication-TileColor" content="#0A0D0D">
     <link rel="stylesheet" href="./vendor/fonts.css">
+    <!-- QR для СБП рисуем локально: внешний сервис картинок может быть
+         заблокирован на телефоне, и тогда оплата выглядит «не созданной». -->
+    <script src="./assets/qrcode.js" defer></script>
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
       /* Защита контента: текст нельзя выделить и скопировать. Поля ввода остаются рабочими. */
@@ -3933,8 +3936,21 @@ requestAnimationFrame(() => {
           // сами открывают установленное банковское приложение (или chooser).
           // Кастомная схема bank100000000000:// не зарегистрирована и в Safari
           // даёт ошибку «address is invalid», поэтому используем https.
-          const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(safeConfirmUrl);
-          const safeUrl = safeConfirmUrl.replace(/"/g, '&quot;');
+          const safeUrl = safeConfirmUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+          // QR рисуем прямо на устройстве. Внешний api.qrserver.com на части
+          // телефонов не открывается (DNS-фильтры, Private Relay, блокировки),
+          // из-за чего экран оплаты оставался с пустым белым квадратом.
+          let qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=0&data=' + encodeURIComponent(safeConfirmUrl);
+          try {
+            if (typeof qrcode === 'function') {
+              const qr = qrcode(0, 'M');
+              qr.addData(safeConfirmUrl);
+              qr.make();
+              qrUrl = qr.createDataURL(8, 0);
+            }
+          } catch (qrError) {
+            console.warn('[donate] local QR failed, using remote image', qrError);
+          }
           const isAndroid = /Android/i.test(navigator.userAgent);
           const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
           const isMobile = isAndroid || isIOS;
@@ -3962,6 +3978,9 @@ requestAnimationFrame(() => {
               '</div>' +
               '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
               '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
+              '<a class="donate-sbp-btn" href="' + safeUrl + '">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10h18M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18M12 3l9 5H3l9-5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                'Открыть приложение банка</a>' +
               '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
               '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
             screen.style.display = 'flex';
@@ -3980,6 +3999,8 @@ requestAnimationFrame(() => {
                   animateModalHeight(() => {
                     qrCard.classList.add('is-ready');
                     screen.classList.add('qr-failed');
+                    const hint = screen.querySelector('.donate-sbp-hint');
+                    if (hint) hint.textContent = 'QR-код не загрузился. Нажмите «Открыть приложение банка» ниже.';
                   });
                 }, { once: true });
               }
@@ -4113,48 +4134,143 @@ requestAnimationFrame(() => {
           }
           return true;
         };
+        // Ключ идемпотентности: повторная отправка того же запроса (авто-повтор
+        // или повторное нажатие после таймаута) не создаёт второй платёж.
+        const newIdempotencyKey = () => {
+          try {
+            if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+              return window.crypto.randomUUID();
+            }
+            const bytes = new Uint8Array(16);
+            if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            const hex = Array.prototype.map.call(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+            return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+          } catch (e) {
+            return 'sbp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+          }
+        };
+        let sbpAttempt = null;
+        const getIdempotencyKey = (amount) => {
+          const now = Date.now();
+          if (sbpAttempt && sbpAttempt.amount === amount && now - sbpAttempt.at < 180000) {
+            return sbpAttempt.key;
+          }
+          sbpAttempt = { key: newIdempotencyKey(), amount, at: now };
+          return sbpAttempt.key;
+        };
+        const settle = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        // Один запрос с таймаутом (без него телефон мог висеть на «Создаём
+        // платёж…» бесконечно) и одним повтором при сетевой ошибке/5xx.
+        const createSbpPayment = async (payload) => {
+          const attempts = 2;
+          const timeoutMs = 25000;
+          let lastError = null;
+          for (let attempt = 1; attempt <= attempts; attempt += 1) {
+            let controller = null;
+            let timer = null;
+            if (typeof AbortController === 'function') {
+              controller = new AbortController();
+              timer = setTimeout(() => { try { controller.abort(); } catch (e) {} }, timeoutMs);
+            }
+            try {
+              const response = await fetch(YOOKASSA_FUNCTION_URL, {
+                method: 'POST',
+                cache: 'no-store',
+                credentials: 'omit',
+                headers: {
+                  'Content-Type': 'application/json',
+                  apikey: YOOKASSA_ANON_KEY,
+                  Authorization: 'Bearer ' + YOOKASSA_ANON_KEY
+                },
+                body: JSON.stringify(payload),
+                signal: controller ? controller.signal : undefined
+              });
+              if (timer) { clearTimeout(timer); timer = null; }
+              if (!response.ok) {
+                let detail = '';
+                try {
+                  const err = await response.json();
+                  if (err && err.error) detail = ' (' + err.error + ')';
+                } catch (e) {}
+                const error = new Error('HTTP ' + response.status + detail);
+                error.status = response.status;
+                throw error;
+              }
+              return await response.json();
+            } catch (error) {
+              if (timer) { clearTimeout(timer); timer = null; }
+              lastError = error;
+              const status = error && error.status;
+              const retryable = !status || status >= 500 || status === 429 ||
+                (error && error.name === 'AbortError') || (error && error.name === 'TypeError');
+              if (retryable && attempt < attempts) {
+                console.warn('[donate] payment request failed, retrying', attempt, error);
+                await settle(900);
+                continue;
+              }
+              throw error;
+            }
+          }
+          throw lastError || new Error('payment request failed');
+        };
+
+        const describeSbpError = (error) => {
+          if (!error) return 'Не удалось создать платёж. Попробуйте ещё раз.';
+          if (error.name === 'AbortError') {
+            return 'Сервер оплаты не ответил вовремя. Проверьте интернет и нажмите кнопку ещё раз.';
+          }
+          if (error.name === 'TypeError') {
+            return 'Нет связи с сервером оплаты. Проверьте интернет (Wi-Fi или мобильные данные) и попробуйте ещё раз.';
+          }
+          if (error.status === 400) return 'Проверьте сумму пожертвования и попробуйте снова.';
+          if (error.status === 502 || error.status === 503) {
+            return 'Платёжный сервис временно недоступен. Попробуйте ещё раз через минуту.';
+          }
+          if (error.status >= 500) return 'Сервер оплаты перегружен. Попробуйте ещё раз через минуту.';
+          return 'Не удалось создать платёж. Попробуйте ещё раз или напишите: fondabdullakhadzhi@mail.ru';
+        };
+
         const payWithSbp = async () => {
           const state = syncDonateState();
           if (!state.ok || !requireConsent()) return;
           setError('');
           setBusy(true, 'Создаём платёж…');
+          let result;
           try {
-            const response = await fetch(YOOKASSA_FUNCTION_URL, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: YOOKASSA_ANON_KEY,
-                Authorization: 'Bearer ' + YOOKASSA_ANON_KEY
-              },
-              body: JSON.stringify({
-                amount: state.amount,
-                donor_name: (nameInput && nameInput.value || '').trim(),
-                comment: (commentInput && commentInput.value || '').trim()
-              })
+            result = await createSbpPayment({
+              amount: state.amount,
+              donor_name: (nameInput && nameInput.value || '').trim(),
+              comment: (commentInput && commentInput.value || '').trim(),
+              idempotency_key: getIdempotencyKey(state.amount)
             });
-            if (!response.ok) {
-              let detail = '';
-              try {
-                const err = await response.json();
-                if (err && err.error) detail = ' (' + err.error + ')';
-              } catch (e) {}
-              throw new Error('HTTP ' + response.status + detail);
-            }
-            const result = await response.json();
-            const confirmationUrl = result && (result.confirmation_url || result.confirmationUrl);
-            const paymentId = result && (result.payment_id || result.paymentId);
-            if (!result || !confirmationUrl || !paymentId) throw new Error('no confirmation');
-            try {
-              showSbpScreen(state.amount, confirmationUrl, paymentId);
-              setBusy(false);
-            } catch (e2) {
-              console.error('[donate] showSbpScreen failed', e2);
-              throw e2;
-            }
-          } catch (e) {
-            console.error('[donate] yookassa payment failed', e);
-            setError('Не удалось создать платёж. Попробуйте позже или напишите: fondabdullakhadzhi@mail.ru');
+          } catch (error) {
+            console.error('[donate] yookassa payment failed', error);
+            // setBusy(false) вызывает syncDonateState и стирает текст ошибки,
+            // поэтому сначала снимаем «занято», потом показываем сообщение.
             setBusy(false);
+            setError(describeSbpError(error));
+            return;
+          }
+          const confirmationUrl = result && (result.confirmation_url || result.confirmationUrl);
+          const paymentId = result && (result.payment_id || result.paymentId);
+          if (!confirmationUrl || !paymentId) {
+            console.error('[donate] unexpected payment response', result);
+            sbpAttempt = null;
+            setBusy(false);
+            setError('Платёж создан, но банк не вернул ссылку на оплату. Попробуйте ещё раз.');
+            return;
+          }
+          try {
+            showSbpScreen(state.amount, confirmationUrl, paymentId);
+            sbpAttempt = null;
+            setBusy(false);
+          } catch (renderError) {
+            console.error('[donate] showSbpScreen failed', renderError);
+            setBusy(false);
+            setError('Платёж создан, но экран оплаты не открылся. Обновите страницу и попробуйте снова.');
           }
         };
         if (sbpBtn) sbpBtn.addEventListener('click', payWithSbp);
