@@ -1,0 +1,9 @@
+name = "payment-proxy"
+main = "index.js"
+compatibility_date = "2026-11-27"
+
+# Свой поддомен вместо *.supabase.co: на части телефонов домен Supabase
+# блокируется, и создание платежа не доходит до сервера.
+routes = [
+  { pattern = "pay.fond-urakhinskogo.ru", custom_domain = true }
+]

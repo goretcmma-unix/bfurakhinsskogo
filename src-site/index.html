@@ -26,7 +26,7 @@
     <link rel="preload" as="image" type="image/webp" href="ohero_volounter_desktop.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/svg+xml" href="fondlogotip.svg" fetchpriority="high">
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ybgxfewbhjvtgdklzihr.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ybgxfewbhjvtgdklzihr.supabase.co https://pay.fond-urakhinskogo.ru; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
     <meta name="description" content="Благотворительный фонд имени Абдуллахаджи Урахинского — прозрачная статистика пожертвований и расходов" />
@@ -1494,8 +1494,6 @@
         0% { background-position: 0% 0; }
         100% { background-position: -220% 0; }
       }
-      /* Если QR не загрузился — на десктопе показываем кнопку как запасной путь. */
-      .donate-sbp-screen.qr-failed .donate-sbp-btn { display: inline-flex; }
       .donate-sbp-trust{display:none;margin:10px auto 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.72);font-size:12px;line-height:1.4;text-align:center;max-width:420px}
 .donate-sbp-trust b{color:#fff;font-weight:600}
 .donate-sbp-pick{display:none;width:100%;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:14px 18px;margin:0 0 14px;border-radius:12px;background:var(--accent);color:#06100f;font-size:15px;font-weight:700;border:none;cursor:pointer}
@@ -1506,10 +1504,6 @@
 @media (min-width:768px){.donate-sbp-trust{display:block}}
 @media (max-width:767px){.donate-sbp-pick{display:inline-flex}}
 .donate-sbp-hint { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--muted-strong); }
-      .donate-sbp-btn { display: none; width: 100%; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; padding: 15px 18px; border-radius: 12px; background: var(--accent); color: #06100f; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(64,222,216,0.28); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
-      .donate-sbp-btn:hover { background: #55e6e0; box-shadow: 0 8px 26px rgba(64,222,216,0.4); transform: translateY(-1px); }
-      .donate-sbp-btn:active { transform: translateY(0); }
-      .donate-sbp-btn svg { flex-shrink: 0; }
       .donate-sbp-status { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 12px; min-height: 18px; font-size: 13px; line-height: 1.4; color: var(--text-soft); }
       .donate-sbp-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #3ddc84; animation: sbpPulse 1.7s ease-out infinite; }
       @keyframes sbpPulse {
@@ -1523,7 +1517,6 @@
       .donate-sbp-screen.is-paid .donate-sbp-done { display: flex; }
       .donate-sbp-screen.is-paid .donate-sbp-qr-card,
       .donate-sbp-screen.is-paid .donate-sbp-hint,
-      .donate-sbp-screen.is-paid .donate-sbp-btn,
       .donate-sbp-screen.is-paid .donate-sbp-cancel { display: none; }
       .donate-sbp-screen.is-paid .donate-sbp-dot { animation: none; background: var(--accent); }
       .donate-sbp-screen.is-paid .donate-sbp-status { color: var(--accent); }
@@ -1534,7 +1527,6 @@
       }
       /* Телефоны: акцентная кнопка + компактный QR (размер задаёт clamp выше) */
       @media (max-width: 767px) {
-        .donate-sbp-btn { display: inline-flex; margin: 0 0 18px; }
         .donate-sbp-qr-card { padding: 10px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.32); }
         .donate-sbp-qr-card::after { inset: 10px; }
         .donate-sbp-hint { margin-bottom: 14px; }
@@ -1554,7 +1546,6 @@
         .donate-sbp-sum { font-size: 20px; margin-bottom: 8px; }
         .donate-sbp-hint { display: none; }
         .donate-sbp-status { margin-bottom: 8px; }
-        .donate-sbp-btn { padding: 12px 16px; }
       }
       @media (max-width: 640px) {
         .donate-overlay { align-items: flex-end; justify-content: center; padding: max(44px, calc(env(safe-area-inset-top) + 12px)) 12px max(12px, env(safe-area-inset-bottom)); }
@@ -2640,7 +2631,7 @@
       // Публичные константы Supabase (anon-ключ и так отдаётся браузеру).
       const SUPABASE_URL = 'https://ybgxfewbhjvtgdklzihr.supabase.co';
       const YOOKASSA_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InliZ3hmZXdiaGp2dGdka2x6aWhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzQxNDMsImV4cCI6MjEwOTgxMDE0M30.TNtI-728-qIjKxBGhVi0Ckrfug1ogL-t0hHtODTtfAA';
-      const YOOKASSA_FUNCTION_URL = SUPABASE_URL + '/functions/v1/create-yookassa-payment';
+      const YOOKASSA_FUNCTION_URL = 'https://pay.fond-urakhinskogo.ru/create-yookassa-payment';
 
       function categoryFromDescription(description) {
         const raw = String(description || '').trim();
@@ -3861,7 +3852,7 @@ requestAnimationFrame(() => {
           const screen = document.getElementById('donateSbpScreen');
           if (screen) {
             screen.style.display = 'none';
-            screen.classList.remove('is-paid', 'qr-failed');
+            screen.classList.remove('is-paid');
           }
           if (formBody) formBody.style.display = '';
           if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
@@ -3932,11 +3923,6 @@ requestAnimationFrame(() => {
           // НСПК может вернуть http:// — принудительно переводим в https://,
           // иначе телефоны показывают предупреждение «Небезопасный сайт».
           const safeConfirmUrl = String(confirmationUrl).replace(/^http:\/\//i, 'https://');
-          // Ссылка qr.nspk.ru — официальный universal link СБП: iOS/Android
-          // сами открывают установленное банковское приложение (или chooser).
-          // Кастомная схема bank100000000000:// не зарегистрирована и в Safari
-          // даёт ошибку «address is invalid», поэтому используем https.
-          const safeUrl = safeConfirmUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
           // QR рисуем прямо на устройстве. Внешний api.qrserver.com на части
           // телефонов не открывается (DNS-фильтры, Private Relay, блокировки),
           // из-за чего экран оплаты оставался с пустым белым квадратом.
@@ -3951,9 +3937,6 @@ requestAnimationFrame(() => {
           } catch (qrError) {
             console.warn('[donate] local QR failed, using remote image', qrError);
           }
-          const isAndroid = /Android/i.test(navigator.userAgent);
-          const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-          const isMobile = isAndroid || isIOS;
           const cleanHostAndPath = String(safeConfirmUrl).replace(/^https?:\/\//i, '');
           animateModalHeight(() => {
             if (formBody) formBody.style.display = 'none';
@@ -3967,7 +3950,7 @@ requestAnimationFrame(() => {
               if (header && header.parentNode) header.parentNode.insertBefore(screen, header.nextSibling);
               else getModal().appendChild(screen);
             }
-            screen.classList.remove('is-paid', 'qr-failed');
+            screen.classList.remove('is-paid');
             screen.innerHTML =
               '<p class="donate-sbp-sum"><small>Сумма пожертвования</small>' + Number(amountRub).toLocaleString('ru-RU') + ' ₽</p>' +
               '<div class="donate-sbp-done" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
@@ -3978,9 +3961,6 @@ requestAnimationFrame(() => {
               '</div>' +
               '<div class="donate-sbp-qr-card"><img src="' + qrUrl + '" alt="QR-код для оплаты через СБП" /></div>' +
               '<p class="donate-sbp-hint">Откройте приложение своего банка → «Оплатить по QR» и отсканируйте код</p>' +
-              '<a class="donate-sbp-btn" href="' + safeUrl + '">' +
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10h18M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 21h18M12 3l9 5H3l9-5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                'Открыть приложение банка</a>' +
               '<p class="donate-sbp-status" id="donateSbpStatus" aria-live="polite"><span class="donate-sbp-dot" aria-hidden="true"></span><span class="donate-sbp-status-text">Ожидаем подтверждение перевода…</span></p>' +
               '<button type="button" class="donate-sbp-cancel" id="donateSbpCancel">Отменить</button>';
             screen.style.display = 'flex';
@@ -3998,9 +3978,8 @@ requestAnimationFrame(() => {
                 qrImg.addEventListener('error', () => {
                   animateModalHeight(() => {
                     qrCard.classList.add('is-ready');
-                    screen.classList.add('qr-failed');
                     const hint = screen.querySelector('.donate-sbp-hint');
-                    if (hint) hint.textContent = 'QR-код не загрузился. Нажмите «Открыть приложение банка» ниже.';
+                    if (hint) hint.textContent = 'Не удалось показать QR-код. Нажмите «Выбрать банк» или обновите страницу.';
                   });
                 }, { once: true });
               }
@@ -4042,7 +4021,8 @@ requestAnimationFrame(() => {
           });
           sbpPollTimer = setInterval(async () => {
             try {
-              const res = await fetch(SUPABASE_URL + '/rest/v1/yookassa_payments?payment_id=eq.' + encodeURIComponent(paymentId) + '&select=paid', {
+              const res = await fetch('https://pay.fond-urakhinskogo.ru/payment-status?payment_id=' + encodeURIComponent(paymentId), {
+                cache: 'no-store',
                 headers: { apikey: YOOKASSA_ANON_KEY, Authorization: 'Bearer ' + YOOKASSA_ANON_KEY }
               });
               if (!res.ok) return;
@@ -4095,7 +4075,7 @@ requestAnimationFrame(() => {
           if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
           if (formBody) formBody.style.display = '';
           const screen = document.getElementById('donateSbpScreen');
-          if (screen) { screen.style.display = 'none'; screen.classList.remove('is-paid', 'qr-failed'); }
+          if (screen) { screen.style.display = 'none'; screen.classList.remove('is-paid'); }
           syncDonateState();
         };
 
@@ -4162,33 +4142,48 @@ requestAnimationFrame(() => {
         };
         const settle = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-        // Один запрос с таймаутом (без него телефон мог висеть на «Создаём
-        // платёж…» бесконечно) и одним повтором при сетевой ошибке/5xx.
+        // Один запрос с жёстким таймаутом и одним повтором при сетевой
+        // ошибке/5xx. 12 секунд: если сеть блокирует сервер оплаты, лучше
+        // быстро сказать об этом, чем держать «Создаём платёж…» минуту.
         const createSbpPayment = async (payload) => {
           const attempts = 2;
-          const timeoutMs = 25000;
+          const timeoutMs = 12000;
           let lastError = null;
           for (let attempt = 1; attempt <= attempts; attempt += 1) {
             let controller = null;
-            let timer = null;
+            let abortTimer = null;
+            let deadlineTimer = null;
             if (typeof AbortController === 'function') {
               controller = new AbortController();
-              timer = setTimeout(() => { try { controller.abort(); } catch (e) {} }, timeoutMs);
+              abortTimer = setTimeout(() => { try { controller.abort(); } catch (e) {} }, timeoutMs);
             }
             try {
-              const response = await fetch(YOOKASSA_FUNCTION_URL, {
-                method: 'POST',
-                cache: 'no-store',
-                credentials: 'omit',
-                headers: {
-                  'Content-Type': 'application/json',
-                  apikey: YOOKASSA_ANON_KEY,
-                  Authorization: 'Bearer ' + YOOKASSA_ANON_KEY
-                },
-                body: JSON.stringify(payload),
-                signal: controller ? controller.signal : undefined
+              // Жёсткий дедлайн: даже если fetch на телефоне «завис» и не
+              // реагирует на abort, ожидание всё равно оборвётся.
+              const deadline = new Promise((resolve, reject) => {
+                deadlineTimer = setTimeout(() => {
+                  const timeoutError = new Error('payment request timeout');
+                  timeoutError.name = 'AbortError';
+                  reject(timeoutError);
+                }, timeoutMs + 1500);
               });
-              if (timer) { clearTimeout(timer); timer = null; }
+              const response = await Promise.race([
+                fetch(YOOKASSA_FUNCTION_URL, {
+                  method: 'POST',
+                  cache: 'no-store',
+                  credentials: 'omit',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    apikey: YOOKASSA_ANON_KEY,
+                    Authorization: 'Bearer ' + YOOKASSA_ANON_KEY
+                  },
+                  body: JSON.stringify(payload),
+                  signal: controller ? controller.signal : undefined
+                }),
+                deadline
+              ]);
+              if (abortTimer) { clearTimeout(abortTimer); abortTimer = null; }
+              if (deadlineTimer) { clearTimeout(deadlineTimer); deadlineTimer = null; }
               if (!response.ok) {
                 let detail = '';
                 try {
@@ -4201,14 +4196,15 @@ requestAnimationFrame(() => {
               }
               return await response.json();
             } catch (error) {
-              if (timer) { clearTimeout(timer); timer = null; }
+              if (abortTimer) { clearTimeout(abortTimer); abortTimer = null; }
+              if (deadlineTimer) { clearTimeout(deadlineTimer); deadlineTimer = null; }
               lastError = error;
               const status = error && error.status;
               const retryable = !status || status >= 500 || status === 429 ||
                 (error && error.name === 'AbortError') || (error && error.name === 'TypeError');
               if (retryable && attempt < attempts) {
                 console.warn('[donate] payment request failed, retrying', attempt, error);
-                await settle(900);
+                await settle(700);
                 continue;
               }
               throw error;
@@ -4220,10 +4216,10 @@ requestAnimationFrame(() => {
         const describeSbpError = (error) => {
           if (!error) return 'Не удалось создать платёж. Попробуйте ещё раз.';
           if (error.name === 'AbortError') {
-            return 'Сервер оплаты не ответил вовремя. Проверьте интернет и нажмите кнопку ещё раз.';
+            return 'Сервер оплаты не ответил. Проверьте интернет или переключитесь на другую сеть (Wi-Fi / мобильные данные) и попробуйте ещё раз.';
           }
           if (error.name === 'TypeError') {
-            return 'Нет связи с сервером оплаты. Проверьте интернет (Wi-Fi или мобильные данные) и попробуйте ещё раз.';
+            return 'Нет связи с сервером оплаты. Проверьте интернет или переключитесь на другую сеть (Wi-Fi / мобильные данные).';
           }
           if (error.status === 400) return 'Проверьте сумму пожертвования и попробуйте снова.';
           if (error.status === 502 || error.status === 503) {
@@ -4238,6 +4234,9 @@ requestAnimationFrame(() => {
           if (!state.ok || !requireConsent()) return;
           setError('');
           setBusy(true, 'Создаём платёж…');
+          const slowHintTimer = setTimeout(() => {
+            if (donateBusy) setBusy(true, 'Ждём ответ сервера…');
+          }, 6000);
           let result;
           try {
             result = await createSbpPayment({
@@ -4247,6 +4246,7 @@ requestAnimationFrame(() => {
               idempotency_key: getIdempotencyKey(state.amount)
             });
           } catch (error) {
+            clearTimeout(slowHintTimer);
             console.error('[donate] yookassa payment failed', error);
             // setBusy(false) вызывает syncDonateState и стирает текст ошибки,
             // поэтому сначала снимаем «занято», потом показываем сообщение.
@@ -4254,6 +4254,7 @@ requestAnimationFrame(() => {
             setError(describeSbpError(error));
             return;
           }
+          clearTimeout(slowHintTimer);
           const confirmationUrl = result && (result.confirmation_url || result.confirmationUrl);
           const paymentId = result && (result.payment_id || result.paymentId);
           if (!confirmationUrl || !paymentId) {
