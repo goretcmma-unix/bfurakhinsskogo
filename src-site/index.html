@@ -17,6 +17,9 @@
       });
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- Цвет системных полос (статус-бар сверху и панель навигации снизу).
+         Держим его тёмным, чтобы телефон не подставлял цвет своей темы —
+         на части устройств из-за этого появлялись бирюзовые полосы. -->
     <meta name="theme-color" content="#0A0D0D" />
     <meta name="msapplication-navbutton-color" content="#0A0D0D" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -4662,5 +4665,20 @@ requestAnimationFrame(() => {
       }
       </script>
 
+    <script>
+      /* Регистрируем service worker: без него Chrome и Samsung Internet
+         ставят не приложение, а ярлык, и он открывается как вкладка —
+         с адресной строкой и её цветом (на части телефонов бирюзовым).
+         С worker'ом сайт ставится как приложение: полосы сверху и снизу
+         берут цвет theme-color (#0A0D0D). */
+      (function () {
+        if (!('serviceWorker' in navigator)) return;
+        var register = function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        };
+        if (document.readyState === 'complete') register();
+        else window.addEventListener('load', register, { once: true });
+      })();
+    </script>
    </body>
 </html>
