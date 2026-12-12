@@ -8,8 +8,12 @@ background, tightly cropped. It is rendered once from src/images/fondlogotip.svg
 Rules encoded here:
   * browser-tab assets (favicon-16/32.png, ICO 16/32 frames) keep the mark almost
     full-bleed (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
-  * search / Android assets (favicon.svg, ICO 120/48, favicon-48/120/144/180/192/512)
-    reserve a 14 % safe margin (SEARCH_LOGO_RATIO) for the circular crop in search;
+  * search / Android assets (favicon.svg, ICO 48, favicon-48/144/180/192/512)
+    keep a circle-safe margin (SEARCH_LOGO_RATIO). Measured: the mark touches
+    the inscribed circle only at 0.83, so 0.72 leaves a visible gap for Google;
+  * Yandex assets (favicon-120.png, ICO 120 frame, yandex-logo-190x190) are
+    drawn larger (YANDEX_LOGO_RATIO): Yandex renders the SERP icon in a rounded
+    square without a circular crop, and at 0.72 it looked too small there;
   * everything is transparent except the Apple touch icon, which gets a solid
     white plate (iOS paints transparency black).
 
@@ -33,8 +37,14 @@ SOURCE_SVG = ROOT / "src" / "images" / "fondlogotip.svg"
 
 # Browser tab: mark is almost full-bleed so it stays big even at 16x16.
 TAB_LOGO_RATIO = 0.98
-# Search engines draw the icon in a circle, so keep a 14 % margin per side.
+# Google draws the SERP icon in a circle. Measured on the master: the mark
+# touches the inscribed circle at ratio 0.83, so 0.72 keeps a visible gap and
+# never gets its top-right dot clipped. This is the "slightly reduced" set.
 SEARCH_LOGO_RATIO = 0.72
+# Yandex shows the icon in a rounded square (no circular crop), so the mark can
+# sit closer to the edge there — this is what keeps the SERP icon from looking
+# shrunken compared with the tab icon.
+YANDEX_LOGO_RATIO = 0.90
 WHITE = (255, 255, 255, 255)
 
 # Explicit browser-tab PNGs. Browsers take these before the ICO, and Yandex
@@ -46,15 +56,15 @@ TAB_PNGS = {
 }
 
 # Canonical reference set. Google wants a square icon whose side is a multiple
-# of 48 (48/144/192); Yandex wants an exact 120x120 PNG plus SVG when possible.
+# of 48 (48/144/192/512); Yandex wants an exact 120x120 PNG plus SVG when possible.
 TRANSPARENT_PNGS = {
-    "favicon-48.png": 48,    # Google, browsers
-    "favicon-120.png": 120,  # Yandex (direct PNG)
-    "favicon-144.png": 144,  # Google, Windows tiles
-    "favicon-192.png": 192,  # Google, Android/PWA
-    "favicon-512.png": 512,  # Android/PWA manifest
+    "favicon-48.png": (48, SEARCH_LOGO_RATIO),    # Google, browsers
+    "favicon-120.png": (120, YANDEX_LOGO_RATIO),  # Yandex (direct PNG)
+    "favicon-144.png": (144, SEARCH_LOGO_RATIO),  # Google, Windows tiles
+    "favicon-192.png": (192, SEARCH_LOGO_RATIO),  # Google, Android/PWA
+    "favicon-512.png": (512, SEARCH_LOGO_RATIO),  # Android/PWA manifest
     # Yandex Business / Yandex Maps organisation card: logo at least 190x190.
-    "yandex-logo-190x190.png": 190,
+    "yandex-logo-190x190.png": (190, YANDEX_LOGO_RATIO),
 }
 
 # iOS and macOS render transparency as black, so the Apple icon gets a white plate.
@@ -66,7 +76,7 @@ APPLE_PNGS = {
 # 120 px goes first so naive parsers pick the size Yandex recommends.
 # 16/32 are tab-sized (almost full-bleed); 120/48 are search-sized (14 % margin).
 ICO_FRAMES = [
-    (120, SEARCH_LOGO_RATIO),
+    (120, YANDEX_LOGO_RATIO),
     (48, SEARCH_LOGO_RATIO),
     (32, TAB_LOGO_RATIO),
     (16, TAB_LOGO_RATIO),
@@ -174,22 +184,25 @@ def main() -> None:
         icon.save(SRC / name, format="PNG", optimize=True)
         print(f"wrote src-site/{name} ({size}x{size}, transparent, full-bleed)")
 
-    for name, size in TRANSPARENT_PNGS.items():
-        icon = render_icon(master, size, SEARCH_LOGO_RATIO)
+    for name, (size, ratio) in TRANSPARENT_PNGS.items():
+        icon = render_icon(master, size, ratio)
         icon.save(SRC / name, format="PNG", optimize=True)
-        print(f"wrote src-site/{name} ({size}x{size}, transparent, 14% padding)")
+        print(f"wrote src-site/{name} ({size}x{size}, transparent, logo {ratio:.0%})")
 
     for name, size in APPLE_PNGS.items():
         icon = render_icon(master, size, SEARCH_LOGO_RATIO, background=WHITE).convert("RGB")
         icon.save(SRC / name, format="PNG", optimize=True)
-        print(f"wrote src-site/{name} ({size}x{size}, white, 14% padding)")
+        print(f"wrote src-site/{name} ({size}x{size}, white, logo {SEARCH_LOGO_RATIO:.0%})")
 
-    # Tab frames (16/32) are almost full-bleed, while the 120/48 frames keep
-    # the search-safe margin. 120 px stays the first frame for Yandex.
+    # Tab frames (16/32) are almost full-bleed, the 120 frame is Yandex-sized and
+    # the 48 frame keeps the Google-safe margin. 120 px stays first for Yandex.
     ico_path = SRC / "favicon.ico"
     build_ico(ico_path, master, ICO_FRAMES)
     print("wrote src-site/favicon.ico", [f"{size}x{size}" for size, _ in ICO_FRAMES], "(120 first)")
 
+    # Kept on disk for direct /favicon.svg requests and future use, but it is
+    # deliberately not linked from <head>: its scale would otherwise win in
+    # Yandex and bring back the shrunken SERP icon.
     write_svg(
         SRC / "favicon.svg",
         "#40DED8",
