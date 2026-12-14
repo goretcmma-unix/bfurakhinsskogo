@@ -5,17 +5,22 @@ Source of truth: scripts/assets/logo-master.png — the logo on a transparent
 background, tightly cropped. It is rendered once from src/images/fondlogotip.svg
 (1600 px tall) so this script only needs Pillow.
 
-Rules encoded here:
-  * browser-tab assets (favicon-16/32.png, ICO 16/32 frames) keep the mark almost
-    full-bleed (TAB_LOGO_RATIO, ~1-2 % padding) so it stays large in the tab;
-  * search / Android assets (favicon.svg, ICO 48, favicon-48/144/180/192/512)
-    keep a circle-safe margin (SEARCH_LOGO_RATIO). Measured: the mark touches
-    the inscribed circle only at 0.83, so 0.72 leaves a visible gap for Google;
-  * Yandex assets (favicon-120.png, ICO 120 frame, yandex-logo-190x190) are
-    drawn larger (YANDEX_LOGO_RATIO): Yandex renders the SERP icon in a rounded
-    square without a circular crop, and at 0.72 it looked too small there;
+Padding is set per consumer, because the search engines crop differently:
+  * Google (favicon-48/144/180/192/512.png and favicon.svg) — GOOGLE_PADDING,
+    21 % per side. Google draws the result icon as a 28x28 circle on a white
+    plate, so the mark needs air inside the mask; it ends up at ~58 % of the
+    canvas side and the circle never cuts it;
+  * Yandex (favicon-120.png, 120x120 ICO frame, yandex-logo-190x190.png) —
+    YANDEX_PADDING, 3 % per side. Yandex draws a 16x16 square without a plate
+    and downscales the icon, so the mark must stay as large as possible
+    (~94 % of the canvas) to read at that size;
+  * browser-tab assets (favicon-16/32.png, ICO 16/32 frames) keep the old
+    parameters: TAB_LOGO_RATIO, 0.98 (almost full-bleed);
   * everything is transparent except the Apple touch icon, which gets a solid
     white plate (iOS paints transparency black).
+
+The padding numbers are the only inputs; the logo scale is derived from them
+with logo_ratio(), so "padding = 3 %" always means 3 % of the canvas per side.
 
 Requires Pillow:  py -m pip install Pillow
 Run from the repository root:  py scripts/gen-favicons.py
@@ -35,16 +40,25 @@ SRC = ROOT / "src-site"
 MASTER = ROOT / "scripts" / "assets" / "logo-master.png"
 SOURCE_SVG = ROOT / "src" / "images" / "fondlogotip.svg"
 
-# Browser tab: mark is almost full-bleed so it stays big even at 16x16.
+def logo_ratio(padding: float) -> float:
+    """Logo scale (fraction of the canvas) that leaves `padding` free per side."""
+    return 1.0 - 2.0 * padding
+
+
+# Browser tab: unchanged — the mark is almost full-bleed so it stays readable
+# even at 16x16.
 TAB_LOGO_RATIO = 0.98
-# Google draws the SERP icon in a circle. Measured on the master: the mark
-# touches the inscribed circle at ratio 0.83, so 0.72 keeps a visible gap and
-# never gets its top-right dot clipped. This is the "slightly reduced" set.
-SEARCH_LOGO_RATIO = 0.72
-# Yandex shows the icon in a rounded square (no circular crop), so the mark can
-# sit close to the edge there. 0.93 leaves ~3.5% padding per side — big in SERP
-# but still not touching the canvas edge.
-YANDEX_LOGO_RATIO = 0.93
+
+# Google Search: icon is cropped to a 28x28 circle on white, so keep 21 % of the
+# canvas free on each side (~58 % mark). This is the "air inside the mask" set.
+GOOGLE_PADDING = 0.21
+GOOGLE_LOGO_RATIO = logo_ratio(GOOGLE_PADDING)
+
+# Yandex Search: icon is a 16x16 square without a plate, so the mark goes almost
+# edge to edge — 3 % padding per side (~94 % mark).
+YANDEX_PADDING = 0.03
+YANDEX_LOGO_RATIO = logo_ratio(YANDEX_PADDING)
+
 WHITE = (255, 255, 255, 255)
 
 # Explicit browser-tab PNGs. Browsers take these before the ICO, and Yandex
@@ -56,13 +70,13 @@ TAB_PNGS = {
 }
 
 # Canonical reference set. Google wants a square icon whose side is a multiple
-# of 48 (48/144/192/512); Yandex wants an exact 120x120 PNG plus SVG when possible.
+# of 48 (48/144/192/512); Yandex wants an exact 120x120 PNG.
 TRANSPARENT_PNGS = {
-    "favicon-48.png": (48, SEARCH_LOGO_RATIO),    # Google, browsers
+    "favicon-48.png": (48, GOOGLE_LOGO_RATIO),    # Google, browsers
     "favicon-120.png": (120, YANDEX_LOGO_RATIO),  # Yandex (direct PNG)
-    "favicon-144.png": (144, SEARCH_LOGO_RATIO),  # Google, Windows tiles
-    "favicon-192.png": (192, SEARCH_LOGO_RATIO),  # Google, Android/PWA
-    "favicon-512.png": (512, SEARCH_LOGO_RATIO),  # Android/PWA manifest
+    "favicon-144.png": (144, GOOGLE_LOGO_RATIO),  # Google, Windows tiles
+    "favicon-192.png": (192, GOOGLE_LOGO_RATIO),  # Google, Android/PWA
+    "favicon-512.png": (512, GOOGLE_LOGO_RATIO),  # Android/PWA manifest
     # Yandex Business / Yandex Maps organisation card: logo at least 190x190.
     "yandex-logo-190x190.png": (190, YANDEX_LOGO_RATIO),
 }
@@ -73,11 +87,11 @@ APPLE_PNGS = {
 }
 
 # Yandex reads /favicon.ico and accepts exactly 16x16, 32x32 or 120x120.
-# 120 px goes first so naive parsers pick the size Yandex recommends.
-# 16/32 are tab-sized (almost full-bleed); 120/48 are search-sized (14 % margin).
+# 120 px goes first so naive parsers pick the size Yandex recommends, and it is
+# drawn with the Yandex padding; 48 keeps the Google circle-safe padding.
 ICO_FRAMES = [
     (120, YANDEX_LOGO_RATIO),
-    (48, SEARCH_LOGO_RATIO),
+    (48, GOOGLE_LOGO_RATIO),
     (32, TAB_LOGO_RATIO),
     (16, TAB_LOGO_RATIO),
 ]
@@ -190,24 +204,24 @@ def main() -> None:
         print(f"wrote src-site/{name} ({size}x{size}, transparent, logo {ratio:.0%})")
 
     for name, size in APPLE_PNGS.items():
-        icon = render_icon(master, size, SEARCH_LOGO_RATIO, background=WHITE).convert("RGB")
+        icon = render_icon(master, size, GOOGLE_LOGO_RATIO, background=WHITE).convert("RGB")
         icon.save(SRC / name, format="PNG", optimize=True)
-        print(f"wrote src-site/{name} ({size}x{size}, white, logo {SEARCH_LOGO_RATIO:.0%})")
+        print(f"wrote src-site/{name} ({size}x{size}, white, logo {GOOGLE_LOGO_RATIO:.0%})")
 
-    # Tab frames (16/32) are almost full-bleed, the 120 frame is Yandex-sized and
-    # the 48 frame keeps the Google-safe margin. 120 px stays first for Yandex.
+    # Tab frames (16/32) keep the old scale, the 120 frame is Yandex-sized and
+    # the 48 frame keeps the Google circle-safe margin. 120 px stays first.
     ico_path = SRC / "favicon.ico"
     build_ico(ico_path, master, ICO_FRAMES)
     print("wrote src-site/favicon.ico", [f"{size}x{size}" for size, _ in ICO_FRAMES], "(120 first)")
 
-    # Kept on disk for direct /favicon.svg requests and future use, but it is
-    # deliberately not linked from <head>: its scale would otherwise win in
-    # Yandex and bring back the shrunken SERP icon.
+    # Google prefers the vector when it is present, so the SVG gets the same
+    # 21 % padding as the Google raster set. The file is kept on disk for direct
+    # /favicon.svg requests and for consumers that pick it up by convention.
     write_svg(
         SRC / "favicon.svg",
         "#40DED8",
         "Благотворительный фонд Урахинского",
-        ratio=SEARCH_LOGO_RATIO,
+        ratio=GOOGLE_LOGO_RATIO,
     )
     write_svg(
         SRC / "safari-pinned-tab.svg",
