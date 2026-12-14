@@ -42,9 +42,9 @@ TAB_LOGO_RATIO = 0.98
 # never gets its top-right dot clipped. This is the "slightly reduced" set.
 SEARCH_LOGO_RATIO = 0.72
 # Yandex shows the icon in a rounded square (no circular crop), so the mark can
-# sit closer to the edge there — this is what keeps the SERP icon from looking
-# shrunken compared with the tab icon.
-YANDEX_LOGO_RATIO = 0.90
+# sit close to the edge there. 0.93 leaves ~3.5% padding per side — big in SERP
+# but still not touching the canvas edge.
+YANDEX_LOGO_RATIO = 0.93
 WHITE = (255, 255, 255, 255)
 
 # Explicit browser-tab PNGs. Browsers take these before the ICO, and Yandex
