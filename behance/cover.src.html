@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Behance cover · фонд Урахинского</title>
+<link rel="stylesheet" href="../figma-case/fonts.css">
+<style>
+:root{
+  --bg:#0A0D0D; --panel:#151A19; --border:#1F2725; --border-2:#2A3431;
+  --text:#F2F5F4; --soft:#C8D0CD; --muted:#7A8582; --muted-2:#9BA8A5;
+  --accent:#40DED8; --accent-soft:rgba(64,222,216,.10); --accent-line:rgba(64,222,216,.32);
+  --font:"Inter","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  width:808px;height:632px;overflow:hidden;
+  background:var(--bg);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;position:relative;
+}
+.top{height:3px;flex:none;background:linear-gradient(90deg,var(--accent) 0%,#2FC4BC 18%,rgba(64,222,216,.10) 56%,rgba(64,222,216,0) 100%)}
+.glow{
+  position:absolute;width:420px;height:420px;right:-90px;top:-110px;pointer-events:none;
+  background:radial-gradient(circle,rgba(64,222,216,.14) 0%,rgba(64,222,216,0) 68%);
+}
+.wrap{flex:1;min-height:0;padding:32px 40px 32px;display:flex;gap:24px;position:relative}
+.left{width:416px;flex:none;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:26px;height:28px;flex:none}
+.eyebrow{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{
+  margin:14px 0 0;font-size:44px;line-height:46px;font-weight:800;letter-spacing:-1.8px;
+}
+h1 .accent{color:var(--accent)}
+.lede{margin-top:14px;font-size:14px;line-height:22px;color:var(--soft);max-width:380px}
+.stats{margin-top:22px;display:flex;gap:20px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.6px;color:var(--text);font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;line-height:14px;color:var(--muted-2);max-width:110px}
+.chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  height:26px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;
+  font-size:11px;line-height:16px;font-weight:600;white-space:nowrap;
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
+}
+.chip.muted{background:rgba(255,255,255,.03);border-color:var(--border);color:var(--soft)}
+.url{margin-top:14px;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.url b{color:var(--muted-2);font-weight:600}
+.right{flex:1;min-width:0;position:relative}
+.phone{
+  position:absolute;right:-8px;bottom:-44px;width:250px;padding:8px;
+  background:#070B0C;border:1px solid var(--border-2);border-radius:34px;
+  box-shadow:0 32px 64px rgba(0,0,0,.55);
+}
+.phone-screen{border-radius:26px;overflow:hidden;background:var(--bg)}
+.phone img{display:block;width:234px;height:auto}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 527.11 554.99" aria-hidden="true">
+        <path fill="#40DED8" d="M459.71,287.86c1.42-5.56,2.75-11.59,3.87-18.05.67-3.84,1.14-7.25,1.23-7.86.45-3.23.79-6.18,1.05-8.79,2.4-31.09-6.67-45.04-13.5-51.74-33.73-33.04-125.87.34-179.96,49.58-39.45,35.91-54.74,78.39-65.41,101.64-15.85,34.56-25.54,81.2-22.47,121.71-11.3-5.2-27.4-12.94-31.31-25.94-5.03-16.7-.96-55.56,5.76-77.17,9.02-29.03,18.82-56.26,34.46-82.67,53.03-89.59,168.23-199.95,276.22-157.17,14.03,5.56,24.31,16.45,25.52,17.62,35.31,34.34,32.73,87.05,31.21,104.05-.61,6.88-1.75,17.17-4.07,29.5-10.63,56.49-34.51,96.19-51.77,123.54-17.77,28.18-36.14,53.55-60.01,76.53-16.21,15.6-31.46,31.04-50.99,42.49-18.05,10.59-36.2,20.49-59.82,20.01l26.26-53.36c4.56-3.92,9.09-7.98,13.58-12.2,60.85-57.1,97.72-125.8,120.17-191.72Z"/>
+        <path fill="#40DED8" d="M90.87,233.9c-6.3.9-15.1,3.09-22.63,9.74-23.31,20.59-11.39,67.86-5.84,89.89,6.2,24.59,21.76,68.86,66.01,114.1-.66,8.86-.81,19.14.14,30.52,1.33,15.9,4.46,29.54,7.78,40.4-5.62-4.64-11.24-9.28-16.85-13.92l-23.21-21.83C38.16,428.14-34.09,288.76,17.85,220.25c17.87-23.57,60.59-36.98,86.52-32.06,11.06,2.1,17.86,3.04,28.74,7.01,24.94,9.09,47.09,22.79,67.24,41.22l-17.14,28.22c-2.58,4.24-7.89.41-10.66-1.67l-13.62-10.18c-19.47-14.55-44.32-22.3-68.06-18.89Z"/>
+        <path fill="#40DED8" d="M155.49,483.91c4.57,2.99,9.14,5.98,13.71,8.97,3.89,2.21,9.45,5.25,16.28,8.56,20.01,9.7,29.98,13.28,40.56,13.62,11.19.36,23.27-7.02,28.83-16.46,11.02-18.71,12.02-39.24,11.65-60.72-.45-25.73-8.5-49.36-18.53-72.73l-9.99-23.27c2.81-11.56,14.88-32.27,17.75-32.73,4.42-.7,4.36,1.75,6.51,4.96,30.85,46.04,49.08,100.27,44.48,155.87-1.85,22.3-9.98,41.87-23.86,58.04-26.44,30.79-71.62,36.89-102.5,9.61-14.97-13.23-21.88-33.41-24.9-53.72Z"/>
+        <circle fill="#40DED8" cx="425.69" cy="49.75" r="49.75"/>
+        <circle fill="#40DED8" cx="84.35" cy="129.49" r="43.8"/>
+      </svg>
+      <span class="eyebrow">Кейс · Публичный сайт · 2026</span>
+    </div>
+    <h1>Помощь,<br>которой можно<br><span class="accent">доверять</span></h1>
+    <p class="lede">Открытые финансы, детальная отчётность и пожертвование в три касания — один сайт вместо годового PDF.</p>
+    <div class="stats">
+      <div class="stat"><b>142+</b><span>семей получили поддержку</span></div>
+      <div class="stat"><b>746</b><span>пожертвований в разбивке</span></div>
+      <div class="stat"><b>11.01.2025</b><span>старт деятельности фонда</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip">Финансы</span>
+      <span class="chip">Отчётность</span>
+      <span class="chip muted">Пожертвование</span>
+      <span class="chip muted">Мобильная версия</span>
+    </div>
+    <div class="url"><b>fond-urakhinskogo.ru</b> · фонд имени Абдуллахаджи Урахинского</div>
+  </div>
+  <div class="right">
+    <div class="phone">
+      <div class="phone-screen"><img src="../figma-case/assets/mobile-hero.png" width="390" height="844" alt=""></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

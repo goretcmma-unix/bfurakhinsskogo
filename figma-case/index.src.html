@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейс · Публичный сайт фонда Урахинского</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ============================================================
+   CASE DECK · 1440×900 · 8pt spacing
+   Источник фактов и скриншотов: public-site (реальный сайт).
+   Никаких выдуманных метрик: все числа взяты с сайта.
+   ============================================================ */
+:root{
+  --bg:#0A0D0D;
+  --bg-deck:#050708;
+  --panel:#151A19;
+  --panel-2:#1B2220;
+  --panel-3:#111414;
+  --border:#1F2725;
+  --border-2:#2A3431;
+  --text:#F2F5F4;
+  --soft:#C8D0CD;
+  --muted:#7A8582;
+  --muted-2:#9BA8A5;
+  --accent:#40DED8;
+  --accent-2:#2FC4BC;
+  --accent-soft:rgba(64,222,216,.08);
+  --accent-line:rgba(64,222,216,.32);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px;
+  --s5:24px; --s6:32px; --s7:40px; --s8:48px;
+  --s9:56px; --s10:64px; --s11:80px; --s12:96px;
+
+  --r-sm:8px; --r-md:14px; --r-lg:16px; --r-xl:24px; --r-pill:999px;
+  --font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg-deck);
+  color:var(--text);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p{margin:0}
+img{display:block}
+svg{display:block}
+
+.deck{
+  display:flex;flex-direction:column;align-items:center;
+  gap:var(--s8);padding:var(--s8) 0;
+}
+
+/* ---------- slide shell ---------- */
+.slide{
+  width:1440px;height:900px;flex:none;
+  background:var(--bg);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(255,255,255,.05);
+}
+.s-top{
+  height:2px;flex:none;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent-2) 16%,rgba(64,222,216,.10) 52%,rgba(64,222,216,0) 100%);
+}
+.s-head{
+  flex:none;padding:var(--s8) var(--s11) 0;
+  display:flex;flex-direction:column;gap:var(--s3);
+}
+.eyebrow{
+  font-size:12px;line-height:16px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);
+}
+.s-title{
+  font-size:48px;line-height:54px;font-weight:800;letter-spacing:-1.8px;
+  max-width:1080px;
+}
+.s-sub{
+  font-size:18px;line-height:28px;font-weight:400;color:var(--soft);
+  max-width:900px;
+}
+.s-body{
+  flex:1;min-height:0;
+  padding:var(--s5) var(--s11) 0;
+  display:flex;gap:var(--s6);
+}
+.s-foot{
+  flex:none;height:var(--s9);margin-top:var(--s4);
+  padding:0 var(--s11);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;line-height:16px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+}
+.s-foot b{color:var(--muted-2);font-weight:600}
+
+/* ---------- typography ---------- */
+.accent{color:var(--accent)}
+.micro{
+  font-size:11px;line-height:16px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+}
+.caption{font-size:13px;line-height:20px;color:var(--muted)}
+.body{font-size:15px;line-height:24px;color:var(--soft)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{
+  height:32px;padding:0 var(--s3);border-radius:var(--r-pill);
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  color:var(--accent);font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;
+}
+.chip--muted{
+  background:rgba(255,255,255,.03);border-color:var(--border);
+  color:var(--soft);
+}
+
+/* ---------- browser mockup ---------- */
+.browser{
+  flex:none;display:flex;flex-direction:column;
+  background:var(--panel-3);
+  border:1px solid var(--border-2);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.42);
+}
+.browser-bar{
+  height:40px;flex:none;display:flex;align-items:center;gap:var(--s2);
+  padding:0 var(--s4);
+  background:#0B100F;border-bottom:1px solid var(--border);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#25312F}
+.dot--live{background:var(--accent)}
+.browser-url{
+  margin-left:var(--s2);display:flex;align-items:center;gap:6px;
+  font-size:11px;line-height:16px;color:var(--muted);white-space:nowrap;
+}
+.browser-shot{width:100%;height:auto}
+
+/* ---------- phone mockup ---------- */
+.phone{
+  flex:none;width:250px;padding:8px;
+  background:#070B0C;border:1px solid var(--border-2);border-radius:32px;
+  box-shadow:0 24px 48px rgba(0,0,0,.40);
+}
+.phone-screen{
+  border-radius:24px;overflow:hidden;background:var(--bg);
+}
+.phone-shot{width:234px;height:auto}
+
+/* ---------- cover ---------- */
+.cover{
+  flex:1;min-height:0;
+  padding:var(--s10) var(--s11) 0;
+  display:flex;gap:var(--s10);
+}
+.cover-left{width:552px;flex:none;display:flex;flex-direction:column}
+.brandline{display:flex;align-items:center;gap:var(--s3)}
+.brandline svg{width:28px;height:30px;flex:none}
+.cover-title{
+  margin-top:var(--s4);
+  font-size:72px;line-height:78px;font-weight:800;letter-spacing:-3px;
+}
+.cover-lede{
+  margin-top:var(--s5);
+  font-size:18px;line-height:28px;color:var(--soft);max-width:500px;
+}
+.cover-chips{margin-top:var(--s5)}
+.cover-meta{
+  margin-top:auto;padding-bottom:var(--s6);
+  display:flex;flex-direction:column;gap:var(--s1);
+  font-size:13px;line-height:20px;color:var(--muted);
+}
+.cover-meta b{font-size:13px;line-height:20px;color:var(--text);font-weight:600}
+.cover-right{flex:1;min-width:0;position:relative;padding-top:var(--s2)}
+.glow{
+  position:absolute;width:480px;height:480px;right:-40px;top:-120px;
+  background:radial-gradient(circle,rgba(64,222,216,.12) 0%,rgba(64,222,216,0) 68%);
+}
+.browser--cover{width:700px;position:relative}
+.phone--cover{position:absolute;right:-8px;bottom:0;width:190px;padding:6px;border-radius:28px}
+.phone--cover .phone-screen{border-radius:22px}
+.phone--cover .phone-shot{width:176px}
+.cover-tag{
+  position:absolute;right:206px;bottom:0;
+  width:250px;padding:var(--s4);
+  background:rgba(21,26,25,.96);border:1px solid var(--border-2);border-radius:var(--r-md);
+  display:flex;flex-direction:column;gap:var(--s1);
+}
+.cover-tag .micro{color:var(--accent)}
+.cover-tag strong{font-size:15px;line-height:22px;font-weight:700}
+
+/* ---------- slide 2 ---------- */
+.barriers{width:480px;flex:none;display:flex;flex-direction:column}
+.barrier{
+  display:flex;gap:var(--s4);padding:var(--s4) 0;
+  border-top:1px solid var(--border);
+}
+.barrier:last-of-type{border-bottom:1px solid var(--border)}
+.barrier-num{
+  width:32px;flex:none;font-size:12px;line-height:20px;font-weight:700;
+  letter-spacing:.08em;color:var(--accent);
+}
+.barrier-title{font-size:17px;line-height:24px;font-weight:700}
+.barrier-text{margin-top:6px;font-size:14px;line-height:22px;color:var(--muted-2)}
+.principle{
+  margin-top:var(--s5);padding-left:var(--s4);
+  border-left:2px solid var(--accent);
+  font-size:17px;line-height:26px;font-weight:500;color:var(--text);max-width:440px;
+}
+.programs{
+  margin-top:var(--s5);padding:var(--s4);
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);
+  display:flex;flex-direction:column;gap:var(--s2);
+}
+.programs .chip{height:28px;padding:0 10px;font-size:12px;line-height:18px}
+.impact-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.browser--impact{width:768px}
+.impact-caption{display:flex;justify-content:space-between;gap:var(--s4)}
+
+/* ---------- slide 3 ---------- */
+.logic-left{width:424px;flex:none;display:flex;flex-direction:column;gap:var(--s5)}
+.logic-left .dist{margin-top:auto}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--border)}
+.step:first-child{padding-top:0;border-top:0}
+.step-num{
+  width:32px;height:32px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  color:var(--accent);font-size:11px;font-weight:700;
+}
+.step-title{font-size:15px;line-height:22px;font-weight:700}
+.step-text{margin-top:2px;font-size:13px;line-height:20px;color:var(--muted-2)}
+.dist{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:var(--s4) var(--s5);
+  display:flex;flex-direction:column;gap:var(--s2);
+}
+.dist-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.dist-value{font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.8px}
+.dist-row{
+  display:grid;grid-template-columns:92px 1fr 36px;gap:var(--s3);align-items:center;
+  font-size:12px;line-height:18px;color:var(--muted-2);
+}
+.dist-row b{color:var(--soft);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.dist-track{height:6px;border-radius:3px;background:#202927;overflow:hidden}
+.dist-fill{height:6px;border-radius:3px;background:var(--accent)}
+.logic-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.browser--table{width:824px}
+
+/* ---------- slides 4–5 ---------- */
+.screen-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.browser--fin{width:872px}
+.browser--reports{width:856px}
+.rail{
+  width:352px;flex:none;
+  display:flex;flex-direction:column;justify-content:space-between;gap:var(--s4);
+  padding-left:var(--s5);border-left:1px solid var(--border);
+}
+.rail--wide{width:376px}
+.rail-note{font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rail-block{display:flex;flex-direction:column;gap:6px}
+.rail-block .micro{color:var(--accent)}
+.rail-title{font-size:15px;line-height:22px;font-weight:700}
+.rail-text{font-size:13px;line-height:20px;color:var(--muted-2)}
+.rail-rule{height:1px;background:var(--border)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px}
+.filter{
+  height:28px;padding:0 10px;border-radius:var(--r-sm);
+  display:inline-flex;align-items:center;
+  background:var(--panel-2);border:1px solid var(--border-2);
+  font-size:12px;line-height:18px;color:var(--soft);white-space:nowrap;
+}
+.field-list{display:flex;flex-direction:column;gap:6px}
+.field{display:flex;justify-content:space-between;gap:var(--s3);font-size:12px;line-height:18px;color:var(--muted-2)}
+.field b{color:var(--soft);font-weight:600}
+.ops{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.op{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
+  padding:8px 10px;border-radius:var(--r-sm);
+  background:var(--panel);border:1px solid var(--border);
+  font-size:11px;line-height:16px;color:var(--muted-2);
+}
+.op b{font-size:12px;line-height:16px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.op--out b{color:var(--soft)}
+
+/* ---------- slide 6 ---------- */
+.mobile-left{width:292px;flex:none;display:flex;flex-direction:column;gap:var(--s3);padding-bottom:84px}
+.mobile-tail{margin-top:auto;display:flex;flex-direction:column;gap:var(--s2)}
+.phones{display:flex;gap:var(--s5);flex:none}
+.phone-item{display:flex;flex-direction:column;gap:var(--s2)}
+.phone-label{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.donate-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s2)}
+.modal-shot{width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--border-2)}
+.legal-chip{
+  display:flex;align-items:center;gap:var(--s2);
+  height:36px;padding:0 var(--s3);border-radius:var(--r-sm);
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  font-size:12px;line-height:18px;color:var(--accent);font-weight:600;
+}
+
+/* ---------- slide 7 ---------- */
+.result{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s5)}
+.stats{display:flex;gap:var(--s4)}
+.stat{
+  flex:1;min-width:0;padding:var(--s5);
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);
+  display:flex;flex-direction:column;gap:6px;
+}
+.stat-value{font-size:52px;line-height:60px;font-weight:800;letter-spacing:-2px;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat-label{font-size:13px;line-height:20px;color:var(--muted-2)}
+.result-cols{display:flex;gap:var(--s4);flex:1;min-height:0}
+.result-card{
+  padding:var(--s5);
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);
+  display:flex;flex-direction:column;gap:var(--s3);
+}
+.result-card--wide{width:760px;flex:none}
+.result-card--narrow{flex:1;min-width:0}
+.proof{border:1px solid var(--border-2);border-radius:var(--r-md);overflow:hidden;background:var(--panel-3)}
+.proof img{width:100%;height:auto}
+.deliver{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.deliver span{
+  height:32px;padding:0 var(--s3);border-radius:var(--r-sm);
+  display:inline-flex;align-items:center;
+  background:var(--panel-2);border:1px solid var(--border-2);
+  font-size:12px;line-height:18px;color:var(--soft);white-space:nowrap;
+}
+.sys{display:flex;flex-direction:column;gap:0}
+.sys-row{
+  display:flex;justify-content:space-between;gap:var(--s3);
+  padding:10px 0;border-top:1px solid var(--border);
+  font-size:13px;line-height:20px;color:var(--muted-2);
+}
+.sys-row:first-child{border-top:0;padding-top:0}
+.sys-row b{color:var(--text);font-weight:600}
+.result-note{font-size:12px;line-height:18px;color:var(--muted);margin-top:auto}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ============================================================
+       01 · ОБЛОЖКА
+       ============================================================ -->
+  <section class="slide" data-frame="01 · Обложка">
+    <div class="s-top"></div>
+    <div class="cover">
+      <div class="cover-left">
+        <div class="brandline">
+          <svg viewBox="0 0 527.11 554.99" aria-hidden="true">
+            <path fill="#40DED8" d="M459.71,287.86c1.42-5.56,2.75-11.59,3.87-18.05.67-3.84,1.14-7.25,1.23-7.86.45-3.23.79-6.18,1.05-8.79,2.4-31.09-6.67-45.04-13.5-51.74-33.73-33.04-125.87.34-179.96,49.58-39.45,35.91-54.74,78.39-65.41,101.64-15.85,34.56-25.54,81.2-22.47,121.71-11.3-5.2-27.4-12.94-31.31-25.94-5.03-16.7-.96-55.56,5.76-77.17,9.02-29.03,18.82-56.26,34.46-82.67,53.03-89.59,168.23-199.95,276.22-157.17,14.03,5.56,24.31,16.45,25.52,17.62,35.31,34.34,32.73,87.05,31.21,104.05-.61,6.88-1.75,17.17-4.07,29.5-10.63,56.49-34.51,96.19-51.77,123.54-17.77,28.18-36.14,53.55-60.01,76.53-16.21,15.6-31.46,31.04-50.99,42.49-18.05,10.59-36.2,20.49-59.82,20.01l26.26-53.36c4.56-3.92,9.09-7.98,13.58-12.2,60.85-57.1,97.72-125.8,120.17-191.72Z"/>
+            <path fill="#40DED8" d="M90.87,233.9c-6.3.9-15.1,3.09-22.63,9.74-23.31,20.59-11.39,67.86-5.84,89.89,6.2,24.59,21.76,68.86,66.01,114.1-.66,8.86-.81,19.14.14,30.52,1.33,15.9,4.46,29.54,7.78,40.4-5.62-4.64-11.24-9.28-16.85-13.92l-23.21-21.83C38.16,428.14-34.09,288.76,17.85,220.25c17.87-23.57,60.59-36.98,86.52-32.06,11.06,2.1,17.86,3.04,28.74,7.01,24.94,9.09,47.09,22.79,67.24,41.22l-17.14,28.22c-2.58,4.24-7.89.41-10.66-1.67l-13.62-10.18c-19.47-14.55-44.32-22.3-68.06-18.89Z"/>
+            <path fill="#40DED8" d="M155.49,483.91c4.57,2.99,9.14,5.98,13.71,8.97,3.89,2.21,9.45,5.25,16.28,8.56,20.01,9.7,29.98,13.28,40.56,13.62,11.19.36,23.27-7.02,28.83-16.46,11.02-18.71,12.02-39.24,11.65-60.72-.45-25.73-8.5-49.36-18.53-72.73l-9.99-23.27c2.81-11.56,14.88-32.27,17.75-32.73,4.42-.7,4.36,1.75,6.51,4.96,30.85,46.04,49.08,100.27,44.48,155.87-1.85,22.3-9.98,41.87-23.86,58.04-26.44,30.79-71.62,36.89-102.5,9.61-14.97-13.23-21.88-33.41-24.9-53.72Z"/>
+            <circle fill="#40DED8" cx="425.69" cy="49.75" r="49.75"/>
+            <circle fill="#40DED8" cx="84.35" cy="129.49" r="43.8"/>
+          </svg>
+          <div class="eyebrow">Кейс · Публичный сайт · 2026</div>
+        </div>
+        <h1 class="cover-title">Помощь,<br>которой можно<br><span class="accent">доверять</span></h1>
+        <p class="cover-lede">Сайт фонда: открытые финансы, детальная отчётность и пожертвование без лишних шагов. Прозрачность здесь не обещание, а интерфейс.</p>
+        <div class="chips cover-chips">
+          <span class="chip">Публичный сайт</span>
+          <span class="chip chip--muted">Финансы</span>
+          <span class="chip chip--muted">Отчётность</span>
+          <span class="chip chip--muted">Мобильная версия</span>
+          <span class="chip chip--muted">Пожертвование</span>
+        </div>
+        <div class="cover-meta">
+          <b>Фонд имени Абдуллахаджи Урахинского</b>
+          <span>UX/UI · фронтенд · публичные данные</span>
+          <span>fond-urakhinskogo.ru</span>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <div class="glow"></div>
+        <div class="browser browser--cover">
+          <div class="browser-bar">
+            <span class="dot dot--live"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">
+              <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true"><rect x="1" y="5" width="8" height="6" rx="1.5" stroke="#7A8582" stroke-width="1.2"/><path d="M3 5V3.5a2 2 0 1 1 4 0V5" stroke="#7A8582" stroke-width="1.2"/></svg>
+              fond-urakhinskogo.ru
+            </span>
+          </div>
+          <img class="browser-shot" src="assets/site-hero.png" width="1440" height="753" alt="Главный экран сайта фонда: заголовок «Помощь, которой можно доверять» и кнопки пожертвования">
+        </div>
+
+        <div class="cover-tag">
+          <span class="micro">Последняя операция</span>
+          <strong>+100 ₽ · 11.12.2026</strong>
+          <span class="caption">Поступление в публичной таблице</span>
+        </div>
+
+        <div class="phone phone--cover">
+          <div class="phone-screen">
+            <img class="phone-shot" src="assets/mobile-hero.png" width="390" height="844" alt="Мобильная версия главного экрана сайта">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span><b>Фонд имени Абдуллахаджи Урахинского</b> · публичный сайт</span><span>01 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       02 · КОНТЕКСТ
+       ============================================================ -->
+  <section class="slide" data-frame="02 · Контекст">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">01 · Контекст</div>
+      <h2 class="s-title">Прозрачность — не раздел, а продукт.</h2>
+      <p class="s-sub">Фонд помогает с 11 января 2025 года: адресная поддержка, продуктовые наборы, вода, помощь после стихийных бедствий. Чем шире программа, тем важнее доказательство, что деньги дошли.</p>
+    </div>
+    <div class="s-body">
+      <div class="barriers">
+        <div class="barrier">
+          <span class="barrier-num">01</span>
+          <div>
+            <div class="barrier-title">Куда ушёл мой рубль?</div>
+            <div class="barrier-text">Ответ спрятан в PDF или годовом отчёте, который никто не открывает.</div>
+          </div>
+        </div>
+        <div class="barrier">
+          <span class="barrier-num">02</span>
+          <div>
+            <div class="barrier-title">Сайт и отчёт живут отдельно</div>
+            <div class="barrier-text">Цифры не сходятся, источник операции не проверить.</div>
+          </div>
+        </div>
+        <div class="barrier">
+          <span class="barrier-num">03</span>
+          <div>
+            <div class="barrier-title">Помочь — значит разобраться</div>
+            <div class="barrier-text">Лишние шаги до кнопки «оплатить» охлаждают желание помочь.</div>
+          </div>
+        </div>
+        <p class="principle">Сайт должен отвечать на эти вопросы до того, как они прозвучат.</p>
+        <div class="programs">
+          <span class="micro">Программы фонда</span>
+          <div class="chips">
+            <span class="chip chip--muted">Адресная помощь</span>
+            <span class="chip chip--muted">Продуктовые наборы</span>
+            <span class="chip chip--muted">Вода в сёла</span>
+            <span class="chip chip--muted">Помощь после бедствий</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-wrap">
+        <div class="browser browser--impact">
+          <div class="browser-bar">
+            <span class="dot dot--live"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">fond-urakhinskogo.ru/#impact</span>
+          </div>
+          <img class="browser-shot" src="assets/site-impact.png" width="1440" height="911" alt="Раздел «Влияние»: 142+ семьям оказана поддержка, начало деятельности 11.01.2025">
+        </div>
+        <div class="impact-caption">
+          <span class="caption">Раздел «Влияние» · реальные данные сайта</span>
+          <span class="caption">142+ семьи · с 11.01.2025</span>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Контекст</span><span>02 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       03 · ЛОГИКА
+       ============================================================ -->
+  <section class="slide" data-frame="03 · Логика">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">02 · Логика</div>
+      <h2 class="s-title">Один рубль — один след.</h2>
+      <p class="s-sub">Три слоя сходятся в одной точке: операция, публичная таблица, результат.</p>
+    </div>
+    <div class="s-body">
+      <div class="logic-left">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <div class="step-title">Поступление</div>
+              <div class="step-text">Каждая операция — отдельная строка с датой, назначением и суммой.</div>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <div class="step-title">Публикация</div>
+              <div class="step-text">Строка сразу видна в общей таблице: без выгрузок и PDF.</div>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <div class="step-title">Смысл</div>
+              <div class="step-text">Суммы складываются в динамику, отчёты и картину помощи.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dist">
+          <div class="dist-head">
+            <div>
+              <span class="micro">Размер вкладов</span>
+              <div class="dist-value">746</div>
+            </div>
+            <span class="caption">пожертвований<br>по размеру</span>
+          </div>
+          <div class="dist-row"><span>до 100 ₽</span><div class="dist-track"><div class="dist-fill" style="width:20%"></div></div><b>93</b></div>
+          <div class="dist-row"><span>100–499 ₽</span><div class="dist-track"><div class="dist-fill" style="width:100%"></div></div><b>475</b></div>
+          <div class="dist-row"><span>500–999 ₽</span><div class="dist-track"><div class="dist-fill" style="width:22%"></div></div><b>104</b></div>
+          <div class="dist-row"><span>1 000–4 999 ₽</span><div class="dist-track"><div class="dist-fill" style="width:11%"></div></div><b>53</b></div>
+          <div class="dist-row"><span>5 000 ₽+</span><div class="dist-track"><div class="dist-fill" style="width:4%"></div></div><b>21</b></div>
+        </div>
+      </div>
+
+      <div class="logic-right">
+        <div class="browser browser--table">
+          <div class="browser-bar">
+            <span class="dot dot--live"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">fond-urakhinskogo.ru/#reports</span>
+          </div>
+          <img class="browser-shot" src="assets/site-reports-table.png" width="1440" height="900" alt="Публичная таблица операций: дата, операция, категория, отправитель, поступление и расход">
+        </div>
+        <span class="caption">Публичная таблица операций · 11.12.2026</span>
+      </div>
+    </div>
+    <div class="s-foot"><span>Логика</span><span>03 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       04 · ЭКРАН · ФИНАНСЫ
+       ============================================================ -->
+  <section class="slide" data-frame="04 · Финансы">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">03 · Экран</div>
+      <h2 class="s-title">Финансы, которые видны.</h2>
+      <p class="s-sub">Панель отвечает на вопрос «откуда и куда» до того, как он прозвучит.</p>
+    </div>
+    <div class="s-body">
+      <div class="screen-wrap">
+        <div class="browser browser--fin">
+          <div class="browser-bar">
+            <span class="dot dot--live"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">fond-urakhinskogo.ru/#finances</span>
+          </div>
+          <img class="browser-shot" src="assets/site-fin-dashboard.png" width="1440" height="855" alt="Финансовая панель: размер вкладов по диапазонам и график динамики поступлений и расходов">
+        </div>
+        <span class="caption">Раздел «Финансы» · десктоп 1440</span>
+      </div>
+
+      <div class="rail">
+        <div class="rail-block">
+          <span class="micro">Что видно</span>
+          <span class="rail-title">Период</span>
+          <span class="rail-text">«Всё время» или конкретный месяц — один селектор.</span>
+        </div>
+        <div class="rail-rule"></div>
+        <div class="rail-block">
+          <span class="rail-title">Размер вкладов</span>
+          <span class="rail-text">746 пожертвований в пяти диапазонах: от «до 100 ₽» до «5 000 ₽+».</span>
+        </div>
+        <div class="rail-rule"></div>
+        <div class="rail-block">
+          <span class="rail-title">Динамика</span>
+          <span class="rail-text">Поступления и расходы на одном графике, без переключения вкладок.</span>
+        </div>
+        <div class="rail-rule"></div>
+        <div class="rail-block">
+          <span class="rail-title">Проверка</span>
+          <span class="rail-text">Любую цифру можно сопоставить со строкой в отчёте.</span>
+        </div>
+        <span class="rail-note">Раздел «Финансы» · данные сайта</span>
+      </div>
+    </div>
+    <div class="s-foot"><span>Финансы</span><span>04 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       05 · ЭКРАН · ОТЧЁТНОСТЬ
+       ============================================================ -->
+  <section class="slide" data-frame="05 · Отчётность">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">04 · Экран</div>
+      <h2 class="s-title">Отчётность без мелкого шрифта.</h2>
+      <p class="s-sub">Не PDF раз в год, а таблица, которую можно отфильтровать и проверить.</p>
+    </div>
+    <div class="s-body">
+      <div class="screen-wrap">
+        <div class="browser browser--reports">
+          <div class="browser-bar">
+            <span class="dot dot--live"></span><span class="dot"></span><span class="dot"></span>
+            <span class="browser-url">fond-urakhinskogo.ru/#reports</span>
+          </div>
+          <img class="browser-shot" src="assets/site-reports-screen.png" width="1440" height="935" alt="Раздел «Отчётность»: фильтры по периоду, типу и категории, таблица операций">
+        </div>
+        <span class="caption">Раздел «Отчётность» · десктоп 1440</span>
+      </div>
+
+      <div class="rail rail--wide">
+        <div class="rail-block">
+          <span class="micro">Фильтры</span>
+          <div class="filter-chips">
+            <span class="filter">Период</span>
+            <span class="filter">Тип</span>
+            <span class="filter">Категория</span>
+            <span class="filter">Поиск</span>
+          </div>
+        </div>
+        <div class="rail-rule"></div>
+        <div class="rail-block">
+          <span class="rail-title">В каждой строке</span>
+          <div class="field-list">
+            <div class="field"><span>Дата</span><b>11.12.2026</b></div>
+            <div class="field"><span>Операция</span><b>Поступление</b></div>
+            <div class="field"><span>Назначение</span><b>Пожертвование</b></div>
+            <div class="field"><span>Отправитель</span><b>В таблице</b></div>
+            <div class="field"><span>Сумма</span><b>+100 ₽</b></div>
+          </div>
+        </div>
+        <div class="rail-rule"></div>
+        <div class="rail-block">
+          <span class="rail-title">Проверка</span>
+          <span class="rail-text">Строку можно найти по дате, сумме или назначению.</span>
+        </div>
+        <div class="ops">
+          <div class="op"><span>11.12.2026 · 14:51</span><b>+100 ₽</b></div>
+          <div class="op"><span>11.12.2026 · 14:44</span><b>+100 ₽</b></div>
+          <div class="op op--out"><span>21.11.2026 · 04:49</span><b>−490 ₽</b></div>
+        </div>
+        <span class="rail-note">Все операции — из публичной таблицы</span>
+      </div>
+    </div>
+    <div class="s-foot"><span>Отчётность</span><span>05 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       06 · МОБИЛЬНАЯ ВЕРСИЯ И ПОЖЕРТВОВАНИЕ
+       ============================================================ -->
+  <section class="slide" data-frame="06 · Мобильная версия">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">05 · Мобильная версия</div>
+      <h2 class="s-title">Помочь — в три касания.</h2>
+      <p class="s-sub">Сумма, имя для отчёта, оплата. Оферта — в одном шаге от кнопки.</p>
+    </div>
+    <div class="s-body">
+      <div class="mobile-left">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <div class="step-title">Выбрать сумму</div>
+            <div class="step-text">500, 1 000, 3 000, 5 000 ₽ или своя.</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <div class="step-title">Подписать</div>
+            <div class="step-text">Имя для отчёта и комментарий — необязательно.</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <div class="step-title">Оплатить</div>
+            <div class="step-text">Публичная оферта — по ссылке прямо в форме.</div>
+          </div>
+        </div>
+        <div class="mobile-tail">
+          <span class="caption">Мобильная версия · 390 px</span>
+          <div class="chips">
+            <span class="chip chip--muted">Mobile-first</span>
+            <span class="chip chip--muted">Touch-friendly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phones">
+        <div class="phone-item">
+          <div class="phone">
+            <div class="phone-screen"><img class="phone-shot" src="assets/mobile-hero.png" width="390" height="844" alt="Мобильная главная: заголовок и кнопка пожертвования"></div>
+          </div>
+          <span class="phone-label">Главная</span>
+        </div>
+        <div class="phone-item">
+          <div class="phone">
+            <div class="phone-screen"><img class="phone-shot" src="assets/mobile-reports.png" width="390" height="844" alt="Мобильная отчётность: список операций с суммами"></div>
+          </div>
+          <span class="phone-label">Отчётность</span>
+        </div>
+      </div>
+
+      <div class="donate-col">
+        <span class="micro">Пожертвование</span>
+        <img class="modal-shot" src="assets/modal-donate.png" width="420" height="444" alt="Модальное окно пожертвования: суммы 500, 1 000, 3 000, 5 000 ₽, имя для отчёта и комментарий">
+        <div class="legal-chip">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1.5h5l3 3V12.5H2z" stroke="#40DED8" stroke-width="1.2"/><path d="M7 1.5v3h3" stroke="#40DED8" stroke-width="1.2"/></svg>
+          Публичная оферта — в один клик
+        </div>
+        <span class="caption">Суммы и поля — из реальной формы</span>
+      </div>
+    </div>
+    <div class="s-foot"><span>Мобильная версия</span><span>06 / 07</span></div>
+  </section>
+
+  <!-- ============================================================
+       07 · РЕЗУЛЬТАТ
+       ============================================================ -->
+  <section class="slide" data-frame="07 · Результат">
+    <div class="s-top"></div>
+    <div class="s-head">
+      <div class="eyebrow">06 · Результат</div>
+      <h2 class="s-title">Прозрачность стала интерфейсом.</h2>
+      <p class="s-sub">Сайт показывает путь каждого рубля — от операции в банке до конкретной семьи.</p>
+    </div>
+    <div class="s-body">
+      <div class="result">
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value">142+</span>
+            <span class="stat-label">семей получили поддержку</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">746</span>
+            <span class="stat-label">пожертвований в разбивке по размеру</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">11.01.2025</span>
+            <span class="stat-label">старт официальной деятельности</span>
+          </div>
+        </div>
+
+        <div class="result-cols">
+          <div class="result-card result-card--wide">
+            <span class="micro">Что в поставке</span>
+            <div class="deliver">
+              <span>Публичный сайт</span>
+              <span>Финансовая панель</span>
+              <span>Детальная отчётность</span>
+              <span>Пожертвование</span>
+              <span>Публичная оферта</span>
+              <span>Мобильная адаптация</span>
+            </div>
+            <div class="proof">
+              <img src="assets/site-footer.png" width="1440" height="551" alt="Подвал сайта: навигация, документы фонда и контакты">
+            </div>
+            <span class="result-note">Один визуальный язык: тёмная тема, изумрудный акцент, Inter. Все ключевые блоки собраны на 8pt-сетке.</span>
+          </div>
+
+          <div class="result-card result-card--narrow">
+            <span class="micro">Основа</span>
+            <div class="sys">
+              <div class="sys-row"><span>Viewport</span><b>1440 / 375</b></div>
+              <div class="sys-row"><span>Сетка</span><b>8pt</b></div>
+              <div class="sys-row"><span>Шрифт</span><b>Inter 400–800</b></div>
+              <div class="sys-row"><span>Figma</span><b>редактируемые слои</b></div>
+            </div>
+            <span class="result-note">Данные сайта: публичная лента операций и справочник поступлений.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span><b>fond-urakhinskogo.ru</b> · кейс 2026</span><span>07 / 07</span></div>
+  </section>
+
+</div>
+</body>
+</html>
