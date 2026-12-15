@@ -1210,45 +1210,67 @@
       .impact-text p strong { color: var(--text); font-weight: 600; }
       .impact-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
       @media (max-width: 640px) { .impact-list { gap: 14px; margin-top: 24px; } .impact-text { margin-top: 20px; gap: 14px; } .impact-text p { font-size: 15px; } }
+      @property --beam-a {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
       .impact-item {
         position: relative;
         display: flex; gap: 16px; align-items: flex-start;
         padding: 24px;
         background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--panel) 100%);
-        border: 1px solid var(--border);
+        border: 1px solid transparent;
         border-radius: var(--radius-md);
-        transition: border-color 0.3s, transform 0.3s;
-        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
       }
-      .impact-item::before {
-        content: ''; position: absolute; inset: -2px; pointer-events: none; z-index: 1;
-        border-radius: calc(var(--radius-md) + 2px);
-        background: conic-gradient(from 0deg, transparent 0%, transparent 40%, #fff 50%, var(--accent) 55%, transparent 60%, transparent 100%);
-        opacity: 0;
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
+      .impact-item::after {
+        content: ''; position: absolute; inset: 0; border-radius: var(--radius-md);
+        padding: 1px; pointer-events: none; z-index: 1;
+        background: conic-gradient(from -90deg at 50% 50%,
+          rgba(64,222,216,0.35) 0deg,
+          rgba(64,222,216,0.85) calc(var(--beam-a) - 24deg),
+          #ffffff calc(var(--beam-a) - 6deg),
+          #eafffe var(--beam-a),
+          rgba(64,222,216,0.0) var(--beam-a));
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
-        animation: impactBeamRotate 2.5s linear infinite;
-        animation-play-state: paused;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        opacity: 0;
+        transition: --beam-a 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        filter: drop-shadow(0 0 6px rgba(64,222,216,0.55));
+      }
+      .impact-item::before {
+        content: ''; position: absolute; inset: 0; border-radius: var(--radius-md);
+        border: 1px solid var(--border); pointer-events: none; z-index: 0;
+        transition: border-color 0.3s ease, opacity 0.3s ease;
+      }
+      .impact-item:hover, .impact-item:focus-within {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
       }
       .impact-item:hover::before, .impact-item:focus-within::before {
-        opacity: 1;
-        animation-play-state: running;
+        border-color: rgba(64,222,216,0.18);
       }
-      @keyframes impactBeamRotate {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
+      .impact-item:hover::after, .impact-item:focus-within::after {
+        --beam-a: 360deg;
+        opacity: 1;
       }
       @media (max-width: 640px) { .impact-item { padding: 18px 16px; gap: 14px; border-radius: 12px; } }
       @media (max-width: 480px) { .impact-item { padding: 16px 14px; gap: 12px; } }
-      @media (prefers-reduced-motion: reduce) { .impact-item::before { animation: none; opacity: 0; } .impact-item:hover::before, .impact-item:focus-within::before { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .impact-item::after { transition: opacity 0.2s ease; }
+        .impact-item:hover::after, .impact-item:focus-within::after { --beam-a: 360deg; }
+      }
       .impact-icon {
         width: 48px; height: 48px; flex-shrink: 0;
-        background: var(--accent-soft); border-radius: var(--radius-sm);
+        background: rgba(255,255,255,0.08); border-radius: var(--radius-sm);
         display: flex; align-items: center; justify-content: center;
-        color: var(--accent); font-size: 20px;
+        color: #fff; font-size: 20px;
+        transition: opacity 0.3s ease, background 0.3s ease;
       }
+      .impact-item:hover .impact-icon, .impact-item:focus-within .impact-icon { opacity: 0.6; background: rgba(255,255,255,0.05); }
       @media (max-width: 640px) { .impact-icon { width: 40px; height: 40px; font-size: 18px; } }
       .impact-item-text { flex: 1; }
       .impact-item-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
