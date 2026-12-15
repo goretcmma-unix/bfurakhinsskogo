@@ -278,78 +278,110 @@
       .btn-help {
         position: relative;
         display: inline-flex; align-items: center; gap: 8px;
-        background: #fff; color: var(--bg);
-        border: 1px solid transparent; border-radius: 10px; padding: 10px 18px;
+        background: #0F2222; color: #fff;
+        border: 0; border-radius: 9999px; padding: 12px 24px;
         font-weight: 600; font-size: 13px; cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; white-space: nowrap; flex-shrink: 0;
+        white-space: nowrap; flex-shrink: 0; isolation: isolate;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        box-shadow: 0 0 0 1px rgba(26,209,197,0.18) inset;
       }
-      .btn-help:hover, .btn-help:focus-visible { background: transparent; color: #fff; text-decoration: none; }
-      /* Обводка не стоит готовой: при наведении две половинки линии дорисовываются
-         по очереди — сверху/справа, затем снизу/слева. */
-      .btn-help::before, .btn-help::after {
-        content: ''; position: absolute; pointer-events: none; z-index: 1;
-        box-sizing: border-box; border: 0 solid #fff; opacity: 0;
-        transition: width 0.28s ease, height 0.28s ease;
+      .btn-help:hover, .btn-help:focus-visible {
+        background: #122a2a; color: #fff; text-decoration: none;
+        transform: translateY(-1px);
+        box-shadow: 0 0 0 1px rgba(26,209,197,0.28) inset, 0 8px 24px rgba(0,0,0,0.25);
       }
+      /* Один бирюзовый луч, бегущий по кругу на 360° по периметру капсулы. */
       .btn-help::before {
-        top: 0; right: 0; width: 1px; height: 100%;
-        border-top-width: 1px; border-right-width: 1px;
-        border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;
+        content: ''; position: absolute; inset: 0; padding: 1px; border-radius: 9999px;
+        pointer-events: none; z-index: -1;
+        background: conic-gradient(from 0deg, transparent 0%, transparent 72%, rgba(26,209,197,0.0) 78%, rgba(26,209,197,0.35) 86%, #1AD1C5 96%, #7ff5ee 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        animation: btnBeamSpin 2.4s linear infinite;
+        filter: drop-shadow(0 0 6px rgba(26,209,197,0.55));
       }
       .btn-help::after {
-        bottom: 0; left: 0; width: 100%; height: 1px;
-        border-bottom-width: 1px; border-left-width: 1px;
-        border-top-left-radius: 10px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+        content: ''; position: absolute; inset: 1px; border-radius: 9999px;
+        background: #0F2222; z-index: -1; pointer-events: none;
+        transition: background-color 0.2s ease;
       }
-      .btn-help:hover::before, .btn-help:focus-visible::before { opacity: 1; width: 100%; transition-delay: 0s; }
-      .btn-help:hover::after, .btn-help:focus-visible::after { opacity: 1; height: 100%; transition-delay: 0.16s; }
-      @media (prefers-reduced-motion: reduce) { .btn-help::before, .btn-help::after { transition: none; } }
-      @media (max-width: 768px) { .btn-help { padding: 10px 18px; font-size: 13px; } }
+      .btn-help:hover::after, .btn-help:focus-visible::after { background: #122a2a; }
+      @keyframes btnBeamSpin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .btn-help::before { animation: none; background: conic-gradient(#1AD1C5, #1AD1C5); filter: none; } }
+      @media (max-width: 768px) { .btn-help { padding: 10px 20px; font-size: 13px; } }
 
-      /* Кнопка «Наши проекты» раскрывает три иконки соцсетей. Почта остаётся
-         в подвале и в мобильном меню. */
-      /* На 1025–1180 px десктопная шапка уже тесна: уплотняем навигационный ряд,
-         а иконки остаются по центру под кнопкой и не вылезают за экран. */
+      /* Кнопка «Наши проекты» открывает модальное окно с соцсетями. */
       @media (min-width: 1025px) and (max-width: 1180px) {
         .header-inner { gap: 12px; }
         .nav-link { padding: 8px 12px; font-size: 13px; }
-        .btn-help { padding: 10px 12px; font-size: 12px; }
+        .btn-help { padding: 10px 14px; font-size: 12px; }
       }
       .help-wrap { position: relative; flex-shrink: 0; }
       button.btn-help { font-family: inherit; -webkit-appearance: none; appearance: none; }
-      .social-panel {
-        position: absolute; top: calc(100% + 12px); left: 50%; right: auto;
-        display: flex; align-items: center; gap: 8px;
-        box-sizing: border-box; text-align: left; color: var(--text); z-index: 120;
-        opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(-10px);
-        transition: opacity 0.24s ease, transform 0.24s ease, visibility 0s linear 0.24s;
-        pointer-events: none;
+      .projects-modal {
+        display: none; position: fixed; inset: 0; z-index: 1000;
+        background: rgba(0,0,0,0.62);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        align-items: center; justify-content: center; padding: 20px;
       }
-      .social-panel.is-open {
-        opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
-        transition: opacity 0.24s ease, transform 0.24s ease, visibility 0s;
-        pointer-events: auto;
+      .projects-modal.is-open { display: flex; }
+      .projects-modal-card {
+        position: relative; width: min(440px, 100%);
+        background: #111717; border: 1px solid rgba(26,209,197,0.18);
+        border-radius: 20px; padding: 28px 24px 24px;
+        box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+        animation: projectsModalIn 0.22s ease-out;
       }
-      .social-panel a {
+      @keyframes projectsModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .projects-modal-close {
+        position: absolute; top: 14px; right: 14px;
+        width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);
+        background: transparent; color: rgba(255,255,255,0.7); cursor: pointer;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+      }
+      .projects-modal-close:hover, .projects-modal-close:focus-visible { background: rgba(255,255,255,0.06); color: #fff; border-color: rgba(255,255,255,0.18); }
+      .projects-modal-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 12px; border-radius: 999px;
+        background: rgba(26,209,197,0.08); color: #1AD1C5;
+        font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+        border: 1px solid rgba(26,209,197,0.18); margin-bottom: 14px;
+      }
+      .projects-modal-title { font-size: 22px; font-weight: 700; color: #fff; margin: 0 0 8px; letter-spacing: -0.01em; }
+      .projects-modal-sub { font-size: 14px; color: var(--text-soft); line-height: 1.6; margin: 0 0 20px; }
+      .projects-modal-links { display: flex; flex-direction: column; gap: 10px; }
+      .projects-modal-link {
+        display: flex; align-items: center; gap: 14px;
+        padding: 14px 16px; border-radius: 14px;
+        background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+        color: #fff; text-decoration: none;
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      }
+      .projects-modal-link:hover, .projects-modal-link:focus-visible {
+        background: rgba(26,209,197,0.06); border-color: rgba(26,209,197,0.28);
+        transform: translateY(-1px); color: #fff;
+      }
+      .projects-modal-link-icon {
+        width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
         display: inline-flex; align-items: center; justify-content: center;
-        width: 44px; height: 44px; text-decoration: none; color: rgba(255,255,255,0.72);
-        opacity: 0; transform: translateY(-12px) scale(0.9);
-        transition: opacity 0.22s ease, transform 0.22s ease, color 0.2s ease;
+        background: rgba(255,255,255,0.06); color: #fff;
       }
-      .social-panel.is-open a { opacity: 1; transform: translateY(0) scale(1); }
-      .social-panel.is-open a:nth-child(1) { transition-delay: 0.04s; }
-      .social-panel.is-open a:nth-child(2) { transition-delay: 0.10s; }
-      .social-panel.is-open a:nth-child(3) { transition-delay: 0.16s; }
-      .social-panel a:hover, .social-panel a:focus-visible { color: #fff; }
-      .social-panel svg {
-        display: block; width: 24px; height: 24px;
-        transition: transform 0.2s ease;
+      .projects-modal-link-icon svg { width: 22px; height: 22px; display: block; }
+      .projects-modal-link-icon svg path { fill: currentColor; }
+      .projects-modal-link-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .projects-modal-link-name { font-size: 15px; font-weight: 600; color: #fff; }
+      .projects-modal-link-desc { font-size: 12px; color: var(--muted-strong); line-height: 1.4; }
+      .projects-modal-link-arrow { margin-left: auto; color: rgba(255,255,255,0.35); flex-shrink: 0; }
+      .projects-modal-link:hover .projects-modal-link-arrow { color: #1AD1C5; }
+      @media (max-width: 480px) {
+        .projects-modal-card { padding: 24px 18px 18px; }
+        .projects-modal-title { font-size: 20px; }
+        .projects-modal-link { padding: 12px 14px; }
       }
-      .social-panel svg path { fill: currentColor; }
-      .social-panel a:hover svg, .social-panel a:focus-visible svg { transform: translateY(-2px); }
-      @media (prefers-reduced-motion: reduce) {
-        .social-panel, .social-panel a { transition: none; }
-      }
+      @media (prefers-reduced-motion: reduce) { .projects-modal-card { animation: none; } }
       .mobile-social { display: none; }
 
       /* ===== HERO ===== */
@@ -2291,19 +2323,44 @@
             </div>
           </nav>
           <div class="help-wrap">
-            <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="socialPanel"><span class="btn-help-text">Наши проекты</span></button>
-            <div class="social-panel" id="socialPanel" role="group" aria-label="Наши социальные сети" aria-hidden="true">
-              <a href="https://t.me/bf_urakhinskogo" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696 .065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="white"/></svg></a>
-              <a href="https://vk.ru/club243364521" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z" fill="white"/></svg></a>
-              <a href="https://chat.whatsapp.com/JwmtqLR87kXJrfeFzduIP0?s=sh&p=a&iam=2" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="white"/></svg></a>
-            </div>
+            <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal"><span class="btn-help-text">Наши проекты</span></button>
           </div>
-          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false">
-            <span></span><span></span><span></span>
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
         </div>
       </div>
     </header>
+
+    <div class="projects-modal" id="projectsModal" aria-hidden="true">
+      <div class="projects-modal-card" role="dialog" aria-modal="true" aria-labelledby="projectsModalTitle">
+        <button type="button" class="projects-modal-close" id="projectsModalClose" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <span class="projects-modal-badge">Социальные сети</span>
+        <h2 class="projects-modal-title" id="projectsModalTitle">Наши проекты</h2>
+        <p class="projects-modal-sub">Фото- и видеоотчёты, новости и оперативная связь — в наших соцсетях.</p>
+        <div class="projects-modal-links">
+          <a class="projects-modal-link" href="https://t.me/bf_urakhinskogo" target="_blank" rel="noopener noreferrer">
+            <span class="projects-modal-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696 .065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" fill="white"/></svg></span>
+            <span class="projects-modal-link-text"><span class="projects-modal-link-name">Telegram</span><span class="projects-modal-link-desc">Фотоотчёты и короткие видео</span></span>
+            <svg class="projects-modal-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="projects-modal-link" href="https://vk.ru/club243364521" target="_blank" rel="noopener noreferrer">
+            <span class="projects-modal-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z" fill="white"/></svg></span>
+            <span class="projects-modal-link-text"><span class="projects-modal-link-name">ВКонтакте</span><span class="projects-modal-link-desc">Альбомы, записи и новости</span></span>
+            <svg class="projects-modal-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="projects-modal-link" href="https://chat.whatsapp.com/JwmtqLR87kXJrfeFzduIP0?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+            <span class="projects-modal-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884zm8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="white"/></svg></span>
+            <span class="projects-modal-link-text"><span class="projects-modal-link-name">WhatsApp</span><span class="projects-modal-link-desc">Оперативная связь с фондом</span></span>
+            <svg class="projects-modal-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
 
       <!-- HERO -->
       <section class="hero" id="about" aria-labelledby="hero-title">
@@ -4466,26 +4523,29 @@ requestAnimationFrame(() => {
           }));
         }
 
-        // «Наши проекты»: плавно раскрываем три иконки соцсетей.
+        // «Наши проекты»: модальное окно с соцсетями.
         const socialToggle = document.getElementById('socialToggle');
-        const socialPanel = document.getElementById('socialPanel');
-        if (socialToggle && socialPanel) {
-          const isOpen = () => socialPanel.classList.contains('is-open');
-          const setSocialPanel = (open) => {
-            socialPanel.classList.toggle('is-open', open);
-            socialPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        const projectsModal = document.getElementById('projectsModal');
+        const projectsModalClose = document.getElementById('projectsModalClose');
+        if (socialToggle && projectsModal) {
+          const isOpen = () => projectsModal.classList.contains('is-open');
+          const setProjectsModal = (open) => {
+            projectsModal.classList.toggle('is-open', open);
+            projectsModal.setAttribute('aria-hidden', open ? 'false' : 'true');
             socialToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.style.overflow = open ? 'hidden' : '';
           };
           socialToggle.addEventListener('click', (event) => {
             event.stopPropagation();
-            setSocialPanel(!isOpen());
+            setProjectsModal(!isOpen());
           });
-          document.addEventListener('click', (event) => {
-            if (isOpen() && !event.target.closest('.help-wrap')) setSocialPanel(false);
+          if (projectsModalClose) projectsModalClose.addEventListener('click', () => { setProjectsModal(false); socialToggle.focus(); });
+          projectsModal.addEventListener('click', (event) => {
+            if (event.target === projectsModal) { setProjectsModal(false); socialToggle.focus(); }
           });
           document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && isOpen()) {
-              setSocialPanel(false);
+              setProjectsModal(false);
               socialToggle.focus();
             }
           });
