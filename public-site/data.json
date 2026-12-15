@@ -1,5 +1,16 @@
 [
   {
+    "id": "655be735-4f75-4754-ab53-025b14362a79",
+    "date": "2026-12-15",
+    "time": "18:33",
+    "type": "income",
+    "category": "Благотворительные пожертвования",
+    "description": "Благотворительное пожертвование на уставную деятельность",
+    "donor": "СБЕРБАНК",
+    "amount": 100,
+    "doc": null
+  },
+  {
     "id": "a9bf7045-3e3b-4c21-9a1e-c11a8c5d3931",
     "date": "2026-12-11",
     "time": "14:51",
@@ -869,17 +880,6 @@
     "doc": null
   },
   {
-    "id": "59b4d4c8-0a94-40fe-b877-97e17eb65db2",
-    "date": "2026-08-17",
-    "time": "01:00",
-    "type": "income",
-    "category": "",
-    "description": "благотворительность;16/08/2026",
-    "donor": "АМАТАЕВ А. А.",
-    "amount": 200,
-    "doc": null
-  },
-  {
     "id": "2e82abb1-a378-4910-8ac6-5b00b40a409e",
     "date": "2026-08-17",
     "time": "01:00",
@@ -888,6 +888,17 @@
     "description": "на лечение;16/08/2026",
     "donor": "АСАНАЕВА С. М.",
     "amount": 1000,
+    "doc": null
+  },
+  {
+    "id": "59b4d4c8-0a94-40fe-b877-97e17eb65db2",
+    "date": "2026-08-17",
+    "time": "01:00",
+    "type": "income",
+    "category": "",
+    "description": "благотворительность;16/08/2026",
+    "donor": "АМАТАЕВ А. А.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -1100,17 +1111,6 @@
     "doc": null
   },
   {
-    "id": "1b2dc549-071b-422f-96d5-ccbd475b0272",
-    "date": "2026-08-14",
-    "time": "15:40",
-    "type": "income",
-    "category": "",
-    "description": "На лечение Абдуллы. НДС не облагается",
-    "donor": "АЛИЕВА М. А.",
-    "amount": 100,
-    "doc": null
-  },
-  {
     "id": "709b1b5e-f848-433a-93d5-fec7e94a671d",
     "date": "2026-08-14",
     "time": "15:40",
@@ -1119,6 +1119,17 @@
     "description": "сбор средств садакьа;14/08/2026",
     "donor": "БАГАМЕДОВ М. А.",
     "amount": 200,
+    "doc": null
+  },
+  {
+    "id": "1b2dc549-071b-422f-96d5-ccbd475b0272",
+    "date": "2026-08-14",
+    "time": "15:40",
+    "type": "income",
+    "category": "",
+    "description": "На лечение Абдуллы. НДС не облагается",
+    "donor": "АЛИЕВА М. А.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -1397,17 +1408,6 @@
     "doc": null
   },
   {
-    "id": "7b842fc7-d8ab-423d-bc04-851544a70a64",
-    "date": "2026-08-14",
-    "time": "00:50",
-    "type": "income",
-    "category": "",
-    "description": "помощь;14/08/2026",
-    "donor": "БАГОМЕДОВА М. А.",
-    "amount": 300,
-    "doc": null
-  },
-  {
     "id": "4e47472d-08dc-4b4a-963a-882ab47af3fa",
     "date": "2026-08-14",
     "time": "00:50",
@@ -1416,6 +1416,17 @@
     "description": "БисмиЛлагь(на лечение);14/08/2026",
     "donor": "БАГАДЗИЕВ Ю. А.",
     "amount": 1000,
+    "doc": null
+  },
+  {
+    "id": "7b842fc7-d8ab-423d-bc04-851544a70a64",
+    "date": "2026-08-14",
+    "time": "00:50",
+    "type": "income",
+    "category": "",
+    "description": "помощь;14/08/2026",
+    "donor": "БАГОМЕДОВА М. А.",
+    "amount": 300,
     "doc": null
   },
   {
@@ -1650,17 +1661,6 @@
     "doc": null
   },
   {
-    "id": "e67785bd-590d-4e1f-ac94-f8b578ca8f33",
-    "date": "2026-08-13",
-    "time": "14:49",
-    "type": "income",
-    "category": "",
-    "description": "Помощь;13/08/2026",
-    "donor": "БАГОМЕДОВА С. Р.",
-    "amount": 200,
-    "doc": null
-  },
-  {
     "id": "cb655885-c8fe-4d7d-acb1-cc3f9c0bb497",
     "date": "2026-08-13",
     "time": "14:49",
@@ -1668,6 +1668,17 @@
     "category": "",
     "description": "Благотворительность;13/08/2026",
     "donor": "КАСУМГАДЖИЕВА А. К.",
+    "amount": 200,
+    "doc": null
+  },
+  {
+    "id": "e67785bd-590d-4e1f-ac94-f8b578ca8f33",
+    "date": "2026-08-13",
+    "time": "14:49",
+    "type": "income",
+    "category": "",
+    "description": "Помощь;13/08/2026",
+    "donor": "БАГОМЕДОВА С. Р.",
     "amount": 200,
     "doc": null
   },
@@ -1771,7 +1782,7 @@
     "doc": null
   },
   {
-    "id": "9e878535-ce9d-4474-af66-00acb57819e6",
+    "id": "57b5173d-d411-42ed-9074-26419978899d",
     "date": "2026-08-12",
     "time": "17:55",
     "type": "income",
@@ -1782,7 +1793,7 @@
     "doc": null
   },
   {
-    "id": "57b5173d-d411-42ed-9074-26419978899d",
+    "id": "9e878535-ce9d-4474-af66-00acb57819e6",
     "date": "2026-08-12",
     "time": "17:55",
     "type": "income",
@@ -2134,7 +2145,7 @@
     "doc": null
   },
   {
-    "id": "14072360-5f8f-47e1-9bb6-eb60aa942c8a",
+    "id": "6d9a8c4c-64ce-4f67-a432-37c0365e6c26",
     "date": "2026-06-26",
     "time": "17:27",
     "type": "income",
@@ -2145,7 +2156,7 @@
     "doc": null
   },
   {
-    "id": "6d9a8c4c-64ce-4f67-a432-37c0365e6c26",
+    "id": "14072360-5f8f-47e1-9bb6-eb60aa942c8a",
     "date": "2026-06-26",
     "time": "17:27",
     "type": "income",
@@ -2343,17 +2354,6 @@
     "doc": null
   },
   {
-    "id": "4bd13d7d-f51a-4a5f-8a0f-5c99948cb963",
-    "date": "2026-06-05",
-    "time": "12:09",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;05/06/2026",
-    "donor": "МАГОМЕДОВ Э. М.",
-    "amount": 100,
-    "doc": null
-  },
-  {
     "id": "4dc51c7c-c13e-4ad0-aaef-8f8b8553f496",
     "date": "2026-06-05",
     "time": "12:09",
@@ -2362,6 +2362,17 @@
     "description": "Благотворительность;05/06/2026",
     "donor": "МОГОМЕДОВ А. М.",
     "amount": 300,
+    "doc": null
+  },
+  {
+    "id": "4bd13d7d-f51a-4a5f-8a0f-5c99948cb963",
+    "date": "2026-06-05",
+    "time": "12:09",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;05/06/2026",
+    "donor": "МАГОМЕДОВ Э. М.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -2992,17 +3003,6 @@
     "doc": null
   },
   {
-    "id": "ab824ca1-88e5-418f-bce4-556b482fa638",
-    "date": "2026-04-13",
-    "time": "00:56",
-    "type": "income",
-    "category": "",
-    "description": "На благотворительность;11/04/2026",
-    "donor": "ГУСЕЙНОВ Г. М.",
-    "amount": 8000,
-    "doc": null
-  },
-  {
     "id": "ac57a1f5-e164-431b-98e0-c48372997d13",
     "date": "2026-04-13",
     "time": "00:56",
@@ -3011,6 +3011,17 @@
     "description": "Сбор;11/04/2026",
     "donor": "МАГОМЕДОВА Р. И.",
     "amount": 300,
+    "doc": null
+  },
+  {
+    "id": "ab824ca1-88e5-418f-bce4-556b482fa638",
+    "date": "2026-04-13",
+    "time": "00:56",
+    "type": "income",
+    "category": "",
+    "description": "На благотворительность;11/04/2026",
+    "donor": "ГУСЕЙНОВ Г. М.",
+    "amount": 8000,
     "doc": null
   },
   {
@@ -3047,14 +3058,14 @@
     "doc": null
   },
   {
-    "id": "bab063c0-2716-4fa3-a4d5-030e330c9e33",
+    "id": "da9bc675-65ad-4948-9825-dc097d98c190",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
     "category": "",
-    "description": "На водопровод в селение Урахи;11/04/2026",
-    "donor": "МАГОМЕДОВ Р. А.",
-    "amount": 100,
+    "description": "на благотвтрительность;11/04/2026",
+    "donor": "ИБРАГИМОВА Н. А.",
+    "amount": 500,
     "doc": null
   },
   {
@@ -3069,14 +3080,14 @@
     "doc": null
   },
   {
-    "id": "da9bc675-65ad-4948-9825-dc097d98c190",
+    "id": "bab063c0-2716-4fa3-a4d5-030e330c9e33",
     "date": "2026-04-13",
     "time": "00:53",
     "type": "income",
     "category": "",
-    "description": "на благотвтрительность;11/04/2026",
-    "donor": "ИБРАГИМОВА Н. А.",
-    "amount": 500,
+    "description": "На водопровод в селение Урахи;11/04/2026",
+    "donor": "МАГОМЕДОВ Р. А.",
+    "amount": 100,
     "doc": null
   },
   {
@@ -3113,17 +3124,6 @@
     "doc": null
   },
   {
-    "id": "0e7c9c7e-d3e6-45c5-83e1-f75fdfb4ebb5",
-    "date": "2026-04-13",
-    "time": "00:51",
-    "type": "income",
-    "category": "",
-    "description": "Помощь для водоснабжения.;11/04/2026",
-    "donor": "ГАЙДАРОВ З. Г.",
-    "amount": 2500,
-    "doc": null
-  },
-  {
     "id": "7fdb7f9c-2fc3-4359-ab51-60ae34d36756",
     "date": "2026-04-13",
     "time": "00:51",
@@ -3132,6 +3132,17 @@
     "description": "На благотворительность.Восстановление водопровода;11/04/2026",
     "donor": "МАГОМЕДОВА М. М.",
     "amount": 1000,
+    "doc": null
+  },
+  {
+    "id": "0e7c9c7e-d3e6-45c5-83e1-f75fdfb4ebb5",
+    "date": "2026-04-13",
+    "time": "00:51",
+    "type": "income",
+    "category": "",
+    "description": "Помощь для водоснабжения.;11/04/2026",
+    "donor": "ГАЙДАРОВ З. Г.",
+    "amount": 2500,
     "doc": null
   },
   {
@@ -5324,17 +5335,6 @@
     "doc": null
   },
   {
-    "id": "42c27c41-9c95-4c87-a1e3-6b48b7d8be94",
-    "date": "2025-09-26",
-    "time": "14:39",
-    "type": "income",
-    "category": "",
-    "description": "благотворительность;26/09/2025",
-    "donor": "ТАГИРОВ А. У.",
-    "amount": 50,
-    "doc": null
-  },
-  {
     "id": "11ad5e65-cb42-43e8-bfde-d85e3af17b42",
     "date": "2025-09-26",
     "time": "14:39",
@@ -5342,6 +5342,17 @@
     "category": "",
     "description": "благотворительность;26/09/2025",
     "donor": "РАБАДАНОВ Р. О.",
+    "amount": 50,
+    "doc": null
+  },
+  {
+    "id": "42c27c41-9c95-4c87-a1e3-6b48b7d8be94",
+    "date": "2025-09-26",
+    "time": "14:39",
+    "type": "income",
+    "category": "",
+    "description": "благотворительность;26/09/2025",
+    "donor": "ТАГИРОВ А. У.",
     "amount": 50,
     "doc": null
   },
@@ -5665,17 +5676,6 @@
     "doc": null
   },
   {
-    "id": "1fc08d37-94b2-4d53-8ef9-9815c3f26669",
-    "date": "2025-09-08",
-    "time": "01:01",
-    "type": "income",
-    "category": "",
-    "description": "200;07/09/2025",
-    "donor": "ЗАЛКЕПРИЕВ А. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
     "id": "6e90a695-c78d-4286-9785-3cdc47de4edd",
     "date": "2025-09-08",
     "time": "01:01",
@@ -5684,6 +5684,17 @@
     "description": "н;07/09/2025",
     "donor": "КАДИЕВА Р. Р.",
     "amount": 300,
+    "doc": null
+  },
+  {
+    "id": "1fc08d37-94b2-4d53-8ef9-9815c3f26669",
+    "date": "2025-09-08",
+    "time": "01:01",
+    "type": "income",
+    "category": "",
+    "description": "200;07/09/2025",
+    "donor": "ЗАЛКЕПРИЕВ А. М.",
+    "amount": 200,
     "doc": null
   },
   {
@@ -6666,17 +6677,6 @@
     "doc": null
   },
   {
-    "id": "bad2db3d-571d-430d-b080-25025ffb6f42",
-    "date": "2025-05-26",
-    "time": "00:57",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;25/05/2025",
-    "donor": "БАГОМЕДОВ Х. М.",
-    "amount": 555,
-    "doc": null
-  },
-  {
     "id": "0e63663b-894c-4ad8-b1e6-d5aa8b85d559",
     "date": "2025-05-26",
     "time": "00:57",
@@ -6685,6 +6685,17 @@
     "description": "садакьа;25/05/2025",
     "donor": "БАГОМЕДОВ З. М.",
     "amount": 100,
+    "doc": null
+  },
+  {
+    "id": "bad2db3d-571d-430d-b080-25025ffb6f42",
+    "date": "2025-05-26",
+    "time": "00:57",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;25/05/2025",
+    "donor": "БАГОМЕДОВ Х. М.",
+    "amount": 555,
     "doc": null
   },
   {
@@ -6831,17 +6842,6 @@
     "doc": null
   },
   {
-    "id": "ec0414f9-ad91-4b07-b06b-19355e4f3218",
-    "date": "2025-05-10",
-    "time": "00:57",
-    "type": "income",
-    "category": "",
-    "description": "садакьа;09/05/2025",
-    "donor": "РАШИДОВ Р. А.",
-    "amount": 300,
-    "doc": null
-  },
-  {
     "id": "b453284c-260a-4d14-ada0-31cfb95d2612",
     "date": "2025-05-10",
     "time": "00:57",
@@ -6850,6 +6850,17 @@
     "description": "Фонд;09/05/2025",
     "donor": "ИБРАГИМОВ И. К.",
     "amount": 200,
+    "doc": null
+  },
+  {
+    "id": "ec0414f9-ad91-4b07-b06b-19355e4f3218",
+    "date": "2025-05-10",
+    "time": "00:57",
+    "type": "income",
+    "category": "",
+    "description": "садакьа;09/05/2025",
+    "donor": "РАШИДОВ Р. А.",
+    "amount": 300,
     "doc": null
   },
   {
@@ -7128,6 +7139,28 @@
     "doc": null
   },
   {
+    "id": "13192261-de22-411b-b29d-932f86464875",
+    "date": "2025-04-21",
+    "time": "00:59",
+    "type": "income",
+    "category": "",
+    "description": "Помощь;20/04/2025",
+    "donor": "КУРБАНОВА А. Г.",
+    "amount": 500,
+    "doc": null
+  },
+  {
+    "id": "1a59e4b5-71ba-4697-96f2-a4970334a88a",
+    "date": "2025-04-21",
+    "time": "00:59",
+    "type": "income",
+    "category": "",
+    "description": "Погорельцы Сергокала;20/04/2025",
+    "donor": "МУСАЕВА Х. М.",
+    "amount": 500,
+    "doc": null
+  },
+  {
     "id": "751e3177-1e32-49fc-9f8d-d8b94d1c5712",
     "date": "2025-04-21",
     "time": "00:59",
@@ -7139,13 +7172,13 @@
     "doc": null
   },
   {
-    "id": "1a59e4b5-71ba-4697-96f2-a4970334a88a",
+    "id": "08a924d5-5f56-472e-bd74-5e44b7ea0ce7",
     "date": "2025-04-21",
     "time": "00:59",
     "type": "income",
     "category": "",
-    "description": "Погорельцы Сергокала;20/04/2025",
-    "donor": "МУСАЕВА Х. М.",
+    "description": "помощь;20/04/2025",
+    "donor": "ГАСАНОВА З. Г.",
     "amount": 500,
     "doc": null
   },
@@ -7161,25 +7194,25 @@
     "doc": null
   },
   {
-    "id": "13192261-de22-411b-b29d-932f86464875",
+    "id": "adfd5a45-a7f4-470f-b56c-89954b4ab476",
     "date": "2025-04-21",
-    "time": "00:59",
+    "time": "00:58",
     "type": "income",
     "category": "",
-    "description": "Помощь;20/04/2025",
-    "donor": "КУРБАНОВА А. Г.",
-    "amount": 500,
+    "description": "Благотворительность;20/04/2025",
+    "donor": "ГАЙДАРОВА Г. С.",
+    "amount": 200,
     "doc": null
   },
   {
-    "id": "08a924d5-5f56-472e-bd74-5e44b7ea0ce7",
+    "id": "90b7dfe5-d5cd-408a-955c-4d19b6cdeffc",
     "date": "2025-04-21",
-    "time": "00:59",
+    "time": "00:58",
     "type": "income",
     "category": "",
-    "description": "помощь;20/04/2025",
-    "donor": "ГАСАНОВА З. Г.",
-    "amount": 500,
+    "description": "Благотворительный;20/04/2025",
+    "donor": "БАГОМЕДОВА З. З.",
+    "amount": 150,
     "doc": null
   },
   {
@@ -7201,28 +7234,6 @@
     "category": "",
     "description": "Помощь;20/04/2025",
     "donor": "МИРЗАЕВ И. М.",
-    "amount": 200,
-    "doc": null
-  },
-  {
-    "id": "90b7dfe5-d5cd-408a-955c-4d19b6cdeffc",
-    "date": "2025-04-21",
-    "time": "00:58",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительный;20/04/2025",
-    "donor": "БАГОМЕДОВА З. З.",
-    "amount": 150,
-    "doc": null
-  },
-  {
-    "id": "adfd5a45-a7f4-470f-b56c-89954b4ab476",
-    "date": "2025-04-21",
-    "time": "00:58",
-    "type": "income",
-    "category": "",
-    "description": "Благотворительность;20/04/2025",
-    "donor": "ГАЙДАРОВА Г. С.",
     "amount": 200,
     "doc": null
   },
