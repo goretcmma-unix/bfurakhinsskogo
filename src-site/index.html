@@ -304,45 +304,34 @@
         padding: 1.5px;
         background: conic-gradient(from var(--angle),
           transparent 0%,
-          transparent 8%,
-          rgba(64,222,216,0.02) 14%,
-          rgba(64,222,216,0.10) 20%,
-          rgba(64,222,216,0.35) 26%,
-          rgba(64,222,216,0.85) 31%,
-          #40DED8 33%,
-          rgba(255,255,255,0.95) 33.6%,
-          transparent 34.2%,
-          transparent 46%,
-          rgba(255,42,109,0.02) 52%,
-          rgba(255,42,109,0.10) 58%,
-          rgba(255,42,109,0.35) 64%,
-          rgba(255,42,109,0.88) 69%,
-          #FF2A6D 71%,
-          rgba(255,255,255,0.95) 71.6%,
-          transparent 72.2%,
-          transparent 84%,
-          rgba(64,222,216,0.02) 88%,
-          rgba(64,222,216,0.12) 92%,
-          rgba(64,222,216,0.45) 96%,
-          #40DED8 98.5%,
-          rgba(255,255,255,0.9) 99.2%,
-          transparent 100%);
+          transparent 18%,
+          rgba(64,222,216,0.03) 26%,
+          rgba(64,222,216,0.10) 34%,
+          rgba(64,222,216,0.22) 42%,
+          rgba(64,222,216,0.42) 52%,
+          rgba(64,222,216,0.68) 62%,
+          #40DED8 72%,
+          rgba(255,92,140,0.78) 80%,
+          #FF2A6D 88%,
+          rgba(255,170,196,0.95) 94%,
+          #FFFFFF 97%,
+          rgba(255,255,255,0.0) 100%);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
-        animation: spinBeam 4.5s linear infinite;
+        animation: spinBeam 4.8s linear infinite;
         pointer-events: none;
       }
       .btn-help::before {
-        inset: -4px;
-        padding: 4px;
-        filter: blur(7px);
-        opacity: 1;
+        inset: -6px;
+        padding: 6px;
+        filter: blur(10px);
+        opacity: 0.95;
       }
       .btn-help::after {
         z-index: 0;
-        filter: blur(0.2px);
+        filter: blur(0.35px);
       }
       .btn-help:hover, .btn-help:focus-visible {
         color: #fff; text-decoration: none;
