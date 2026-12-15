@@ -280,7 +280,6 @@
         inherits: false;
       }
       @keyframes neon-spin {
-        from { --angle: 0deg; }
         to { --angle: 360deg; }
       }
       .btn-help {
@@ -318,21 +317,26 @@
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
         pointer-events: none;
+        animation: neon-spin 2.2s linear infinite;
+        will-change: background;
       }
       /* glow */
       .btn-help::before {
         filter: blur(6px);
-        opacity: 0.95;
-        animation: neon-spin 2.2s linear infinite, neon-fade 0.8s ease-out both;
+        opacity: 0;
+        animation: neon-spin 2.2s linear infinite, neon-fade-glow 0.8s ease-out forwards;
       }
       /* crisp beam */
       .btn-help::after {
         filter: blur(0.2px);
-        opacity: 1;
-        animation: neon-spin 2.2s linear infinite, neon-fade 0.8s ease-out both;
+        opacity: 0;
+        animation: neon-spin 2.2s linear infinite, neon-fade-beam 0.8s ease-out forwards;
       }
-      @keyframes neon-fade {
-        from { opacity: 0; }
+      @keyframes neon-fade-glow {
+        to { opacity: 0.95; }
+      }
+      @keyframes neon-fade-beam {
+        to { opacity: 1; }
       }
       .btn-help-glow { display: none; }
       .btn-help-text {
