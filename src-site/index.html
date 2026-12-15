@@ -297,12 +297,10 @@
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
-        isolation: isolate;
         overflow: visible;
         -webkit-tap-highlight-color: transparent;
         transition: background-color 0.25s ease, color 0.25s ease;
       }
-      .btn-help::before,
       .btn-help::after {
         content: '';
         position: absolute;
@@ -319,20 +317,9 @@
         pointer-events: none;
         animation: neon-spin 2.2s linear infinite;
         transition: opacity 0.25s ease;
-      }
-      /* glow */
-      .btn-help::before {
-        filter: blur(6px);
-        opacity: 0.95;
-      }
-      /* crisp beam */
-      .btn-help::after {
-        filter: blur(0.2px);
         opacity: 1;
       }
-      .btn-help:hover::before,
       .btn-help:hover::after,
-      .btn-help:focus-visible::before,
       .btn-help:focus-visible::after {
         opacity: 0;
       }
@@ -359,9 +346,7 @@
         color: #0A0D0D;
       }
       @media (prefers-reduced-motion: reduce) {
-        .btn-help::before,
-        .btn-help::after,
-        .btn-help-glow { animation: none; opacity: 0.6; }
+        .btn-help::after { animation: none; opacity: 0.8; }
       }
       @media (max-width: 768px) { .btn-help { padding: 10px 20px; font-size: 13px; } }
 
