@@ -306,28 +306,7 @@
       }
       .btn-help::before,
       .btn-help::after {
-        content: '';
-        position: absolute;
-        inset: -1px;
-        border-radius: inherit;
-        padding: var(--neon-size);
-        background: conic-gradient(from var(--angle), transparent 0%, rgba(26, 209, 197, 0.08) 12%, #1AD1C5 26%, #99FFF8 30%, transparent 32%, transparent 50%, rgba(26, 209, 197, 0.08) 62%, #1AD1C5 76%, #99FFF8 80%, transparent 82%);
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
-        animation: neon-spin 2.2s linear infinite;
-        pointer-events: none;
-      }
-      /* glow */
-      .btn-help::before {
-        filter: blur(6px);
-        opacity: 0.95;
-      }
-      /* crisp beam */
-      .btn-help::after {
-        filter: blur(0.2px);
-        opacity: 1;
+        content: none;
       }
       .btn-help-glow { display: none; }
       .btn-help-text {
