@@ -283,14 +283,15 @@
         to { --angle: 360deg; }
       }
       .btn-help {
-        --neon-size: 2px;
+        --neon-size: 1.5px;
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 10px;
         padding: 12px 24px;
         border-radius: 9999px;
-        border: none;
+        border: 1px solid rgba(26, 209, 197, 0.15);
         background: transparent;
         color: #fff;
         font-weight: 600;
@@ -304,53 +305,41 @@
         -webkit-tap-highlight-color: transparent;
       }
       .btn-help::before,
-      .btn-help::after,
-      .btn-help-glow {
+      .btn-help::after {
         content: '';
         position: absolute;
-        inset: 0;
+        inset: -1px;
         border-radius: inherit;
         padding: var(--neon-size);
-        background: conic-gradient(from var(--angle),
-          #40DED8 0%,
-          #40DED8 42%,
-          rgba(255,42,109,0.85) 47%,
-          #FF2A6D 50%,
-          #FF2A6D 92%,
-          rgba(64,222,216,0.85) 97%,
-          #40DED8 100%);
+        background: conic-gradient(from var(--angle), transparent 0%, rgba(26, 209, 197, 0.08) 12%, #1AD1C5 26%, #99FFF8 30%, transparent 32%, transparent 50%, rgba(26, 209, 197, 0.08) 62%, #1AD1C5 76%, #99FFF8 80%, transparent 82%);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
-        animation: neon-spin 4.2s linear infinite;
+        animation: neon-spin 2.2s linear infinite;
         pointer-events: none;
       }
-      /* outer soft glow */
-      .btn-help-glow {
-        inset: -4px;
-        padding: calc(var(--neon-size) + 4px);
-        filter: blur(14px);
-        opacity: 0.85;
-        z-index: 0;
-      }
-      /* mid glow */
+      /* glow */
       .btn-help::before {
-        inset: -1px;
-        padding: calc(var(--neon-size) + 1px);
-        filter: blur(5px);
+        filter: blur(6px);
         opacity: 0.95;
       }
       /* crisp beam */
       .btn-help::after {
         filter: blur(0.2px);
         opacity: 1;
-        z-index: 0;
       }
+      .btn-help-glow { display: none; }
       .btn-help-text {
         position: relative;
         z-index: 1;
         color: #fff;
+      }
+      .btn-help-icon {
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+        display: block;
       }
       .btn-help:hover, .btn-help:focus-visible {
         color: #fff;
@@ -2377,6 +2366,12 @@
             <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal">
               <span class="btn-help-glow" aria-hidden="true"></span>
               <span class="btn-help-text">Наши проекты</span>
+              <svg class="btn-help-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="4.5" height="4.5" rx="1.2" fill="#1AD1C5"/>
+                <rect x="8.5" y="1" width="4.5" height="4.5" rx="1.2" fill="#1AD1C5"/>
+                <rect x="1" y="8.5" width="4.5" height="4.5" rx="1.2" fill="#1AD1C5"/>
+                <rect x="8.5" y="8.5" width="4.5" height="4.5" rx="1.2" fill="#1AD1C5"/>
+              </svg>
             </button>
           </div>
           <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" type="button">
