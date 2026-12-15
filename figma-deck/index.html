@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейс · Цифровая экосистема фонда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Все значения кратны 4 / 8. Имена токенов = имена переменных
+   Figma после импорта через html.to.design.
+   ============================================================ */
+:root{
+  /* color */
+  --bg-primary:#090D0E;
+  --bg-secondary:#0C1112;
+  --surface-card:#121617;
+  --surface-raised:#181E1E;
+  --text-primary:#F2F5F4;
+  --text-secondary:#9BA8A5;
+  --text-tertiary:#6E7F7B;
+  --accent-primary:#3EE0D3;
+  --accent-secondary:#2DD4BF;
+  --accent-soft:rgba(62,224,211,.10);
+  --accent-line:rgba(62,224,211,.28);
+  --border-default:#22302E;
+  --border-strong:#2E403D;
+  --status-success:#5BE49B;
+  --status-error:#F2777A;
+  --status-warning:#F2B84B;
+  --status-success-soft:rgba(91,228,155,.12);
+  --status-error-soft:rgba(242,119,122,.12);
+  --status-warning-soft:rgba(242,184,75,.12);
+
+  /* spacing 8pt */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:40px; --space-8:48px;
+  --space-9:56px; --space-10:64px; --space-11:80px; --space-12:96px;
+
+  /* radius */
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+  --radius-xl:24px; --radius-pill:999px;
+
+  /* type */
+  --font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#050708;
+  color:var(--text-primary);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,p{margin:0}
+svg{display:block}
+button{font-family:inherit}
+
+/* ============================================================
+   DECK SHELL — каждый .slide = отдельный фрейм 1440×900
+   ============================================================ */
+.deck{display:flex;flex-direction:column;align-items:center;gap:var(--space-11);padding:var(--space-11) 0}
+.slide{
+  width:1440px;height:900px;flex:none;
+  background:var(--bg-primary);
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04);
+}
+.slide-accent{height:4px;flex:none;background:var(--accent-primary)}
+.slide-body{
+  flex:1;min-height:0;
+  padding:var(--space-9) var(--space-11) var(--space-5);
+  display:flex;flex-direction:column;gap:var(--space-6);
+}
+.slide-foot{
+  flex:none;height:var(--space-9);
+  padding:0 var(--space-11);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-tertiary);
+}
+.slide-foot .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--border-strong)}
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+.eyebrow{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-primary)}
+.s-title{font-size:44px;line-height:52px;font-weight:700;letter-spacing:-1.4px;color:var(--text-primary)}
+.s-sub{font-size:17px;line-height:26px;font-weight:400;color:var(--text-secondary);max-width:860px}
+
+.t-display{font-size:72px;line-height:76px;font-weight:700;letter-spacing:-2.4px}
+.t-h1{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-2px}
+.t-h2{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-1.2px}
+.t-h3{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.6px}
+.t-h4{font-size:22px;line-height:32px;font-weight:600;letter-spacing:-.3px}
+.t-body{font-size:17px;line-height:26px;font-weight:400;color:var(--text-secondary)}
+.t-body-sm{font-size:15px;line-height:24px;font-weight:400;color:var(--text-secondary)}
+.t-caption{font-size:13px;line-height:20px;font-weight:500;color:var(--text-tertiary)}
+.t-micro{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary)}
+.t-mono{font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.accent{color:var(--accent-primary)}
+
+/* ============================================================
+   LAYOUT — 12 колонок, gap 24
+   ============================================================ */
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5);flex:1;min-height:0}
+.col-4{grid-column:span 4;min-width:0}
+.col-5{grid-column:span 5;min-width:0}
+.col-6{grid-column:span 6;min-width:0}
+.col-7{grid-column:span 7;min-width:0}
+.col-8{grid-column:span 8;min-width:0}
+.stack{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.row{display:flex;align-items:center;gap:var(--space-3);min-width:0}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+.card{
+  background:var(--surface-card);
+  border:1px solid var(--border-default);
+  border-radius:var(--radius-lg);
+  padding:var(--space-5);
+  display:flex;flex-direction:column;gap:var(--space-4);
+  min-width:0;
+}
+.card--accent{border-color:var(--accent-line);background:linear-gradient(180deg,rgba(62,224,211,.07),rgba(62,224,211,.02))}
+.card--flush{padding:0;overflow:hidden}
+
+.chip{
+  height:32px;padding:0 12px;border-radius:var(--radius-pill);
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent-soft);color:var(--accent-primary);
+  font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;
+}
+.chip--muted{background:rgba(255,255,255,.03);color:var(--text-secondary);border:1px solid var(--border-default)}
+
+.badge{
+  height:24px;padding:0 10px;border-radius:var(--radius-pill);
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+}
+.badge--success{background:var(--status-success-soft);color:var(--status-success)}
+.badge--error{background:var(--status-error-soft);color:var(--status-error)}
+.badge--warning{background:var(--status-warning-soft);color:var(--status-warning)}
+.badge--neutral{background:rgba(255,255,255,.04);color:var(--text-secondary);border:1px solid var(--border-default)}
+
+.btn{
+  height:44px;padding:0 20px;border-radius:var(--radius-md);border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;
+}
+.btn--primary{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:#06201D}
+.btn--ghost{background:transparent;border-color:var(--border-strong);color:var(--text-primary)}
+.btn--sm{height:36px;padding:0 14px;font-size:13px;border-radius:var(--radius-sm)}
+.btn--disabled{background:rgba(255,255,255,.05);color:var(--text-tertiary)}
+.btn--loading{background:var(--accent-soft);color:var(--accent-primary);border-color:var(--accent-line)}
+
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(62,224,211,.25);border-top-color:var(--accent-primary)}
+
+.divider{height:1px;background:var(--border-default);width:100%}
+.lede{font-size:19px;line-height:30px;color:var(--text-secondary)}
+.lede strong{color:var(--text-primary);font-weight:600}
+
+/* numbered list */
+.steps{display:flex;flex-direction:column;gap:var(--space-3)}
+.step{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.step-num{
+  width:24px;height:24px;flex:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:var(--accent-primary);
+  font-size:11px;font-weight:700;
+}
+.step-text{font-size:14px;line-height:22px;color:var(--text-secondary);min-width:0}
+.step-text b{color:var(--text-primary);font-weight:600}
+
+/* feature list with dot */
+.dotlist{display:flex;flex-direction:column;gap:10px}
+.dotlist li{display:flex;gap:10px;align-items:flex-start;list-style:none;font-size:14px;line-height:22px;color:var(--text-secondary)}
+.dotlist{padding:0;margin:0}
+.dot{width:6px;height:6px;flex:none;border-radius:50%;margin-top:8px;background:var(--accent-primary)}
+.dot--error{background:var(--status-error)}
+.dot--muted{background:var(--border-strong)}
+
+/* ============================================================
+   PRODUCT MOCKS — чистый UI, без фото и людей
+   ============================================================ */
+.window{display:flex;flex-direction:column;border:1px solid var(--border-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-secondary);min-width:0}
+.window-bar{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--border-default);background:#0A0F10}
+.win-dot{width:8px;height:8px;border-radius:50%;background:#243130}
+.win-dot--live{background:var(--accent-primary)}
+.win-url{font-size:10px;line-height:16px;color:var(--text-tertiary);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.window-body{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+
+.app{display:flex;flex:1;min-height:0;background:var(--bg-secondary)}
+.app-side{width:168px;flex:none;padding:14px 10px;border-right:1px solid var(--border-default);display:flex;flex-direction:column;gap:4px;background:#0A0F10}
+.app-brand{display:flex;align-items:center;gap:8px;padding:4px 6px 14px}
+.app-logo{width:24px;height:24px;flex:none}
+.app-brand-name{font-size:11px;line-height:14px;font-weight:600;color:var(--text-primary)}
+.app-brand-sub{font-size:9px;line-height:12px;color:var(--text-tertiary)}
+.side-item{height:30px;border-radius:var(--radius-sm);padding:0 10px;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--text-secondary)}
+.side-item svg{width:14px;height:14px;flex:none}
+.side-item.is-active{background:var(--accent-soft);color:var(--accent-primary);font-weight:600}
+.app-main{flex:1;min-width:0;min-height:0;padding:14px;display:flex;flex-direction:column;gap:12px}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app-title{font-size:16px;line-height:24px;font-weight:700;letter-spacing:-.2px}
+.app-sub{font-size:10px;line-height:14px;color:var(--text-tertiary)}
+
+.kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi-label{font-size:9px;line-height:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value{font-size:18px;line-height:24px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi-delta{font-size:9px;line-height:12px;color:var(--status-success);white-space:nowrap}
+.kpi-delta--neg{color:var(--status-error)}
+
+.panel{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel-title{font-size:11px;line-height:16px;font-weight:600;color:var(--text-primary)}
+.legend{display:flex;align-items:center;gap:10px;font-size:9px;line-height:12px;color:var(--text-tertiary)}
+.legend i{width:6px;height:6px;border-radius:2px;display:inline-block;margin-right:4px}
+
+.chart{display:flex;align-items:flex-end;gap:6px;flex:1 1 72px;min-height:56px}
+.chart-col{flex:1;height:100%;display:flex;align-items:flex-end;gap:2px}
+.bar{flex:1;border-radius:3px 3px 0 0;background:rgba(62,224,211,.5);min-height:4px}
+.bar--expense{background:rgba(242,119,122,.42)}
+.chart-axis{display:flex;gap:6px;font-size:8px;line-height:10px;color:var(--text-tertiary)}
+.chart-axis span{flex:1;text-align:center}
+
+.rows{display:flex;flex-direction:column;min-height:0}
+.row-item{display:grid;grid-template-columns:96px minmax(0,1fr) 92px 72px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-default);font-size:11px;line-height:16px}
+.row-item:last-child{border-bottom:0}
+.row-item .muted{color:var(--text-tertiary);font-size:10px}
+.row-item .amount{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amount--in{color:var(--status-success)}
+.amount--out{color:var(--text-secondary)}
+.row-head{font-size:9px;line-height:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);padding-bottom:6px;border-bottom:1px solid var(--border-default)}
+
+/* phone */
+.phone{
+  width:236px;flex:none;border-radius:32px;border:1px solid var(--border-strong);
+  background:#070B0C;padding:8px;display:flex;flex-direction:column;
+}
+.phone-screen{background:var(--bg-primary);border-radius:26px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:hidden}
+.phone-status{display:flex;align-items:center;justify-content:space-between;font-size:9px;line-height:12px;color:var(--text-tertiary)}
+.phone-notch{width:64px;height:6px;border-radius:4px;background:#1B2423;margin:0 auto}
+.phone-h1{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.4px}
+.phone-kpi{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.phone-value{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.5px;color:var(--accent-primary);font-variant-numeric:tabular-nums}
+.phone-card{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.phone-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;line-height:14px}
+.phone-row .muted{color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-top:1px solid var(--border-default);padding-top:8px;margin-top:auto}
+.phone-tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;line-height:10px;color:var(--text-tertiary)}
+.phone-tab svg{width:14px;height:14px}
+.phone-tab.is-active{color:var(--accent-primary)}
+
+/* mini mobile inside slide 3 */
+.phone--story{width:248px}
+
+/* ============================================================
+   ARCHITECTURE DIAGRAM
+   ============================================================ */
+.flow{display:flex;flex-direction:column}
+.node{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--border-default);background:var(--surface-card);
+  border-radius:var(--radius-md);padding:10px 14px;min-width:0;
+}
+.node--accent{border-color:var(--accent-line);background:rgba(62,224,211,.06)}
+.node-icon{width:28px;height:28px;flex:none;border-radius:var(--radius-sm);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;color:var(--accent-primary)}
+.node-icon svg{width:15px;height:15px}
+.node-title{font-size:13px;line-height:18px;font-weight:600;white-space:nowrap}
+.node-sub{font-size:10px;line-height:14px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.connector{width:2px;height:14px;background:var(--border-strong);margin-left:28px}
+.branch{height:1px;background:var(--border-strong);margin:0 25%}
+.branch-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+
+/* ============================================================
+   METRICS STRIP
+   ============================================================ */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-secondary);overflow:hidden}
+.metric{padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--border-default);min-width:0}
+.metric:last-child{border-right:0}
+.metric-value{font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.8px;color:var(--accent-primary);font-variant-numeric:tabular-nums}
+.metric-label{font-size:11px;line-height:16px;color:var(--text-tertiary)}
+
+/* ============================================================
+   COVER
+   ============================================================ */
+.cover-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);padding:var(--space-8) var(--space-11) var(--space-6);min-height:0}
+.cover-left{display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);min-width:0}
+.cover-right{display:flex;flex-direction:column;gap:var(--space-4);min-width:0;justify-content:center}
+.cover-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cover-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;line-height:16px;color:var(--text-tertiary)}
+.cover-meta b{color:var(--text-secondary);font-weight:500}
+.cover-note{font-size:12px;line-height:18px;color:var(--text-tertiary);display:flex;gap:8px;align-items:flex-start}
+.stat-mini{display:flex;flex-direction:column;gap:2px}
+.stat-mini-v{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.5px;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.stat-mini-l{font-size:10px;line-height:14px;color:var(--text-tertiary)}
+
+/* ============================================================
+   EDGE CASES
+   ============================================================ */
+.edge-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--space-4);flex:1;min-height:0}
+.edge{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden}
+.edge-tag{font-size:10px;line-height:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary);font-weight:700}
+.edge-demo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0}
+.clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 0}
+.empty-icon{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;color:var(--text-tertiary)}
+.field{display:flex;flex-direction:column;gap:4px}
+.input{height:36px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:#0B1011;display:flex;align-items:center;padding:0 10px;font-size:12px;color:var(--text-secondary);min-width:0}
+.input.is-error{border-color:rgba(242,119,122,.55);background:rgba(242,119,122,.05)}
+.hint{font-size:10px;line-height:14px;color:var(--status-error)}
+.skeleton{height:10px;border-radius:4px;background:linear-gradient(90deg,#1B2423,#26322F,#1B2423)}
+.skeleton--w60{width:60%}
+.skeleton--w80{width:80%}
+.skeleton--w40{width:40%}
+
+/* ============================================================
+   UI KIT
+   ============================================================ */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.swatch{display:flex;flex-direction:column;gap:6px;min-width:0}
+.swatch-color{height:44px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.06)}
+.swatch-name{font-size:10px;line-height:14px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swatch-hex{font-size:10px;line-height:14px;color:var(--text-tertiary);font-variant-numeric:tabular-nums}
+.type-row{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border-default)}
+.type-row:last-child{border-bottom:0}
+.type-spec{font-size:10px;line-height:14px;color:var(--text-tertiary);white-space:nowrap}
+.type-sample{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.spacing-row{display:flex;align-items:flex-end;gap:5px}
+.spacing-bar{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:3px}
+.spacing-label{font-size:9px;color:var(--text-tertiary);text-align:center}
+.cols-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:28px}
+.cols-grid span{background:rgba(62,224,211,.16);border:1px solid var(--accent-line);border-radius:3px}
+.state-row{display:flex;align-items:center;gap:8px;min-width:0}
+.state-label{font-size:10px;line-height:14px;color:var(--text-tertiary);width:64px;flex:none}
+
+/* ============================================================
+   MOBILE FRAME 375
+   ============================================================ */
+.mframe{
+  width:375px;height:812px;flex:none;background:var(--bg-primary);
+  border-radius:32px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06);
+}
+.mframe-status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:12px;color:var(--text-secondary)}
+.mframe-head{padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mframe-body{flex:1;min-height:0;padding:0 20px 12px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.mframe-tabs{flex:none;height:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border-default)}
+.mtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--text-tertiary)}
+.mtab.is-active{color:var(--accent-primary)}
+.mtab svg{width:20px;height:20px}
+.mcard{background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.mlabel{font-size:12px;line-height:16px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mamount{font-size:13px;line-height:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mmeta{font-size:10px;line-height:14px;color:var(--text-tertiary)}
+.mtitle{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.5px}
+.msec{font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary);font-weight:700}
+
+/* ============================================================
+   SAFETY
+   ============================================================ */
+.slide, .slide *{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- ============================================================
+       01 · ОБЛОЖКА
+       ============================================================ -->
+  <section class="slide" data-frame="01 · Обложка">
+    <div class="slide-accent"></div>
+    <div class="cover-body">
+      <div class="cover-left">
+        <div class="eyebrow">Кейс · Продуктовый дизайн · 2026</div>
+        <h1 class="t-display">Прозрачность,<br>которую можно<br><span class="accent">проверить</span></h1>
+        <p class="lede">Сайт с открытой отчётностью, десктоп-админка и автоматическая синхронизация с банком. Одна система вместо ручной сверки в таблицах.</p>
+        <div class="cover-chips">
+          <span class="chip">Публичный сайт</span>
+          <span class="chip">Десктоп-админка</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Sber API</span>
+          <span class="chip">AutoSync</span>
+          <span class="chip">СБП</span>
+        </div>
+        <div class="cover-meta">
+          <b>Фонд имени Абдуллахаджи Урахинского</b>
+          <span class="dot-sep" style="width:4px;height:4px;border-radius:50%;background:var(--border-strong)"></span>
+          <span>UI/UX · фронтенд · интеграции</span>
+          <span class="dot-sep" style="width:4px;height:4px;border-radius:50%;background:var(--border-strong)"></span>
+          <span>Декабрь 2026</span>
+        </div>
+      </div>
+
+      <div class="cover-right">
+        <!-- Desktop mock -->
+        <div class="window">
+          <div class="window-bar">
+            <span class="win-dot win-dot--live"></span><span class="win-dot"></span><span class="win-dot"></span>
+            <span class="win-url">fond-urakhinskogo.ru</span>
+          </div>
+          <div class="window-body">
+            <div class="row between">
+              <div class="row" style="gap:8px">
+                <svg class="app-logo" width="24" height="24" viewBox="0 0 527 555" fill="none" aria-hidden="true"><path d="M459.71 287.86c1.42-5.56 2.75-11.59 3.87-18.05.67-3.84 1.14-7.25 1.23-7.86.45-3.23.79-6.18 1.05-8.79 2.4-31.09-6.67-45.04-13.5-51.74-33.73-33.04-125.87.34-179.96 49.58-39.45 35.91-54.74 78.39-65.41 101.64-15.85 34.56-25.54 81.2-22.47 121.71-11.3-5.2-27.4-12.94-31.31-25.94-5.03-16.7-.96-55.56 5.76-77.17 9.02-29.03 18.82-56.26 34.46-82.67 53.03-89.59 168.23-199.95 276.22-157.17 14.03 5.56 24.31 16.45 25.52 17.62 35.31 34.34 32.73 87.05 31.21 104.05-.61 6.88-1.75 17.17-4.07 29.5-10.63 56.49-34.51 96.19-51.77 123.54-17.77 28.18-36.14 53.55-60.01 76.53-16.21 15.6-31.46 31.04-50.99 42.49-18.05 10.59-36.2 20.49-59.82 20.01l26.26-53.36c4.56-3.92 9.09-7.98 13.58-12.2 60.85-57.1 97.72-125.8 120.17-191.72Z" fill="#3EE0D3"/><path d="M90.87 233.9c-6.3.9-15.1 3.09-22.63 9.74-23.31 20.59-11.39 67.86-5.84 89.89 6.2 24.59 21.76 68.86 66.01 114.1-.66 8.86-.81 19.14.14 30.52 1.33 15.9 4.46 29.54 7.78 40.4-5.62-4.64-11.24-9.28-16.85-13.92l-23.21-21.83C38.16 428.14-34.09 288.76 17.85 220.25c17.87-23.57 60.59-36.98 86.52-32.06 11.06 2.1 17.86 3.04 28.74 7.01 24.94 9.09 47.09 22.79 67.24 41.22l-17.14 28.22c-2.58 4.24-7.89.41-10.66-1.67l-13.62-10.18c-19.47-14.55-44.32-22.3-68.06-18.89Z" fill="#3EE0D3"/><path d="M155.49 483.91c4.57 2.99 9.14 5.98 13.71 8.97 3.89 2.21 9.45 5.25 16.28 8.56 20.01 9.7 29.98 13.28 40.56 13.62 11.19.36 23.27-7.02 28.83-16.46 11.02-18.71 12.02-39.24 11.65-60.72-.45-25.73-8.5-49.36-18.53-72.73l-9.99-23.27c2.81-11.56 14.88-32.27 17.75-32.73 4.42-.7 4.36 1.75 6.51 4.96 30.85 46.04 49.08 100.27 44.48 155.87-1.85 22.3-9.98 41.87-23.86 58.04-26.44 30.79-71.62 36.89-102.5 9.61-14.97-13.23-21.88-33.41-24.9-53.72Z" fill="#3EE0D3"/><circle cx="425.69" cy="49.75" r="49.75" fill="#3EE0D3"/><circle cx="84.35" cy="129.49" r="43.8" fill="#3EE0D3"/></svg>
+                <div style="display:flex;flex-direction:column">
+                  <span class="app-brand-name">Фонд Урахинского</span>
+                  <span class="app-brand-sub">открытая отчётность</span>
+                </div>
+              </div>
+              <div class="row" style="gap:12px;font-size:10px;color:var(--text-tertiary)">
+                <span>О фонде</span><span style="color:var(--accent-primary)">Финансы</span><span>Отчёты</span>
+              </div>
+              <span class="btn btn--primary btn--sm" style="height:28px;font-size:10px">Помочь</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">
+              <span class="badge badge--neutral" style="align-self:flex-start;height:20px;font-size:9px">Прозрачная отчётность</span>
+              <div style="font-size:30px;line-height:34px;font-weight:700;letter-spacing:-1.2px">Помощь, которой<br><span class="accent">можно доверять</span></div>
+              <div style="font-size:11px;line-height:16px;color:var(--text-secondary);max-width:420px">Каждый перевод подтверждён документами и отражается в открытых отчётах.</div>
+              <div class="row" style="gap:8px;padding-top:4px">
+                <span class="btn btn--primary btn--sm" style="height:30px;font-size:10px">Сделать пожертвование</span>
+                <span class="btn btn--ghost btn--sm" style="height:30px;font-size:10px">Смотреть отчётность</span>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi"><span class="kpi-label">Остаток средств</span><span class="kpi-value accent">520 400 ₽</span><span class="kpi-delta">+12,4% за период</span></div>
+              <div class="kpi"><span class="kpi-label">Поступило</span><span class="kpi-value">2 480 000 ₽</span><span class="kpi-delta">+8,2% за период</span></div>
+              <div class="kpi"><span class="kpi-label">Потрачено</span><span class="kpi-value">1 960 000 ₽</span><span class="kpi-delta kpi-delta--neg">5 программ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone + stats -->
+        <div class="row" style="align-items:stretch;gap:16px">
+          <div class="phone" style="width:168px;border-radius:26px;padding:6px">
+            <div class="phone-screen" style="border-radius:20px;padding:10px 9px;gap:8px">
+              <div class="phone-notch" style="width:44px;height:4px"></div>
+              <div class="phone-status"><span>9:41</span><span>•••</span></div>
+              <div class="phone-h1" style="font-size:12px;line-height:16px">Помощь, которой можно доверять</div>
+              <span class="btn btn--primary" style="height:26px;font-size:9px;border-radius:8px">Пожертвовать</span>
+              <div class="phone-kpi" style="padding:8px;gap:2px">
+                <span class="kpi-label" style="font-size:7px">Остаток</span>
+                <span class="phone-value" style="font-size:14px;line-height:18px">520 400 ₽</span>
+              </div>
+              <div class="phone-card" style="padding:8px;gap:5px">
+                <div class="phone-row"><span class="muted">Медицина</span><span>−124 000</span></div>
+                <div class="phone-row"><span class="muted">Образование</span><span>−86 000</span></div>
+                <div class="phone-row"><span class="muted">Кризисная помощь</span><span>−54 000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="flex:1;justify-content:space-between;gap:12px">
+            <div class="stack" style="gap:4px">
+              <span class="t-micro">Система в цифрах</span>
+              <span class="t-caption" style="color:var(--text-secondary)">Данные из банка без ручного ввода</span>
+            </div>
+            <div class="stack" style="gap:12px">
+              <div class="stat-mini"><span class="stat-mini-v">5 мин</span><span class="stat-mini-l">цикл синхронизации</span></div>
+              <div class="divider"></div>
+              <div class="stat-mini"><span class="stat-mini-v">2 года</span><span class="stat-mini-l">истории перенесено</span></div>
+              <div class="divider"></div>
+              <div class="stat-mini"><span class="stat-mini-v">3 ОС</span><span class="stat-mini-l">Windows · macOS · Linux</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Фонд имени Абдуллахаджи Урахинского</span><span>01 / 05</span></div>
+  </section>
+
+  <!-- ============================================================
+       02 · ЗАДАЧА И АРХИТЕКТУРА
+       ============================================================ -->
+  <section class="slide" data-frame="02 · Задача и архитектура">
+    <div class="slide-accent"></div>
+    <div class="slide-body">
+      <div class="stack" style="gap:8px">
+        <div class="eyebrow">01 · Задача и архитектура</div>
+        <h2 class="s-title">Из ручной сверки — в систему</h2>
+        <p class="s-sub">Запрос звучал как «простой сайт с отчётами». На деле нужен был контур: ввод данных, хранение, банковская интеграция и публичная витрина.</p>
+      </div>
+
+      <div class="grid-12" style="flex:1">
+        <!-- left -->
+        <div class="col-5 stack" style="gap:16px">
+          <div class="card" style="gap:12px;flex:1">
+            <div class="row between"><span class="t-micro">Было</span><span class="badge badge--error">ручной труд</span></div>
+            <ul class="dotlist" style="margin:0;padding:0">
+              <li><span class="dot dot--error"></span><span>Операции переписывались в таблицу вручную</span></li>
+              <li><span class="dot dot--error"></span><span>Отчёт обновлялся с задержкой в несколько дней</span></li>
+              <li><span class="dot dot--error"></span><span>Проверить цифру и её источник было нечем</span></li>
+            </ul>
+          </div>
+
+          <div class="card card--accent" style="gap:12px;flex:1">
+            <div class="row between"><span class="t-micro" style="color:var(--accent-primary)">Стало</span><span class="badge badge--success">автоматически</span></div>
+            <ul class="dotlist" style="margin:0;padding:0">
+              <li><span class="dot"></span><span>Транзакции приходят из банка напрямую</span></li>
+              <li><span class="dot"></span><span>Отчёт обновляется каждые 5 минут</span></li>
+              <li><span class="dot"></span><span>Каждая сумма прослеживается до операции</span></li>
+            </ul>
+          </div>
+
+          <div class="card" style="gap:10px;flex:1">
+            <span class="t-micro">Сценарии</span>
+            <div class="steps">
+              <div class="step"><span class="step-num">1</span><span class="step-text"><b>Сотрудник</b> вносит или правит операцию в админке</span></div>
+              <div class="step"><span class="step-num">2</span><span class="step-text"><b>Робот</b> каждые 5 минут забирает выписку из Сбера</span></div>
+              <div class="step"><span class="step-num">3</span><span class="step-text"><b>Посетитель</b> видит актуальный отчёт на сайте</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right -->
+        <div class="col-7">
+          <div class="card" style="height:100%;gap:12px">
+            <div class="row between">
+              <span class="t-micro">Логика системы</span>
+              <span class="badge badge--neutral">единый контур данных</span>
+            </div>
+
+            <div class="flow" style="flex:1;justify-content:center">
+              <div class="node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M3 6h18M3 14h18M3 18h18"/></svg></span><div><div class="node-title">Сбербанк Бизнес</div><div class="node-sub">расчётный счёт фонда</div></div></div>
+              <div class="connector"></div>
+              <div class="node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4z"/><path d="M8 7V4h8v3"/></svg></span><div><div class="node-title">Sber API</div><div class="node-sub">выписка и статусы платежей</div></div></div>
+              <div class="connector"></div>
+              <div class="node node--accent"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></span><div class="node-title">AutoSync · каждые 5 минут</div><div class="node-sub">без дублей, с журналом запусков</div></div>
+              <div class="connector"></div>
+              <div class="node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><div class="node-title">PostgreSQL · Supabase</div><div class="node-sub">операции, категории, доступы</div></div></div>
+              <div class="connector"></div>
+              <div class="branch"></div>
+              <div class="branch-2">
+                <div class="node" style="padding:8px 12px"><span class="node-icon" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span><div><div class="node-title" style="font-size:12px">Публичный сайт</div><div class="node-sub">отчёты, фильтры, диаграммы</div></div></div>
+                <div class="node" style="padding:8px 12px"><span class="node-icon" style="width:22px;height:22px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 21h6"/></svg></span><div><div class="node-title" style="font-size:12px">Десктоп-админка</div><div class="node-sub">CRUD и синхронизация</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Задача и архитектура</span><span>02 / 05</span></div>
+  </section>
+
+  <!-- ============================================================
+       03 · КЛЮЧЕВЫЕ ЭКРАНЫ
+       ============================================================ -->
+  <section class="slide" data-frame="03 · Ключевые экраны">
+    <div class="slide-accent"></div>
+    <div class="slide-body">
+      <div class="row between" style="align-items:flex-end">
+        <div class="stack" style="gap:8px">
+          <div class="eyebrow">02 · Ключевые экраны</div>
+          <h2 class="s-title">Финансы без пересчёта в уме</h2>
+          <p class="s-sub">Один и тот же контур данных на десктопе и в телефоне: показатели, график и последние операции.</p>
+        </div>
+        <div class="row" style="gap:8px">
+          <span class="chip chip--muted">Desktop 1440</span>
+          <span class="chip chip--muted">Mobile 375</span>
+        </div>
+      </div>
+
+      <div class="grid-12" style="flex:1">
+        <!-- desktop app -->
+        <div class="col-8">
+          <div class="window" style="height:100%">
+            <div class="window-bar">
+              <span class="win-dot win-dot--live"></span><span class="win-dot"></span><span class="win-dot"></span>
+              <span class="win-url">Фонд Урахинского — Админка · Финансы</span>
+            </div>
+            <div class="app">
+              <div class="app-side">
+                <div class="app-brand">
+                  <svg class="app-logo" width="24" height="24" viewBox="0 0 527 555" fill="none" aria-hidden="true"><circle cx="425.69" cy="49.75" r="49.75" fill="#3EE0D3"/><circle cx="84.35" cy="129.49" r="43.8" fill="#3EE0D3"/><path d="M459.71 287.86c1.42-5.56 2.75-11.59 3.87-18.05.67-3.84 1.14-7.25 1.23-7.86.45-3.23.79-6.18 1.05-8.79 2.4-31.09-6.67-45.04-13.5-51.74-33.73-33.04-125.87.34-179.96 49.58-39.45 35.91-54.74 78.39-65.41 101.64-15.85 34.56-25.54 81.2-22.47 121.71-11.3-5.2-27.4-12.94-31.31-25.94-5.03-16.7-.96-55.56 5.76-77.17 9.02-29.03 18.82-56.26 34.46-82.67 53.03-89.59 168.23-199.95 276.22-157.17 14.03 5.56 24.31 16.45 25.52 17.62 35.31 34.34 32.73 87.05 31.21 104.05-.61 6.88-1.75 17.17-4.07 29.5-10.63 56.49-34.51 96.19-51.77 123.54-17.77 28.18-36.14 53.55-60.01 76.53-16.21 15.6-31.46 31.04-50.99 42.49-18.05 10.59-36.2 20.49-59.82 20.01l26.26-53.36c4.56-3.92 9.09-7.98 13.58-12.2 60.85-57.1 97.72-125.8 120.17-191.72Z" fill="#3EE0D3"/></svg>
+                  <div>
+                    <div class="app-brand-name">Фонд Урахинского</div>
+                    <div class="app-brand-sub">рабочее пространство</div>
+                  </div>
+                </div>
+                <div class="side-item is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>Финансы</div>
+                <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Операции</div>
+                <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Синхронизация</div>
+                <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h6l2 3h8v9H4z"/></svg>Категории</div>
+                <div class="side-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.4 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.4-1-2 3.5L6 11a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.4 2.9h4l.4-2.9a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1Z"/></svg>Настройки</div>
+                <div style="margin-top:auto;padding:8px 10px;border-radius:8px;background:rgba(91,228,155,.08);display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:9px;color:var(--status-success);font-weight:700">● AutoSync</span>
+                  <span style="font-size:8px;line-height:10px;color:var(--text-tertiary)">обновлено 5 минут назад</span>
+                </div>
+              </div>
+
+              <div class="app-main">
+                <div class="app-top">
+                  <div>
+                    <div class="app-title">Финансы</div>
+                    <div class="app-sub">Период: 3 месяца · данные Сбербанка</div>
+                  </div>
+                  <div class="row" style="gap:6px">
+                    <span class="btn btn--ghost btn--sm" style="height:26px;font-size:10px;padding:0 10px">Период</span>
+                    <span class="btn btn--primary btn--sm" style="height:26px;font-size:10px;padding:0 10px">Экспорт</span>
+                  </div>
+                </div>
+
+                <div class="kpi-row">
+                  <div class="kpi"><span class="kpi-label">Остаток</span><span class="kpi-value accent">520 400 ₽</span><span class="kpi-delta">+12,4%</span></div>
+                  <div class="kpi"><span class="kpi-label">Поступления</span><span class="kpi-value">2 480 000 ₽</span><span class="kpi-delta">+8,2%</span></div>
+                  <div class="kpi"><span class="kpi-label">Расходы</span><span class="kpi-value">1 960 000 ₽</span><span class="kpi-delta kpi-delta--neg">−3,1%</span></div>
+                </div>
+
+                <div class="panel" style="flex:1;min-height:0">
+                  <div class="panel-head">
+                    <span class="panel-title">Динамика поступлений и расходов</span>
+                    <div class="legend">
+                      <span><i style="background:rgba(62,224,211,.7)"></i>Поступления</span>
+                      <span><i style="background:rgba(242,119,122,.6)"></i>Расходы</span>
+                    </div>
+                  </div>
+                  <div class="chart">
+                    <div class="chart-col"><div class="bar" style="height:46%"></div><div class="bar bar--expense" style="height:32%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:58%"></div><div class="bar bar--expense" style="height:41%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:39%"></div><div class="bar bar--expense" style="height:48%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:67%"></div><div class="bar bar--expense" style="height:44%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:52%"></div><div class="bar bar--expense" style="height:57%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:74%"></div><div class="bar bar--expense" style="height:49%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:61%"></div><div class="bar bar--expense" style="height:53%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:83%"></div><div class="bar bar--expense" style="height:62%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:70%"></div><div class="bar bar--expense" style="height:66%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:92%"></div><div class="bar bar--expense" style="height:71%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:78%"></div><div class="bar bar--expense" style="height:74%"></div></div>
+                    <div class="chart-col"><div class="bar" style="height:88%"></div><div class="bar bar--expense" style="height:68%"></div></div>
+                  </div>
+                  <div class="chart-axis"><span>Янв</span><span>Фев</span><span>Мар</span><span>Апр</span><span>Май</span><span>Июн</span><span>Июл</span><span>Авг</span><span>Сен</span><span>Окт</span><span>Ноя</span><span>Дек</span></div>
+                </div>
+
+                <div class="panel" style="flex:none;gap:0">
+                  <div class="row-item row-head" style="display:grid">
+                    <span>Дата</span><span>Операция</span><span style="text-align:right">Сумма</span><span style="text-align:right">Статус</span>
+                  </div>
+                  <div class="row-item">
+                    <span class="muted">12.12.2026</span>
+                    <span class="ellipsis">Пожертвование · СБП</span>
+                    <span class="amount amount--in">+25 000 ₽</span>
+                    <span style="text-align:right"><span class="badge badge--success" style="height:20px;font-size:9px;padding:0 8px">зачислено</span></span>
+                  </div>
+                  <div class="row-item">
+                    <span class="muted">11.12.2026</span>
+                    <span class="ellipsis">Медицинская помощь</span>
+                    <span class="amount amount--out">−124 000 ₽</span>
+                    <span style="text-align:right"><span class="badge badge--neutral" style="height:20px;font-size:9px;padding:0 8px">проведено</span></span>
+                  </div>
+                  <div class="row-item">
+                    <span class="muted">11.12.2026</span>
+                    <span class="ellipsis">Образовательные программы</span>
+                    <span class="amount amount--out">−86 000 ₽</span>
+                    <span style="text-align:right"><span class="badge badge--warning" style="height:20px;font-size:9px;padding:0 8px">в сверке</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- mobile + annotations -->
+        <div class="col-4 stack" style="gap:16px">
+          <div class="row" style="justify-content:center;align-items:flex-start">
+            <div class="phone phone--story" style="height:100%">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="phone-status"><span>9:41</span><span>▲ ▮</span></div>
+                <div class="row between">
+                  <div class="phone-h1">Финансы</div>
+                  <span class="badge badge--success" style="height:18px;font-size:8px;padding:0 7px">live</span>
+                </div>
+                <div class="phone-kpi">
+                  <span class="kpi-label">Остаток средств</span>
+                  <span class="phone-value">520 400 ₽</span>
+                  <span class="kpi-delta">+12,4% за период</span>
+                </div>
+                <div class="phone-card">
+                  <div class="phone-row"><span class="muted">Поступления</span><span style="color:var(--status-success)">+2 480 000</span></div>
+                  <div class="phone-row"><span class="muted">Расходы</span><span>−1 960 000</span></div>
+                  <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.06);display:flex;overflow:hidden">
+                    <div style="width:72%;background:var(--accent-primary);border-radius:3px"></div>
+                  </div>
+                </div>
+                <div class="msec" style="margin-top:2px">Последние операции</div>
+                <div class="phone-card" style="gap:8px">
+                  <div class="phone-row"><span class="muted">СБП · пожертвование</span><span style="color:var(--status-success)">+25 000</span></div>
+                  <div class="phone-row"><span class="muted">Медицинская помощь</span><span>−124 000</span></div>
+                  <div class="phone-row"><span class="muted">Образование</span><span>−86 000</span></div>
+                </div>
+                <div class="phone-tabs">
+                  <div class="phone-tab is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>Финансы</div>
+                  <div class="phone-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Операции</div>
+                  <div class="phone-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4z"/></svg>Отчёты</div>
+                  <div class="phone-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Фонд</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="gap:10px">
+            <span class="t-micro">Что важно</span>
+            <div class="steps">
+              <div class="step"><span class="step-num">1</span><span class="step-text">KPI читаются за 2 секунды: остаток, приход, расход</span></div>
+              <div class="step"><span class="step-num">2</span><span class="step-text">График и таблица живут на одних данных</span></div>
+              <div class="step"><span class="step-num">3</span><span class="step-text">На мобильном таблица становится карточками</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Ключевые экраны</span><span>03 / 05</span></div>
+  </section>
+
+  <!-- ============================================================
+       04 · АДМИНКА И EDGE CASES
+       ============================================================ -->
+  <section class="slide" data-frame="04 · Админка и edge cases">
+    <div class="slide-accent"></div>
+    <div class="slide-body">
+      <div class="row between" style="align-items:flex-end">
+        <div class="stack" style="gap:8px">
+          <div class="eyebrow">03 · Система управления</div>
+          <h2 class="s-title">Админка, которая не пугает</h2>
+          <p class="s-sub">Работа с данными держится на трёх вещах: понятная таблица, предсказуемая форма и честные состояния.</p>
+        </div>
+        <span class="chip">Edge cases</span>
+      </div>
+
+      <div class="grid-12" style="flex:1">
+        <!-- admin mock -->
+        <div class="col-7">
+          <div class="window" style="height:100%">
+            <div class="window-bar">
+              <span class="win-dot win-dot--live"></span><span class="win-dot"></span><span class="win-dot"></span>
+              <span class="win-url">Админка · Операции</span>
+            </div>
+            <div class="window-body" style="gap:12px;flex:1;min-height:0">
+              <div class="row between">
+                <div>
+                  <div class="app-title">Операции</div>
+                  <div class="app-sub">4 812 записей · синхронизировано 5 минут назад</div>
+                </div>
+                <span class="btn btn--primary btn--sm" style="height:30px;font-size:10px">+ Новая операция</span>
+              </div>
+
+              <div class="row" style="gap:8px">
+                <div class="input" style="flex:1;height:32px"><span class="t-caption" style="color:var(--text-tertiary)">Поиск по операции или категории</span></div>
+                <span class="btn btn--ghost btn--sm" style="height:32px;font-size:10px;padding:0 10px">Период</span>
+                <span class="btn btn--ghost btn--sm" style="height:32px;font-size:10px;padding:0 10px">Тип</span>
+              </div>
+
+              <div class="rows" style="flex:1;min-height:0">
+                <div class="row-item row-head" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span>Дата</span><span>Операция</span><span style="text-align:right">Сумма</span><span>Статус</span><span></span>
+                </div>
+                <div class="row-item" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span class="muted">12.12.2026</span><span class="ellipsis">Пожертвование · СБП</span><span class="amount amount--in">+25 000 ₽</span><span><span class="badge badge--success" style="height:20px;font-size:9px;padding:0 8px">зачислено</span></span><span style="color:var(--text-tertiary)">⋯</span>
+                </div>
+                <div class="row-item" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span class="muted">11.12.2026</span><span class="ellipsis">Медицинская помощь</span><span class="amount amount--out">−124 000 ₽</span><span><span class="badge badge--neutral" style="height:20px;font-size:9px;padding:0 8px">проведено</span></span><span style="color:var(--text-tertiary)">⋯</span>
+                </div>
+                <div class="row-item" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span class="muted">11.12.2026</span><span class="ellipsis">Образовательные программы</span><span class="amount amount--out">−86 000 ₽</span><span><span class="badge badge--warning" style="height:20px;font-size:9px;padding:0 8px">в сверке</span></span><span style="color:var(--text-tertiary)">⋯</span>
+                </div>
+                <div class="row-item" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span class="muted">10.12.2026</span><span class="ellipsis">Кризисная поддержка</span><span class="amount amount--out">−54 000 ₽</span><span><span class="badge badge--success" style="height:20px;font-size:9px;padding:0 8px">проведено</span></span><span style="color:var(--text-tertiary)">⋯</span>
+                </div>
+                <div class="row-item" style="grid-template-columns:88px minmax(0,1fr) 96px 80px 24px">
+                  <span class="muted">10.12.2026</span><span class="ellipsis">Административные расходы</span><span class="amount amount--out">−18 400 ₽</span><span><span class="badge badge--error" style="height:20px;font-size:9px;padding:0 8px">ошибка</span></span><span style="color:var(--text-tertiary)">⋯</span>
+                </div>
+              </div>
+
+              <div class="row between" style="border-top:1px solid var(--border-default);padding-top:10px">
+                <span class="t-caption">Показано 5 из 4 812</span>
+                <div class="row" style="gap:6px">
+                  <span class="btn btn--ghost btn--sm" style="height:26px;font-size:10px;padding:0 10px">←</span>
+                  <span class="btn btn--primary btn--sm" style="height:26px;font-size:10px;padding:0 10px">1</span>
+                  <span class="btn btn--ghost btn--sm" style="height:26px;font-size:10px;padding:0 10px">2</span>
+                  <span class="btn btn--ghost btn--sm" style="height:26px;font-size:10px;padding:0 10px">→</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- edge cases -->
+        <div class="col-5" style="display:flex;flex-direction:column;min-width:0">
+          <div class="edge-grid">
+            <div class="edge">
+              <span class="edge-tag">Длинный заголовок</span>
+              <div class="edge-demo">
+                <div class="mcard" style="padding:10px">
+                  <div class="mmeta">Категория</div>
+                  <div class="mlabel" style="font-size:13px;line-height:18px;color:var(--text-primary);font-weight:600">Образовательные программы для детей из малообеспеченных семей</div>
+                  <div class="mmeta">2 строки + ellipsis</div>
+                </div>
+                <div class="mrow" style="padding:0 2px">
+                  <span class="mlabel">Иван Александрович Урахинский</span>
+                  <span class="mmeta">обрезано →</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="edge">
+              <span class="edge-tag">Empty state</span>
+              <div class="edge-demo">
+                <div class="empty">
+                  <div class="empty-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+                  <div>
+                    <div style="font-size:12px;line-height:16px;font-weight:600">Пока нет операций</div>
+                    <div class="mmeta">За выбранный период ничего не найдено</div>
+                  </div>
+                  <span class="btn btn--primary btn--sm" style="height:28px;font-size:10px">Добавить операцию</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="edge">
+              <span class="edge-tag">Ошибка валидации</span>
+              <div class="edge-demo" style="gap:10px">
+                <div class="field">
+                  <span class="mmeta">Сумма</span>
+                  <div class="input is-error"><span style="color:var(--status-error);font-size:12px">−12 000</span></div>
+                  <span class="hint">Сумма должна быть больше нуля</span>
+                </div>
+                <div class="field">
+                  <span class="mmeta">Категория</span>
+                  <div class="input"><span style="font-size:12px">Выберите категорию</span></div>
+                  <span class="hint" style="color:var(--text-tertiary)">Обязательное поле</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="edge">
+              <span class="edge-tag">Загрузка</span>
+              <div class="edge-demo" style="gap:10px">
+                <div class="skeleton skeleton--w80"></div>
+                <div class="skeleton skeleton--w60"></div>
+                <div class="skeleton" style="width:100%"></div>
+                <div class="skeleton skeleton--w40"></div>
+                <div class="row between" style="margin-top:2px">
+                  <span class="mmeta">Обновляем данные</span>
+                  <span class="spinner" style="width:14px;height:14px"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Админка и крайние случаи</span><span>04 / 05</span></div>
+  </section>
+
+  <!-- ============================================================
+       05 · UI-KIT / HANDOFF
+       ============================================================ -->
+  <section class="slide" data-frame="05 · UI-кит и handoff">
+    <div class="slide-accent"></div>
+    <div class="slide-body">
+      <div class="row between" style="align-items:flex-end">
+        <div class="stack" style="gap:8px">
+          <div class="eyebrow">04 · UI-кит</div>
+          <h2 class="s-title">Система, готовая к сборке</h2>
+          <p class="s-sub">Токены, типографика и состояния компонентов. Всё на сетке 8 pt, всё переиспользуется.</p>
+        </div>
+        <div class="row" style="gap:8px">
+          <span class="chip chip--muted">8 pt grid</span>
+          <span class="chip chip--muted">Auto Layout</span>
+        </div>
+      </div>
+
+      <div class="grid-12" style="flex:1;min-height:0">
+        <!-- left: colors + type -->
+        <div class="col-7 stack" style="gap:20px">
+          <div class="card" style="gap:12px">
+            <div class="row between"><span class="t-micro">Цветовые токены</span><span class="t-caption">8 базовых</span></div>
+            <div class="swatches">
+              <div class="swatch"><div class="swatch-color" style="background:var(--bg-primary);border-color:var(--border-strong)"></div><span class="swatch-name">bg-primary</span><span class="swatch-hex">#090D0E</span></div>
+              <div class="swatch"><div class="swatch-color" style="background:var(--surface-card)"></div><span class="swatch-name">surface-card</span><span class="swatch-hex">#121617</span></div>
+              <div class="swatch"><div class="swatch-color" style="background:var(--accent-primary)"></div><span class="swatch-name">accent-primary</span><span class="swatch-hex">#3EE0D3</span></div>
+              <div class="swatch"><div class="swatch-color" style="background:var(--text-primary)"></div><span class="swatch-name">text-primary</span><span class="swatch-hex">#F2F5F4</span></div>
+              <div class="swatch"><div class="swatch-color" style="background:var(--status-success)"></div><span class="swatch-name">status-success</span><span class="swatch-hex">#5BE49B</span></div>
+              <div class="swatch"><div class="swatch-color" style="background:var(--status-error)"></div><span class="swatch-name">status-error</span><span class="swatch-hex">#F2777A</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="gap:8px;flex:1;min-height:0">
+            <div class="row between"><span class="t-micro">Типографика · Inter</span><span class="t-caption">1.25 modular scale</span></div>
+            <div class="stack" style="gap:0;flex:1">
+              <div class="type-row"><span class="type-spec">Display · 72/76</span><span class="type-sample t-h2">Прозрачность</span></div>
+              <div class="type-row"><span class="type-spec">H1 · 56/64</span><span class="type-sample t-h3">Финансы фонда</span></div>
+              <div class="type-row"><span class="type-spec">H2 · 40/48</span><span class="type-sample t-h4">Ключевые экраны</span></div>
+              <div class="type-row"><span class="type-spec">Body · 17/26</span><span class="type-sample t-body" style="color:var(--text-primary)">Каждая сумма прослеживается до операции</span></div>
+              <div class="type-row"><span class="type-spec">Caption · 13/20</span><span class="type-sample t-caption">Обновлено 5 минут назад</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right: grid + components -->
+        <div class="col-5 stack" style="gap:20px">
+          <div class="card" style="gap:12px">
+            <div class="row between"><span class="t-micro">Сетка</span><span class="t-caption">12 колонок · gutter 24</span></div>
+            <div class="cols-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="spacing-row">
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:4px;height:4px"></div><span class="spacing-label">4</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:8px;height:8px"></div><span class="spacing-label">8</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:12px;height:12px"></div><span class="spacing-label">12</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:16px;height:16px"></div><span class="spacing-label">16</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:24px;height:20px"></div><span class="spacing-label">24</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:32px;height:24px"></div><span class="spacing-label">32</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:48px;height:28px"></div><span class="spacing-label">48</span></div>
+              <div class="stack" style="gap:4px;align-items:center"><div class="spacing-bar" style="width:64px;height:32px"></div><span class="spacing-label">64</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="gap:10px;flex:1;min-height:0">
+            <div class="row between"><span class="t-micro">Состояния</span><span class="t-caption">Button · Input · Badge</span></div>
+
+            <div class="state-row"><span class="state-label">Default</span><span class="btn btn--primary btn--sm" style="height:32px">Пожертвовать</span><span class="btn btn--ghost btn--sm" style="height:32px">Отмена</span></div>
+            <div class="state-row"><span class="state-label">Hover</span><span class="btn btn--primary btn--sm" style="height:32px;filter:brightness(1.08)">Пожертвовать</span><span class="btn btn--ghost btn--sm" style="height:32px;border-color:var(--accent-line);color:var(--accent-primary)">Отмена</span></div>
+            <div class="state-row"><span class="state-label">Focus</span><span class="btn btn--primary btn--sm" style="height:32px;box-shadow:0 0 0 3px rgba(62,224,211,.22)">Пожертвовать</span><span class="btn btn--ghost btn--sm" style="height:32px;box-shadow:0 0 0 3px rgba(62,224,211,.18)">Отмена</span></div>
+            <div class="state-row"><span class="state-label">Disabled</span><span class="btn btn--disabled btn--sm" style="height:32px">Пожертвовать</span><span class="btn btn--ghost btn--sm" style="height:32px;color:var(--text-tertiary);border-color:var(--border-default)">Отмена</span></div>
+            <div class="state-row"><span class="state-label">Loading</span><span class="btn btn--loading btn--sm" style="height:32px"><span class="spinner"></span>Отправка</span><span class="badge badge--warning">синхронизация</span></div>
+
+            <div class="divider" style="margin:2px 0"></div>
+
+            <div class="state-row"><span class="state-label">Input</span><span class="input" style="flex:1;height:32px">25 000 ₽</span><span class="badge badge--success">ок</span></div>
+            <div class="state-row"><span class="state-label">Error</span><span class="input is-error" style="flex:1;height:32px">−12 000 ₽</span><span class="badge badge--error">ошибка</span></div>
+            <div class="state-row" style="gap:6px;flex-wrap:wrap"><span class="state-label">Badges</span><span class="badge badge--success">зачислено</span><span class="badge badge--warning">в сверке</span><span class="badge badge--error">ошибка</span><span class="badge badge--neutral">черновик</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>UI-кит и передача в разработку</span><span>05 / 05</span></div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     MOBILE 375 · адаптация таблицы в карточки
+     ============================================================ -->
+<div class="deck" style="gap:24px;padding-top:0">
+  <section class="mframe" data-frame="Mobile · 375 · Финансы">
+    <div class="mframe-status"><span>9:41</span><span>▲ ▮ 100%</span></div>
+    <div class="mframe-head">
+      <div class="stack" style="gap:2px">
+        <span class="eyebrow" style="font-size:10px">Фонд Урахинского</span>
+        <span class="mtitle">Финансы</span>
+      </div>
+      <span class="badge badge--success" style="height:22px">live</span>
+    </div>
+    <div class="mframe-body">
+      <div class="mcard" style="gap:6px">
+        <span class="kpi-label">Остаток средств</span>
+        <span style="font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.8px;color:var(--accent-primary);font-variant-numeric:tabular-nums">520 400 ₽</span>
+        <span class="kpi-delta">+12,4% к прошлому периоду</span>
+      </div>
+
+      <div class="mcard" style="gap:10px;flex:1">
+        <div class="row between"><span class="msec">Поступления / расходы</span><span class="mmeta">3 мес</span></div>
+        <div class="chart" style="height:72px">
+          <div class="chart-col"><div class="bar" style="height:52%"></div><div class="bar bar--expense" style="height:38%"></div></div>
+          <div class="chart-col"><div class="bar" style="height:68%"></div><div class="bar bar--expense" style="height:46%"></div></div>
+          <div class="chart-col"><div class="bar" style="height:44%"></div><div class="bar bar--expense" style="height:57%"></div></div>
+          <div class="chart-col"><div class="bar" style="height:76%"></div><div class="bar bar--expense" style="height:51%"></div></div>
+          <div class="chart-col"><div class="bar" style="height:61%"></div><div class="bar bar--expense" style="height:66%"></div></div>
+          <div class="chart-col"><div class="bar" style="height:88%"></div><div class="bar bar--expense" style="height:59%"></div></div>
+        </div>
+      </div>
+
+      <div class="row between" style="margin-top:4px">
+        <span class="msec">Последние операции</span>
+        <span class="mmeta">Все →</span>
+      </div>
+
+      <div class="mcard" style="gap:4px">
+        <div class="mrow"><span class="mlabel">Пожертвование · СБП</span><span class="mamount" style="color:var(--status-success)">+25 000 ₽</span></div>
+        <div class="mrow"><span class="mmeta">12.12.2026 · зачислено</span><span class="mmeta">СБП</span></div>
+      </div>
+      <div class="mcard" style="gap:4px">
+        <div class="mrow"><span class="mlabel">Медицинская помощь</span><span class="mamount">−124 000 ₽</span></div>
+        <div class="mrow"><span class="mmeta">11.12.2026 · проведено</span><span class="mmeta">Программа</span></div>
+      </div>
+      <div class="mcard" style="gap:4px">
+        <div class="mrow"><span class="mlabel">Образовательные программы для детей</span><span class="mamount">−86 000 ₽</span></div>
+        <div class="mrow"><span class="mmeta">11.12.2026 · в сверке</span><span class="mmeta">Программа</span></div>
+      </div>
+      <div class="mcard" style="gap:4px">
+        <div class="mrow"><span class="mlabel">Кризисная поддержка</span><span class="mamount">−54 000 ₽</span></div>
+        <div class="mrow"><span class="mmeta">10.12.2026 · проведено</span><span class="mmeta">Программа</span></div>
+      </div>
+    </div>
+    <div class="mframe-tabs">
+      <div class="mtab is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>Финансы</div>
+      <div class="mtab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Операции</div>
+      <div class="mtab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4z"/></svg>Отчёты</div>
+      <div class="mtab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Фонд</div>
+    </div>
+  </section>
+  <div style="width:375px;font-size:12px;line-height:18px;color:#6E7F7B">Mobile 375 · таблица операций превращается в карточки, нижняя навигация с зоной нажатия 44×44</div>
+</div>
+</body>
+</html>

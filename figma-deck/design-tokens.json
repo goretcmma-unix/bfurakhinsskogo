@@ -1,0 +1,187 @@
+{
+  "$meta": {
+    "name": "Fund Urakhinsky — Case Deck",
+    "version": "1.0.0",
+    "source": "figma-deck/index.html",
+    "note": "1-to-1 с CSS-переменными из :root. Имена совпадают с именами слоёв/переменных после импорта в Figma."
+  },
+
+  "breakpoints": {
+    "desktop": 1440,
+    "mobile": 375
+  },
+
+  "grid": {
+    "desktop": {
+      "columns": 12,
+      "gutter": 24,
+      "pagePaddingX": 80,
+      "contentWidth": 1280,
+      "frame": { "w": 1440, "h": 900 }
+    },
+    "mobile": {
+      "columns": 1,
+      "pagePaddingX": 20,
+      "contentWidth": 335,
+      "frame": { "w": 375, "h": 812 },
+      "minHitArea": 44
+    }
+  },
+
+  "color": {
+    "bg-primary": "#090D0E",
+    "bg-secondary": "#0C1112",
+    "surface-card": "#121617",
+    "surface-raised": "#181E1E",
+
+    "text-primary": "#F2F5F4",
+    "text-secondary": "#9BA8A5",
+    "text-tertiary": "#6E7F7B",
+
+    "accent-primary": "#3EE0D3",
+    "accent-secondary": "#2DD4BF",
+    "accent-soft": "rgba(62, 224, 211, 0.10)",
+    "accent-line": "rgba(62, 224, 211, 0.28)",
+
+    "border-default": "#22302E",
+    "border-strong": "#2E403D",
+
+    "status-success": "#5BE49B",
+    "status-success-soft": "rgba(91, 228, 155, 0.12)",
+    "status-error": "#F2777A",
+    "status-error-soft": "rgba(242, 119, 122, 0.12)",
+    "status-warning": "#F2B84B",
+    "status-warning-soft": "rgba(242, 184, 75, 0.12)",
+
+    "on-accent": "#06201D"
+  },
+
+  "typography": {
+    "family": {
+      "sans": "Inter",
+      "fallback": ["Segoe UI", "system-ui", "-apple-system", "sans-serif"],
+      "weights": [400, 500, 600, 700, 800]
+    },
+    "scale": {
+      "display":  { "size": 72, "lineHeight": 76, "weight": 700, "letterSpacing": -2.4 },
+      "h1":       { "size": 56, "lineHeight": 64, "weight": 700, "letterSpacing": -2.0 },
+      "h2":       { "size": 40, "lineHeight": 48, "weight": 700, "letterSpacing": -1.2 },
+      "h3":       { "size": 28, "lineHeight": 36, "weight": 700, "letterSpacing": -0.6 },
+      "h4":       { "size": 22, "lineHeight": 32, "weight": 600, "letterSpacing": -0.3 },
+      "body":     { "size": 17, "lineHeight": 26, "weight": 400, "letterSpacing": 0 },
+      "body-sm":  { "size": 15, "lineHeight": 24, "weight": 400, "letterSpacing": 0 },
+      "caption":  { "size": 13, "lineHeight": 20, "weight": 500, "letterSpacing": 0 },
+      "micro":    { "size": 11, "lineHeight": 16, "weight": 700, "letterSpacing": 1.1, "textTransform": "uppercase" },
+      "eyebrow":  { "size": 12, "lineHeight": 16, "weight": 700, "letterSpacing": 1.9, "textTransform": "uppercase" },
+      "slide-title": { "size": 44, "lineHeight": 52, "weight": 700, "letterSpacing": -1.4 }
+    },
+    "numeric": {
+      "fontVariant": "tabular-nums",
+      "letterSpacing": -0.4,
+      "note": "Все суммы и показатели — табличные цифры, чтобы столбцы не дёргались."
+    }
+  },
+
+  "spacing": {
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "24": 24,
+    "32": 32,
+    "40": 40,
+    "48": 48,
+    "56": 56,
+    "64": 64,
+    "80": 80,
+    "96": 96
+  },
+
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "pill": 999
+  },
+
+  "border": {
+    "width": 1,
+    "style": "solid",
+    "default": "#22302E",
+    "strong": "#2E403D",
+    "focusRing": "0 0 0 3px rgba(62, 224, 211, 0.22)"
+  },
+
+  "elevation": {
+    "frame": "0 0 0 1px rgba(255, 255, 255, 0.04)",
+    "mobileFrame": "0 0 0 1px rgba(255, 255, 255, 0.06)",
+    "note": "Тени не используются: глубина строится цветом поверхности и границ."
+  },
+
+  "components": {
+    "button": {
+      "height": 44,
+      "heightSm": 36,
+      "paddingX": 20,
+      "paddingXSm": 14,
+      "gap": 8,
+      "radius": 12,
+      "radiusSm": 8,
+      "font": "15/20 · 600",
+      "variants": {
+        "primary": { "background": "linear-gradient(135deg, #3EE0D3, #2DD4BF)", "color": "#06201D" },
+        "ghost": { "background": "transparent", "border": "#2E403D", "color": "#F2F5F4" },
+        "disabled": { "background": "rgba(255,255,255,0.05)", "color": "#6E7F7B" },
+        "loading": { "background": "rgba(62,224,211,0.10)", "border": "#3EE0D3 (28%)", "color": "#3EE0D3" }
+      },
+      "states": ["default", "hover", "focus", "disabled", "loading"]
+    },
+    "input": {
+      "height": 36,
+      "heightComfort": 44,
+      "paddingX": 12,
+      "radius": 8,
+      "background": "#0B1011",
+      "border": "#22302E",
+      "font": "13/20",
+      "focus": "border rgba(62,224,211,0.45) + ring 3px rgba(62,224,211,0.18)",
+      "error": { "border": "rgba(242,119,122,0.55)", "background": "rgba(242,119,122,0.05)", "hint": "#F2777A" }
+    },
+    "select": { "height": 36, "radius": 8, "paddingX": 12, "note": "Один в один с input; иконка chevron 16×16, отступ 8." },
+    "chip": { "height": 32, "paddingX": 12, "radius": 999, "font": "13/20 · 600", "background": "rgba(62,224,211,0.10)", "color": "#3EE0D3" },
+    "badge": {
+      "height": 24,
+      "paddingX": 10,
+      "radius": 999,
+      "font": "11/16 · 700 · uppercase · tracking 0.06em",
+      "tones": { "success": "#5BE49B", "error": "#F2777A", "warning": "#F2B84B", "neutral": "#9BA8A5" }
+    },
+    "card": { "padding": 24, "gap": 16, "radius": 16, "background": "#121617", "border": "#22302E" },
+    "kpi": { "padding": "10/12", "gap": 4, "radius": 12, "value": "18/24 · 700", "label": "9/12 · uppercase" },
+    "navItem": { "height": 30, "paddingX": 10, "radius": 8, "gap": 8, "activeBackground": "rgba(62,224,211,0.10)" },
+    "tabBar": { "height": 64, "columns": 4, "iconSize": 20, "labelSize": 10, "minHitArea": 44 },
+    "table": {
+      "rowPaddingY": 8,
+      "rowBorder": "#22302E",
+      "columnsDesktop": "88px · 1fr · 96px · 80px · 24px",
+      "mobilePattern": "строка → карточка: заголовок + сумма в первой строке, дата/статус во второй"
+    },
+    "avatar": { "size": 32, "radius": 999, "note": "Используется только инициалами — без фотографий людей." },
+    "chart": { "barRadius": 3, "income": "rgba(62,224,211,0.50)", "expense": "rgba(242,119,122,0.42)", "axisFont": "8/10" }
+  },
+
+  "states": {
+    "hover": { "button": "brightness(1.08)", "ghost": "border #3EE0D3 (28%) + color #3EE0D3" },
+    "focus": { "ring": "0 0 0 3px rgba(62,224,211,0.22)", "note": "Только focus-visible, без сдвига геометрии." },
+    "disabled": { "opacityRule": "Не opacity на весь компонент, а явные цвета: текст #6E7F7B, фон rgba(255,255,255,0.05)." },
+    "loading": { "spinner": "16×16, 2px, accent", "skeleton": "linear-gradient(90deg,#1B2423,#26322F,#1B2423)" }
+  },
+
+  "contentRules": {
+    "titleClamp": 2,
+    "ellipsis": "white-space: nowrap; overflow: hidden; text-overflow: ellipsis",
+    "imageAspectRatio": "строго задан у контейнера (например 16/9 или 4/3), изображение — object-fit: cover",
+    "noPeople": "Запрещены фото людей и лиц."
+  }
+}
