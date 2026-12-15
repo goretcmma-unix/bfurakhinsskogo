@@ -280,6 +280,7 @@
         inherits: false;
       }
       @keyframes neon-spin {
+        from { --angle: 0deg; }
         to { --angle: 360deg; }
       }
       .btn-help {
@@ -311,7 +312,7 @@
         inset: -1px;
         border-radius: inherit;
         padding: var(--neon-size);
-        background: conic-gradient(from var(--angle),#40ded8 0, #40ded800 42%, rgb(255 42 109 / 0%) 47%, #0071d500 50%, #29f0fb 92%,rgba(64,222,216,.85) 97%,#40ded8 100%);
+        background: conic-gradient(from var(--angle), #40ded8 0%, #40ded800 42%, rgb(255 42 109 / 0%) 47%, #0071d500 50%, #29f0fb 92%, rgba(64, 222, 216, .85) 97%, #40ded8 100%);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
