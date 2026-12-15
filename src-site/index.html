@@ -274,14 +274,9 @@
       .nav-link:hover { color: var(--text-soft); opacity: 1; }
       .nav-link.active { color: #fff !important; opacity: 1 !important; border: 2px solid #40DED8 !important; border-radius: 22px !important; }
       .nav-link.nav-no-transition { transition: none !important; }
-      @property --angle {
-        syntax: '<angle>';
-        initial-value: 0deg;
-        inherits: false;
-      }
-      @keyframes spinAngle {
-        from { --angle: 0deg; }
-        to { --angle: 360deg; }
+      @keyframes spinBeam {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
       }
       .btn-help {
         position: relative;
@@ -303,14 +298,15 @@
         width: 260px; height: 260px;
         top: 50%; left: 50%;
         transform: translate(-50%, -50%) rotate(0deg);
-        background: conic-gradient(from var(--angle),
+        background: conic-gradient(from 0deg,
           transparent 0%,
           transparent 72%,
           rgba(26,209,197,0.18) 80%,
           #1AD1C5 92%,
           #BFFFFB 98%,
           transparent 100%);
-        animation: spinAngle 3s linear infinite;
+        animation: spinBeam 3s linear infinite;
+        will-change: transform;
         z-index: 0;
         pointer-events: none;
       }
