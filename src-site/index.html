@@ -1283,9 +1283,12 @@
       @media (max-width: 768px) { .impact-badge { gap: 24px; padding: 20px 28px; } }
       @media (max-width: 640px) { .impact-badge { flex-direction: column; gap: 16px; padding: 20px 24px; text-align: center; } }
       @media (max-width: 480px) { .impact-badge { gap: 14px; padding: 18px 20px; } }
-      .impact-badge-item { text-align: center; }
+      .impact-badge-item { text-align: center; flex: 1 1 0; }
       .impact-badge-value { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--accent); line-height: 1.1; }
       .impact-badge-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+      @media (max-width: 1024px) {
+        .impact-badge-item--desktop-only { display: none; }
+      }
 
       .impact-content { max-width: 560px; }
       @media (max-width: 768px) { .impact-content { max-width: 100%; } }
@@ -2530,6 +2533,10 @@
               <div class="impact-badge-item">
                 <div class="impact-badge-value">11.01.2025</div>
                 <div class="impact-badge-label">начало деятельности</div>
+              </div>
+              <div class="impact-badge-item impact-badge-item--desktop-only">
+                <div class="impact-badge-value">100%</div>
+                <div class="impact-badge-label">прозрачная отчётность</div>
               </div>
             </div>
           </div>
