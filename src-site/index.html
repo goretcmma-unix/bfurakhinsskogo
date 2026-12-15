@@ -303,6 +303,7 @@
         isolation: isolate;
         overflow: visible;
         -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.25s ease, color 0.25s ease;
       }
       .btn-help::before,
       .btn-help::after {
@@ -343,6 +344,7 @@
         position: relative;
         z-index: 1;
         color: #fff;
+        transition: color 0.2s ease;
       }
       .btn-help-icon {
         position: relative;
@@ -351,8 +353,13 @@
         display: block;
       }
       .btn-help:hover, .btn-help:focus-visible {
-        color: #fff;
+        background: #fff;
+        color: #0A0D0D;
         text-decoration: none;
+      }
+      .btn-help:hover .btn-help-text,
+      .btn-help:focus-visible .btn-help-text {
+        color: #0A0D0D;
       }
       @media (prefers-reduced-motion: reduce) {
         .btn-help::before,
