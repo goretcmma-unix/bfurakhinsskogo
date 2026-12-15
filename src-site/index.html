@@ -28,6 +28,7 @@
     <link rel="preload" as="image" type="image/webp" href="ohero_volounter_mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/webp" href="ohero_volounter_desktop.webp" media="(min-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/svg+xml" href="fondlogotip.svg" fetchpriority="high">
+    <link rel="preload" as="image" href="pomosh2.jpg" fetchpriority="low">
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ybgxfewbhjvtgdklzihr.supabase.co https://pay.fond-urakhinskogo.ru; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1266,6 +1267,7 @@
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow-lg);
         filter: grayscale(15%) contrast(1.05);
+        background: #111717;
       }
       @media (max-width: 640px) { .impact-image { aspect-ratio: 3/2; border-radius: 16px; } }
       .impact-badge {
@@ -2519,7 +2521,7 @@
       <div class="container">
         <div class="impact-grid">
           <div class="impact-visual">
-            <img src="pomosh2.jpg" alt="Волонтёры раздают помощь" class="impact-image" loading="lazy" decoding="async" width="1200" height="675">
+            <img src="pomosh2.jpg" alt="Волонтёры раздают помощь" class="impact-image" loading="eager" fetchpriority="low" decoding="async" width="1200" height="675">
             <div class="impact-badge" role="region" aria-label="Достижения фонда">
               <div class="impact-badge-item">
                 <div class="impact-badge-value">142+</div>
