@@ -317,18 +317,22 @@
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
-        animation: neon-spin 2.2s linear infinite;
         pointer-events: none;
       }
       /* glow */
       .btn-help::before {
         filter: blur(6px);
         opacity: 0.95;
+        animation: neon-spin 2.2s linear infinite, neon-fade 0.8s ease-out both;
       }
       /* crisp beam */
       .btn-help::after {
         filter: blur(0.2px);
         opacity: 1;
+        animation: neon-spin 2.2s linear infinite, neon-fade 0.8s ease-out both;
+      }
+      @keyframes neon-fade {
+        from { opacity: 0; }
       }
       .btn-help-glow { display: none; }
       .btn-help-text {
