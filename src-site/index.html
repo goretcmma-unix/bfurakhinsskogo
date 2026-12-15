@@ -280,6 +280,7 @@
       }
       .btn-help {
         --neon-size: 1.5px;
+        --angle: 0deg;
         position: relative;
         display: inline-flex;
         align-items: center;
@@ -308,6 +309,8 @@
         inset: -1px;
         border-radius: inherit;
         padding: var(--neon-size);
+        /* fallback for older iOS (no @property animation): static neon border */
+        background: conic-gradient(from 180deg, #40ded8 0%, #40ded800 42%, rgb(255 42 109 / 0%) 47%, #0071d500 50%, #29f0fb 92%, rgba(64, 222, 216, .85) 97%, #40ded8 100%);
         background: conic-gradient(from var(--angle), #40ded8 0%, #40ded800 42%, rgb(255 42 109 / 0%) 47%, #0071d500 50%, #29f0fb 92%, rgba(64, 222, 216, .85) 97%, #40ded8 100%);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
@@ -4573,6 +4576,27 @@ requestAnimationFrame(() => {
             toggle.setAttribute('aria-expanded', 'false');
           }));
         }
+
+        // Fallback for iOS/Safari that don't animate @property --angle.
+        (function initNeonAngleFallback() {
+          try {
+            if (window.CSS && CSS.registerProperty) return;
+          } catch (e) {}
+          const buttons = document.querySelectorAll('.btn-help');
+          if (!buttons.length) return;
+          let angle = 0;
+          let last = 0;
+          const duration = 2200;
+          const step = (ts) => {
+            if (!last) last = ts;
+            const delta = ts - last;
+            last = ts;
+            angle = (angle + (delta / duration) * 360) % 360;
+            buttons.forEach((btn) => btn.style.setProperty('--angle', angle + 'deg'));
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        })();
 
         // «Наши проекты»: модальное окно с соцсетями.
         const socialToggle = document.getElementById('socialToggle');
