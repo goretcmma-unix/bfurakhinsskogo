@@ -1211,6 +1211,7 @@
       .impact-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
       @media (max-width: 640px) { .impact-list { gap: 14px; margin-top: 24px; } .impact-text { margin-top: 20px; gap: 14px; } .impact-text p { font-size: 15px; } }
       .impact-item {
+        position: relative;
         display: flex; gap: 16px; align-items: flex-start;
         padding: 24px;
         background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--panel) 100%);
@@ -1218,8 +1219,26 @@
         border-radius: var(--radius-md);
         transition: border-color 0.3s, transform 0.3s;
       }
+      .impact-item::before, .impact-item::after {
+        content: ''; position: absolute; pointer-events: none; z-index: 1;
+        box-sizing: border-box; border: 0 solid var(--accent); opacity: 0;
+        transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      }
+      .impact-item::before {
+        top: 0; right: 0; width: 1px; height: 100%;
+        border-top-width: 1px; border-right-width: 1px;
+        border-top-left-radius: var(--radius-md); border-top-right-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md);
+      }
+      .impact-item::after {
+        bottom: 0; left: 0; width: 100%; height: 1px;
+        border-bottom-width: 1px; border-left-width: 1px;
+        border-top-left-radius: var(--radius-md); border-bottom-left-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md);
+      }
+      .impact-item:hover::before, .impact-item:focus-within::before { opacity: 1; width: 100%; transition-delay: 0s; }
+      .impact-item:hover::after, .impact-item:focus-within::after { opacity: 1; height: 100%; transition-delay: 0.15s; }
       @media (max-width: 640px) { .impact-item { padding: 18px 16px; gap: 14px; border-radius: 12px; } }
       @media (max-width: 480px) { .impact-item { padding: 16px 14px; gap: 12px; } }
+      @media (prefers-reduced-motion: reduce) { .impact-item::before, .impact-item::after { transition: none; } }
       .impact-icon {
         width: 48px; height: 48px; flex-shrink: 0;
         background: var(--accent-soft); border-radius: var(--radius-sm);
