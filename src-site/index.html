@@ -237,12 +237,8 @@
         .header-inner { height: auto; min-height: 60px; gap: 12px; flex-wrap: nowrap; justify-content: space-between; align-items: center; width: 100%; padding: 0 16px; box-sizing: border-box; }
         .logo-mark { width: 32px; height: 32px; }
         .header-inner > .help-wrap { display: none; }
-        .nav-center .mobile-social { display: block; margin-top: 12px; padding-top: 8px; }
-        .nav-center .mobile-social-title { margin: 0 0 4px; padding: 0 20px; font-size: 14px; font-weight: 700; color: var(--text); }
-        .nav-center .mobile-social-sub { margin: 0 0 8px; padding: 0 20px; font-size: 12px; line-height: 1.5; color: var(--muted); }
-        .nav-center .mobile-social a { display: block; padding: 10px 20px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
-        .nav-center .mobile-social a span { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
-        .nav-center .mobile-social a:last-child { color: var(--accent); border-bottom: none; border-radius: 0 0 24px 24px; }
+        .nav-center .mobile-social { display: block; margin-top: 12px; padding-top: 12px; }
+        .nav-center .mobile-social .btn-help { width: 100%; justify-content: center; }
       }
       @media (max-width: 640px) {
         .header-inner { gap: 10px; }
@@ -2368,12 +2364,10 @@
             <a href="#impact" class="nav-link">Влияние</a>
             <a href="#reports" class="nav-link">Отчётность</a>
             <div class="mobile-social" id="mobileSocial">
-              <p class="mobile-social-title">Наши проекты — в соцсетях</p>
-              <p class="mobile-social-sub">Фото- и видеоотчёты публикуем там регулярно, сайт оставляем быстрым.</p>
-              <a href="https://t.me/bf_urakhinskogo" target="_blank" rel="noopener noreferrer">Telegram<span>фотоотчёты и короткие видео</span></a>
-              <a href="https://vk.ru/club243364521" target="_blank" rel="noopener noreferrer">ВКонтакте<span>альбомы, записи и новости</span></a>
-              <a href="https://chat.whatsapp.com/JwmtqLR87kXJrfeFzduIP0?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer">WhatsApp<span>оперативная связь с фондом</span></a>
-              <a href="mailto:fondabdullakhadzhi@mail.ru?subject=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0">Написать в поддержку</a>
+              <button type="button" class="btn-help" id="socialToggleMobile" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal">
+                <span class="btn-help-glow" aria-hidden="true"></span>
+                <span class="btn-help-text">Наши проекты</span>
+              </button>
             </div>
           </nav>
           <div class="help-wrap">
@@ -4582,28 +4576,39 @@ requestAnimationFrame(() => {
 
         // «Наши проекты»: модальное окно с соцсетями.
         const socialToggle = document.getElementById('socialToggle');
+        const socialToggleMobile = document.getElementById('socialToggleMobile');
+        const socialToggles = [socialToggle, socialToggleMobile].filter(Boolean);
         const projectsModal = document.getElementById('projectsModal');
         const projectsModalClose = document.getElementById('projectsModalClose');
-        if (socialToggle && projectsModal) {
+        if (socialToggles.length && projectsModal) {
           const isOpen = () => projectsModal.classList.contains('is-open');
-          const setProjectsModal = (open) => {
+          const setProjectsModal = (open, focusEl) => {
             projectsModal.classList.toggle('is-open', open);
             projectsModal.setAttribute('aria-hidden', open ? 'false' : 'true');
-            socialToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            socialToggles.forEach((btn) => btn.setAttribute('aria-expanded', open ? 'true' : 'false'));
             document.body.style.overflow = open ? 'hidden' : '';
+            if (!open && focusEl) focusEl.focus();
           };
-          socialToggle.addEventListener('click', (event) => {
-            event.stopPropagation();
-            setProjectsModal(!isOpen());
+          socialToggles.forEach((btn) => {
+            btn.addEventListener('click', (event) => {
+              event.stopPropagation();
+              setProjectsModal(!isOpen(), btn);
+            });
           });
-          if (projectsModalClose) projectsModalClose.addEventListener('click', () => { setProjectsModal(false); socialToggle.focus(); });
+          if (projectsModalClose) projectsModalClose.addEventListener('click', () => {
+            const visible = socialToggles.find((btn) => btn.offsetParent !== null) || socialToggles[0];
+            setProjectsModal(false, visible);
+          });
           projectsModal.addEventListener('click', (event) => {
-            if (event.target === projectsModal) { setProjectsModal(false); socialToggle.focus(); }
+            if (event.target === projectsModal) {
+              const visible = socialToggles.find((btn) => btn.offsetParent !== null) || socialToggles[0];
+              setProjectsModal(false, visible);
+            }
           });
           document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && isOpen()) {
-              setProjectsModal(false);
-              socialToggle.focus();
+              const visible = socialToggles.find((btn) => btn.offsetParent !== null) || socialToggles[0];
+              setProjectsModal(false, visible);
             }
           });
         }
