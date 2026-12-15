@@ -319,25 +319,23 @@
         mask-composite: exclude;
         pointer-events: none;
         animation: neon-spin 2.2s linear infinite;
-        will-change: background;
+        transition: opacity 0.25s ease;
       }
       /* glow */
       .btn-help::before {
         filter: blur(6px);
-        opacity: 0;
-        animation: neon-spin 2.2s linear infinite, neon-fade-glow 0.8s ease-out forwards;
+        opacity: 0.95;
       }
       /* crisp beam */
       .btn-help::after {
         filter: blur(0.2px);
+        opacity: 1;
+      }
+      .btn-help:hover::before,
+      .btn-help:hover::after,
+      .btn-help:focus-visible::before,
+      .btn-help:focus-visible::after {
         opacity: 0;
-        animation: neon-spin 2.2s linear infinite, neon-fade-beam 0.8s ease-out forwards;
-      }
-      @keyframes neon-fade-glow {
-        to { opacity: 0.95; }
-      }
-      @keyframes neon-fade-beam {
-        to { opacity: 1; }
       }
       .btn-help-glow { display: none; }
       .btn-help-text {
