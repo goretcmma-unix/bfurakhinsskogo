@@ -1613,7 +1613,7 @@
       }
 
 /* ===== DONATE MODAL ===== */
-      .donate-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(5,7,7,0.84); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.28s; }
+      .donate-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(5,7,7,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.28s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.28s; }
       .donate-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.28s cubic-bezier(0, 0, 0.2, 1), visibility 0s linear 0s; }
       .donate-modal { width: 100%; max-width: 420px; max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none; background: #121716; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px 22px 20px; box-shadow: 0 20px 48px rgba(0,0,0,0.55); position: relative; transform: translateY(10px); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1); will-change: transform; }
       .donate-modal::-webkit-scrollbar { width: 0; height: 0; display: none; }
@@ -4275,11 +4275,31 @@ requestAnimationFrame(() => {
           if (commentInput) commentInput.value = '';
           if (consent) consent.checked = false;
         }
+        let scrollLockY = 0;
+        const lockPageScroll = () => {
+          scrollLockY = window.scrollY || window.pageYOffset || 0;
+          document.body.style.position = 'fixed';
+          document.body.style.top = `-${scrollLockY}px`;
+          document.body.style.left = '0';
+          document.body.style.right = '0';
+          document.body.style.width = '100%';
+          document.body.style.overflow = 'hidden';
+        };
+        const unlockPageScroll = () => {
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.body.style.width = '';
+          document.body.style.overflow = '';
+          window.scrollTo(0, scrollLockY);
+        };
+
         function close() {
           stopSbpPoll();
           overlay.classList.remove('open');
           overlay.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
+          unlockPageScroll();
           if (sub) sub.style.display = '';
           const screen = document.getElementById('donateSbpScreen');
           if (screen && screen.style.display !== 'none') animateModalHeight(restoreFormScreen);
@@ -4297,7 +4317,7 @@ requestAnimationFrame(() => {
           if (modal) { modal.style.height = ''; modal.style.overflow = ''; modal.scrollTop = 0; }
           overlay.classList.add('open');
           overlay.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
+          lockPageScroll();
           if (sub) sub.textContent = 'Благотворительный взнос на уставную деятельность фонда.';
           if (formBody) formBody.style.display = '';
           const screen = document.getElementById('donateSbpScreen');
