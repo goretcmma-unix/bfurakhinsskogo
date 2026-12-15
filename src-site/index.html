@@ -279,40 +279,54 @@
         initial-value: 0deg;
         inherits: false;
       }
-      @keyframes spinAngle { to { --angle: 360deg; } }
+      @keyframes spinAngle {
+        from { --angle: 0deg; }
+        to { --angle: 360deg; }
+      }
       .btn-help {
         position: relative;
-        display: inline-flex; align-items: center; gap: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
         padding: 12px 24px;
         border-radius: 9999px;
-        border: 2px solid transparent;
-        background:
-          linear-gradient(#0A0D0D, #0A0D0D) padding-box,
-          conic-gradient(from var(--angle),
-            transparent 0%,
-            transparent 72%,
-            rgba(26,209,197,0.18) 80%,
-            #1AD1C5 92%,
-            #BFFFFB 98%,
-            transparent 100%) border-box;
+        border: 0;
+        background: transparent;
         color: #fff;
         font-weight: 600; font-size: 13px; cursor: pointer;
         white-space: nowrap; flex-shrink: 0;
         box-shadow: none;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .btn-help::before {
+        content: '';
+        position: absolute;
+        width: 260px; height: 260px;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%) rotate(0deg);
+        background: conic-gradient(from var(--angle),
+          transparent 0%,
+          transparent 72%,
+          rgba(26,209,197,0.18) 80%,
+          #1AD1C5 92%,
+          #BFFFFB 98%,
+          transparent 100%);
         animation: spinAngle 3s linear infinite;
-        transition: transform 0.2s ease;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .btn-help::after {
+        content: '';
+        position: absolute;
+        inset: 2px;
+        border-radius: 9999px;
+        background: #0A0D0D;
+        z-index: 0;
+        pointer-events: none;
       }
       .btn-help:hover, .btn-help:focus-visible {
-        transform: translateY(-1px);
-        box-shadow: none;
         color: #fff; text-decoration: none;
       }
       .btn-help-text { position: relative; z-index: 1; color: #fff; }
-      .btn-help-icon {
-        position: relative; z-index: 1; flex-shrink: 0;
-        width: 14px; height: 14px; color: #fff;
-        filter: none;
-      }
       @media (prefers-reduced-motion: reduce) {
         .btn-help { animation: none; background: linear-gradient(#0E2222, #0E2222) padding-box, linear-gradient(#1AD1C5, #1AD1C5) border-box; }
       }
@@ -2331,12 +2345,6 @@
           <div class="help-wrap">
             <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal">
               <span class="btn-help-text">Наши проекты</span>
-              <svg class="btn-help-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <rect x="1" y="1" width="5" height="5" rx="1.2" fill="currentColor"/>
-                <rect x="10" y="1" width="5" height="5" rx="1.2" fill="currentColor"/>
-                <rect x="1" y="10" width="5" height="5" rx="1.2" fill="currentColor"/>
-                <rect x="10" y="10" width="5" height="5" rx="1.2" fill="currentColor"/>
-              </svg>
             </button>
           </div>
           <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" type="button">
