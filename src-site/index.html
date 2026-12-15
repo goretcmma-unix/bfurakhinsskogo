@@ -274,41 +274,41 @@
       .nav-link:hover { color: var(--text-soft); opacity: 1; }
       .nav-link.active { color: #fff !important; opacity: 1 !important; border: 2px solid #40DED8 !important; border-radius: 22px !important; }
       .nav-link.nav-no-transition { transition: none !important; }
+      @property --angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @keyframes spinAngle { to { --angle: 360deg; } }
       .btn-help {
         position: relative;
-        display: inline-flex; align-items: center; gap: 8px;
-        background: #0F2222; color: #fff;
-        border: 0; border-radius: 9999px; padding: 12px 24px;
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 12px 24px;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        background: linear-gradient(#0E2222, #0E2222) padding-box,
+                    conic-gradient(from var(--angle), transparent 65%, #1AD1C5 90%, #7FFDF5 100%) border-box;
+        color: #fff;
         font-weight: 600; font-size: 13px; cursor: pointer;
-        white-space: nowrap; flex-shrink: 0; isolation: isolate;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-        box-shadow: 0 0 0 1px rgba(26,209,197,0.18) inset;
+        white-space: nowrap; flex-shrink: 0;
+        box-shadow: 0 0 18px rgba(26, 209, 197, 0.25);
+        animation: spinAngle 3s linear infinite;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
       .btn-help:hover, .btn-help:focus-visible {
-        background: #122a2a; color: #fff; text-decoration: none;
         transform: translateY(-1px);
-        box-shadow: 0 0 0 1px rgba(26,209,197,0.28) inset, 0 8px 24px rgba(0,0,0,0.25);
+        box-shadow: 0 0 24px rgba(26, 209, 197, 0.38);
+        color: #fff; text-decoration: none;
       }
-      /* Один бирюзовый луч, бегущий по кругу на 360° по периметру капсулы. */
-      .btn-help::before {
-        content: ''; position: absolute; inset: 0; padding: 1px; border-radius: 9999px;
-        pointer-events: none; z-index: -1;
-        background: conic-gradient(from 0deg, transparent 0%, transparent 72%, rgba(26,209,197,0.0) 78%, rgba(26,209,197,0.35) 86%, #1AD1C5 96%, #7ff5ee 100%);
-        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-        mask-composite: exclude;
-        animation: btnBeamSpin 2.4s linear infinite;
-        filter: drop-shadow(0 0 6px rgba(26,209,197,0.55));
+      .btn-help-text { position: relative; z-index: 1; color: #fff; }
+      .btn-help-icon {
+        position: relative; z-index: 1; flex-shrink: 0;
+        width: 14px; height: 14px; color: #1AD1C5;
+        filter: drop-shadow(0 0 4px rgba(26, 209, 197, 0.8));
       }
-      .btn-help::after {
-        content: ''; position: absolute; inset: 1px; border-radius: 9999px;
-        background: #0F2222; z-index: -1; pointer-events: none;
-        transition: background-color 0.2s ease;
+      @media (prefers-reduced-motion: reduce) {
+        .btn-help { animation: none; background: linear-gradient(#0E2222, #0E2222) padding-box, linear-gradient(#1AD1C5, #1AD1C5) border-box; }
       }
-      .btn-help:hover::after, .btn-help:focus-visible::after { background: #122a2a; }
-      @keyframes btnBeamSpin { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) { .btn-help::before { animation: none; background: conic-gradient(#1AD1C5, #1AD1C5); filter: none; } }
       @media (max-width: 768px) { .btn-help { padding: 10px 20px; font-size: 13px; } }
 
       /* Кнопка «Наши проекты» открывает модальное окно с соцсетями. */
@@ -2322,7 +2322,15 @@
             </div>
           </nav>
           <div class="help-wrap">
-            <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal"><span class="btn-help-text">Наши проекты</span></button>
+            <button type="button" class="btn-help" id="socialToggle" aria-label="Наши проекты" aria-expanded="false" aria-controls="projectsModal">
+              <span class="btn-help-text">Наши проекты</span>
+              <svg class="btn-help-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="5" height="5" rx="1.2" fill="currentColor"/>
+                <rect x="10" y="1" width="5" height="5" rx="1.2" fill="currentColor"/>
+                <rect x="1" y="10" width="5" height="5" rx="1.2" fill="currentColor"/>
+                <rect x="10" y="10" width="5" height="5" rx="1.2" fill="currentColor"/>
+              </svg>
+            </button>
           </div>
           <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" type="button">
             <span></span>
