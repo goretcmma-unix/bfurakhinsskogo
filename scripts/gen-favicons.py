@@ -11,9 +11,9 @@ Padding is set per consumer, because the search engines crop differently:
     plate, so the mark needs air inside the mask; it ends up at ~58 % of the
     canvas side and the circle never cuts it;
   * Yandex (favicon-120.png, 120x120 ICO frame, yandex-logo-190x190.png) —
-    YANDEX_PADDING, 3 % per side. Yandex draws a 16x16 square without a plate
-    and downscales the icon, so the mark must stay as large as possible
-    (~94 % of the canvas) to read at that size;
+    YANDEX_PADDING, 0 % (full bleed). Yandex draws a 16x16 square without a
+    plate and downscales the icon, so the mark must fill the canvas to read
+    at SERP size;
   * browser-tab assets (favicon-16/32.png, ICO 16/32 frames) keep the old
     parameters: TAB_LOGO_RATIO, 0.98 (almost full-bleed);
   * everything is transparent except the Apple touch icon, which gets a solid
@@ -54,9 +54,9 @@ TAB_LOGO_RATIO = 0.98
 GOOGLE_PADDING = 0.21
 GOOGLE_LOGO_RATIO = logo_ratio(GOOGLE_PADDING)
 
-# Yandex Search: icon is a 16x16 square without a plate, so the mark goes almost
-# edge to edge — 3 % padding per side (~94 % mark).
-YANDEX_PADDING = 0.03
+# Yandex Search: icon is a 16x16 square without a plate and is downscaled hard
+# in SERP, so remove padding and let the mark fill the whole canvas.
+YANDEX_PADDING = 0.0
 YANDEX_LOGO_RATIO = logo_ratio(YANDEX_PADDING)
 
 WHITE = (255, 255, 255, 255)
